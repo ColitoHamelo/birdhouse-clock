@@ -82,7 +82,11 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 #clock{left:0;right:0;top:calc(var(--u)*var(--ct,3.4));text-align:center;color:var(--ink,#fff);z-index:3;pointer-events:none;text-shadow:0 calc(var(--u)*.25) calc(var(--u)*2.6) var(--shade,rgba(6,24,70,.34));transform:translate(var(--jx,0px),var(--jy,0px))}
 #top{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*3.6);height:calc(var(--u)*5.6);font-size:calc(var(--u)*4.1);font-weight:600;letter-spacing:.005em;white-space:nowrap}
 #top span{display:flex;align-items:center;gap:calc(var(--u)*1)}
-#top svg{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3)}
+#top svg{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3);pointer-events:none}
+#top svg.lv8{width:calc(var(--u)*26.6);height:calc(var(--u)*3.1);overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*.35) rgba(16,26,60,.32))}
+.lv8 .h{fill:rgba(255,255,255,.42)}.lv8 .f,.lv8 .p{fill:#FF7C9C}
+#top .bump{animation:bump .9s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.2)}100%{transform:scale(1)}}
 #app.piled #top{visibility:hidden}
 #time{display:inline-block;font-family:var(--tf);font-weight:var(--tw,300);font-size:calc(var(--u)*var(--ts,24)*var(--tk,1));line-height:1.04;letter-spacing:var(--tl,-.035em);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 #time small{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-size:max(.17em,calc(var(--u)*3.6));font-weight:600;letter-spacing:.02em;margin-left:.08em}
@@ -303,6 +307,17 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 /* ---- edition 4: the desk, new pastimes, questions with two answers, love ---- */
 #desk{left:calc(50% + var(--u)*var(--px,0));bottom:calc(var(--gb) + var(--u)*15.4);width:calc(var(--u)*33);height:calc(var(--u)*15.7);margin-left:calc(var(--u)*-16.5);z-index:7;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(16%) scale(.72);transform-origin:50% 100%;transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s}
 #desk.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* ---- playing: two cups on the rug, and things that fall to be caught ---- */
+#play{inset:0;z-index:8;pointer-events:none}
+.cup{position:absolute;left:calc(50% + var(--u)*var(--cx,0));bottom:calc(var(--gb) + var(--u)*15.8);width:calc(var(--u)*12);height:calc(var(--u)*10.8);margin-left:calc(var(--u)*-6);pointer-events:auto;cursor:pointer;transition:left .46s cubic-bezier(.45,.05,.55,.95);animation:cupin .35s cubic-bezier(.3,1.4,.5,1) both}
+.cup.over{z-index:1}
+.cup .shell{position:absolute;inset:0;transition:transform .34s cubic-bezier(.3,1.3,.5,1);transform-origin:50% 100%}
+.cup.up .shell{transform:translateY(-58%) rotate(-7deg)}
+.cup .seed{position:absolute;left:29%;bottom:7%;width:42%;height:30%}
+.cup svg{width:100%;height:100%}
+@keyframes cupin{from{transform:translateY(30%) scale(.6);opacity:0}}
+.drop{position:absolute;left:calc(50% + var(--u)*var(--dx,0));width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);margin-left:calc(var(--u)*-2.7);pointer-events:none}
+.drop svg{width:100%;height:100%}
 #desk svg{width:100%;height:100%;overflow:visible}
 #desk .pg{transform-origin:80px 18px;animation:ppage 4.8s ease-in-out infinite}
 @keyframes ppage{0%,68%,100%{transform:scaleX(1)}80%{transform:scaleX(.08)}92%{transform:scaleX(-1)}}
@@ -397,6 +412,7 @@ html.app body{touch-action:pan-x pan-y}
 <button id="mail" aria-label="A note for you" hidden></button>
 <div id="tub"></div>
 <div id="desk"></div>
+<div id="play"></div>
 <div id="tint"></div>
 <div id="glow"></div>
 <div id="win">
@@ -852,8 +868,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 9;
-const BUILT = 1798640820939;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 10;
+const BUILT = 1798646859877;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -869,6 +885,7 @@ const ICO = {
   water: ico('<path d="M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12Z"/>', 'fill="#fff"'),
   book: ico('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500ZM12 6.500v13"/>'),
   moon: ico('<path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300Z"/>'),
+  play: ico('<circle cx="12" cy="12" r="8.500"/><path d="M4.600 8.200q7.400 3.600 14.800 0M4.600 15.800q7.400-3.600 14.800 0"/>'),
   bath: ico('<circle cx="9" cy="14" r="6"/><circle cx="17" cy="8" r="4" opacity=".8"/><circle cx="18" cy="17.500" r="2.500" opacity=".6"/>', 'fill="#fff"')
 };
 
@@ -897,11 +914,11 @@ const DEF = {
   alarms: [{ id: 1, h: 7, m: 30, days: [1, 2, 3, 4, 5], label: 'Good morning', sound: 'sunrise', on: false, since: 0, done: 0 }],
   snooze: 9, snz: null, missed: null,
   city: '', ix: 0, iy: 0, round: false, turn: 0,
-  lv: { food: .62, water: .5, clean: .7 }, at: 0, beat: 0, hi: 0,
+  lv: { food: .62, water: .5, clean: .7, play: .7 }, at: 0, beat: 0, hi: 0,
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, hearts: true,
   together: { d: 0, s: 0, p: 0, all: 0 },      // time spent together: the day, seconds that day, points given for them, seconds in all
   amb: { on: false, end: 0, mins: 30, lv: { rain: 60, fire: 0, waves: 0, wind: 0, brook: 0, crickets: 0 } },     // sleep sounds: each one's share of the mix, and how long they play
   dawn: 10,                                                                                                 // minutes of gentle morning before an alarm; 0 is off
@@ -1254,11 +1271,20 @@ function drawTime(d) {
   $('ntime').innerHTML = fmt(h, m, true);
 }
 // The line above the time: the date, and the next alarm if one is set.
+// The love meter, small, beside the date: a heart for each level, the next one filling as it comes closer.
+function heartsSVG() {
+  const l = loveLevel(), nx = LOVE[l + 1], lo = LOVE[l][0], f = nx ? clamp((S.love - lo) / (nx[0] - lo), 0, 1) : 0, n = LOVE.length;
+  let s = ''; for (let i = 0; i < n; i++) s += `<path class="h${i <= l ? ' f' : ''}" transform="translate(${i * 26})" d="${HEART24}"/>`;
+  if (f > 0) s += `<clipPath id="lvp"><rect x="0" y="0" width="${(24 * f).toFixed(1)}" height="24"/></clipPath><path class="p" clip-path="url(#lvp)" transform="translate(${(l + 1) * 26})" d="${HEART24}"/>`;
+  return `<svg class="lv8" viewBox="0 0 ${n * 26 - 2} 24" role="img" aria-label="${LOVE[l][1]}: ${l + 1} of ${n} hearts" data-part="${Math.round(f * 100)}">${s}</svg>`;
+}
+let topWas = null;
 function drawTop(d) {
   const t = +d, n = typeof nextAlarm === 'function' ? nextAlarm(t) : 0, a = n ? new Date(n) : null, soon = a && n - t < 864e5;
   const date = d.toLocaleDateString('en-CA', WU >= 135 ? { weekday: 'long', month: 'long', day: 'numeric' } : { weekday: 'short', month: 'short', day: 'numeric' });
   const al = a ? `${ICO.bell}${soon ? '' : DN[a.getDay()] + ' '}${fmt(a.getHours(), a.getMinutes())}` : '';
-  $('top').innerHTML = (S.date ? `<span>${esc(date)}</span>` : '') + (al ? `<span data-go="alarms">${al}</span>` : '');
+  const h = (S.date ? `<span>${esc(date)}</span>` : '') + (al ? `<span data-go="alarms">${al}</span>` : '') + (S.hearts && S.hatched ? `<span data-go="pet">${heartsSVG()}</span>` : '');
+  if (h !== topWas) $('top').innerHTML = topWas = h;                               // left alone while nothing on it changes, so a touch in progress is never lost
   $('nsub').innerHTML = al;
 }
 
@@ -1390,7 +1416,7 @@ async function visit() {
 function nudge() {
   if (!S.chat || night() || Date.now() - lastNudge < 24e5) return;
   const k = Object.keys(S.lv).sort((a, b) => S.lv[a] - S.lv[b])[0]; if (S.lv[k] >= .3) return;
-  lastNudge = Date.now(); say({ food: 'I\u2019m a bit peckish.', water: 'I\u2019d love some water.', clean: 'I could use a bath.' }[k], 5000);
+  lastNudge = Date.now(); say({ food: 'I\u2019m a bit peckish.', water: 'I\u2019d love some water.', clean: 'I could use a bath.', play: 'Fancy a game some time?' }[k], 5000);
 }
 const blink = async () => { pet.classList.add('blink'); await wait(150); pet.classList.remove('blink'); };
 async function glance() { pet.style.setProperty('--lx', pick([-2.6, 2.6])); pet.style.setProperty('--ly', pick([-1.5, 0, 1.5])); await wait(1500); pet.style.setProperty('--lx', 0); pet.style.setProperty('--ly', 0); }
@@ -1424,7 +1450,7 @@ async function brain() {
 // ---- love: it grows with every kindness and with time together, and never goes down
 const LOVE = [[0, 'Just met'], [8, 'Friends'], [30, 'Good friends'], [80, 'Close friends'], [170, 'Best friends'], [320, 'Kindred spirits'], [560, 'Family'], [900, 'Forever friends']];
 const loveLevel = (p = S.love) => LOVE.reduce((l, [n], i) => p >= n ? i : l, 0);
-const LOVECAP = { pet: 6, food: 4, water: 4, clean: 2, alarm: 3, hello: 1, chat: 5, study: 4, note: 1 };   // a little each day goes further than a lot at once
+const LOVECAP = { pet: 6, food: 4, water: 4, clean: 2, alarm: 3, hello: 1, chat: 5, study: 4, note: 1, play: 3 };   // a little each day goes further than a lot at once
 let cheerDue = 0;
 function loved(n, why) {
   if (!S.hatched) return;
@@ -1433,6 +1459,13 @@ function loved(n, why) {
   S.loveGot[why] = got + 1;
   const was = loveLevel(); S.love = Math.min(99999, (S.love || 0) + n);
   if (loveLevel() > was) cheerDue = loveLevel();
+  loveNow();
+}
+// The hearts beside the date move at once, with a little jump.
+// They are changed where they stand: rebuilding the line under a finger would lose the touch that is on it.
+function loveNow() {
+  const e = $('top').querySelector('[data-go=pet]'); if (!e) return;
+  e.innerHTML = heartsSVG(); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump');
 }
 // Time together. A clock is open all day and all night, so being open is not enough: nobody is keeping a clock company
 // in an empty room. "Here" is a touch or a key in the last five minutes, or a study round in progress, and not while
@@ -1455,7 +1488,7 @@ function togAdd(add, d, study) {
   if (due > g.p) {
     const was = loveLevel(); S.love = Math.min(99999, (S.love || 0) + due - g.p); g.p = due; if (loveLevel() > was) cheerDue = loveLevel();
     if (!study && !sheetOpen && !inBed) fx('heart');                           // a small sign that it counted; nothing during a study round
-    save();
+    save(); loveNow();
   } else if (Math.floor(g.s / 60) !== minute) save();                          // so closing the clock loses under a minute of it
 }
 // Ticks never fall exactly on the start and the end of a round, so a part of a second is always left over when one
@@ -1588,15 +1621,19 @@ const DO = {
   },
   pet: async () => { loved(1, 'pet'); save(); pose('happy'); SND.chirp(); fx('heart', 2 + (loveLevel() >> 1)); if (S.chat && Math.random() < .3) say(pick(PATS), 2600); await nap(1100); }
 };
-const act = k => { if (S.hatched && !ringing) run(2, async () => { if (inBed && k !== 'pet') await outOfBed(); await DO[k](); }); };
+const act = async k => {
+  if (!S.hatched || ringing) return;
+  if (k !== 'pet' && playStop()) for (let t = 0; busy >= 2 && t < 2000; t += 50) await wait(50);   // a game is put away for a meal, a drink or a bath
+  run(2, async () => { if (inBed && k !== 'pet') await outOfBed(); await DO[k](); });
+};
 // Hunger, thirst and dust creep up slowly, more slowly overnight, and never past "a bit peckish".
 function decay() {
   const t = Date.now(), h = clamp((t - (S.at || t)) / 36e5, 0, 240) * (night() ? .4 : 1);
-  S.lv.food = clamp(S.lv.food - h / 11, .12, 1); S.lv.water = clamp(S.lv.water - h / 9, .12, 1); S.lv.clean = clamp(S.lv.clean - h / 34, .12, 1); S.at = t;
+  S.lv.food = clamp(S.lv.food - h / 11, .12, 1); S.lv.water = clamp(S.lv.water - h / 9, .12, 1); S.lv.clean = clamp(S.lv.clean - h / 34, .12, 1); S.lv.play = clamp((+S.lv.play || 0) - h / 16, .12, 1); S.at = t;
 }
 let careKey = '';
 function care() {
-  for (const k of ['food', 'water', 'clean']) { const b = $('c-' + k); if (!b) continue; b.querySelector('.lv').style.strokeDashoffset = (97.4 * (1 - S.lv[k])).toFixed(1); b.classList.toggle('low', S.lv[k] < .3); }
+  for (const k of ['food', 'water', 'clean', 'play']) { const b = $('c-' + k); if (!b) continue; b.querySelector('.lv').style.strokeDashoffset = (97.4 * (1 - S.lv[k])).toFixed(1); b.classList.toggle('low', S.lv[k] < .3); }
   pet.style.setProperty('--mud', clamp((.5 - S.lv.clean) * 2.4, 0, .85).toFixed(2));
   const key = LOOK.treat + (S.lv.food < .16) + (S.lv.water < .16); if (key !== careKey) { careKey = key; bowls(); }
 }
@@ -1622,7 +1659,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, lv: { food: .62, water: .5, clean: .9 } }); save();
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -1659,7 +1696,7 @@ function checkAlarms(t) {
 }
 function ring(a, d, n) {
   ringing = { a, due: d, t0: Date.now(), k: 0, n };
-  closeSheet(); uncoach(); noteHide(); sessionType('playback'); app.classList.add('ringing'); $('ring').hidden = false; $('snooze').innerHTML = `Snooze<small>${S.snooze} minutes</small>`;
+  closeSheet(); uncoach(); noteHide(); playStop(); sessionType('playback'); app.classList.add('ringing'); $('ring').hidden = false; $('snooze').innerHTML = `Snooze<small>${S.snooze} minutes</small>`;
   if (S.amb.on) { S.amb.on = false; S.amb.end = 0; } ambSync();                 // sleep sounds give way to the alarm, and stay off
   wakeUp(); audio();
   run(4, async () => {
@@ -1709,6 +1746,7 @@ function pills() {
   else if (clockBad()) p = ['warn', ICO.warn, 'The time may be wrong'];
   else if (S.hatched && !soundOn()) p = ['warn', ICO.mute, 'Tap once to turn sound on'];
   else if (bat && !bat.charging && bat.level <= .2) p = ['warn', ICO.plug, `Battery ${Math.round(bat.level * 100)}%. Plug me in`];
+  else if (GAME && GAME.k === 'catch' && !ringing) p = ['', ICO.play, `Caught ${GAME.got}`];
   else if (S.focus && S.focus.k !== 'ask' && !ringing) p = ['', ICO.book, `${S.focus.k === 'focus' ? 'Studying' : 'Break'} ${mmss(S.focus.end - Date.now())}`];
   else if (ambPlaying()) p = ['', ICO.moon, S.amb.mins ? `Sleep sounds ${ambLeft()} min. Tap to stop` : 'Sleep sounds on. Tap to stop'];
   else if (S.missed && !ringing) { const m = new Date(S.missed.at), n = dayNo(now()) - dayNo(m);        // an old note says which day it was
@@ -1758,7 +1796,7 @@ function perch() { seen = Date.now(); if (ringing) quiet(true); else if (app.cla
 function listen() {
   addEventListener('pointerdown', () => { audio(); stayAwake(); loved(1, 'hello'); awake = seen = Date.now(); if (peekUntil && Date.now() > peekUntil - 6500) peekUntil = 0; }, true);
   $('night').onclick = $('dim').onclick = wakeUp;
-  $('dock').onclick = e => { const b = e.target.closest('button'); if (b) act(b.id.slice(2)); };
+  $('dock').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.id === 'c-play') playAsk(); else act(b.id.slice(2)); } };
   pet.onclick = () => { if (inBed) { fx('heart'); blink(); } else act('pet'); };
   $('egg').onclick = tapEgg;
   $('say').onclick = e => { const b = e.target.closest('button'); if (!b || !asking) return; if ('who' in b.dataset) named(b.dataset.who || ($('who') || {}).value); else answer(+b.dataset.a); };
@@ -1785,8 +1823,8 @@ function listen() {
   // so the time is fitted to the window again each time some arrives.
   const refit = () => { fitClock(); orbFade(); };
   if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
-  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
-    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
+  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
+    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
 }
 
 // ============================================================================
@@ -1999,7 +2037,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2280,6 +2318,105 @@ function riseFor(t) {
   risen = t + Math.min(untilUp(t), 18e5); light();
 }
 
+// ---- playing together --------------------------------------------------------------
+// A touch on Play and the friend asks what to play. A game here is for the fun of it: there is nothing to lose,
+// and playing counts toward love whether the seed was found or not. An alarm ends a game at once; at night, with
+// the friend in bed, there is no game, and a study round is finished first.
+const PLAYSAY = {
+  found: ['You found it!', 'Yes! Sharp eyes.', 'Right there. Well spotted!'],
+  miss: ['It was under the other one. Good try!', 'So close. It hid well.', 'Not that one. It fooled me too.'],
+  end: ['That was fun. Thank you!', 'Good game. Let\u2019s do that again some time.', 'I love playing with you.'],
+  caught: ['What a team.', 'That was fun.', 'High five!']
+};
+const PLAYLINES = ['What shall we play?', 'Cups', 'Catch', 'Watch the seed.', 'Where is it?', 'Left', 'Right', 'Again?', 'One more', 'That was fun', 'Catch them with me!',
+  'They all got away. That was fun anyway!', 'Let\u2019s play tomorrow. Sleep well.', 'Let\u2019s finish this round first.', 'Fancy a game some time?', 'You caught 3!'];
+const SEEDSVG = '<svg class="seed" viewBox="0 0 24 16"><ellipse cx="12" cy="9" rx="8" ry="5.400" fill="#D99A1E" transform="rotate(-14 12 9)"/><path d="M6.500 8q5.500-3 10.500-.500" fill="none" stroke="#F4CF6A" stroke-width="1.600" stroke-linecap="round"/></svg>';
+const CUPSVG = '<svg viewBox="0 0 40 36"><ellipse cx="20" cy="33.500" rx="16" ry="2.200" fill="rgba(20,24,46,.18)"/><path d="M5.500 33L9 8.500Q10 2 20 2t11 6.500L34.500 33Z" fill="#F6E7C8" stroke="#8A6A45" stroke-width="1.100" stroke-linejoin="round"/><path d="M9.500 14.500h21" stroke="var(--fav)" stroke-width="3.400" stroke-linecap="round"/><path d="M7.600 29.400h24.800" stroke="#DDBB86" stroke-width="2" stroke-linecap="round"/></svg>';   // cream cups with a stripe in the room's colour: they stand out on a rug of any colour
+let GAME = null, playTok = 0;
+function playOver() { GAME = null; $('play').innerHTML = ''; pills(); }
+// Put a game away on the spot. An alarm does this, and so does a second touch on Play or a touch on Feed, Water or Bath.
+function playStop() { if (!GAME) return false; if (asking && asking.fn) hush(); playOver(); return true; }
+function played() { loved(1, 'play'); S.lv.play = 1; care(); save(); }
+function playAsk() {
+  if (!S.hatched || ringing) return;
+  if (playStop()) return;
+  if (inBed) { wakeUp(); say('Let\u2019s play tomorrow. Sleep well.', 4200); return; }
+  if (S.focus && S.focus.k === 'focus') { say('Let\u2019s finish this round first.', 4200); return; }
+  askOwn('What shall we play?', 'Cups', 'Catch', playStart);
+}
+// The friend finishes what it is doing first (a meal, a bath); then the game begins.
+async function playStart(n) {
+  const k = ++playTok;
+  for (let t = 0; busy >= 2 && t < 20000; t += 100) await wait(100);
+  if (k === playTok && busy < 2 && !ringing && !inBed && !GAME) run(2, n ? catchGame : cupsGame);
+}
+
+// Cups: a seed goes under one of two cups, the cups change places a few times, and you say where it is.
+async function cupsGame() {
+  const L = $('play'); let n = 0, G = null;
+  const over = () => want > busy || GAME !== G;                                    // an alarm is waiting, or the game was put away
+  const pause = async ms => { for (let t = 0; t < ms && !over(); t += 100) await wait(Math.min(100, ms - t)); };
+  await go(0); if (want > busy) return; pose('idle');
+  L.onclick = e => { const c = e.target.closest('.cup'); if (c && G && GAME === G && G.ready && G.pick === null) { hush(); G.pick = +c.dataset.i; } };
+  for (;;) {
+    const seed = Math.random() < .5 ? 0 : 1; let pos = [0, 1];                    // pos[i]: the side cup i is on, 0 left and 1 right
+    L.innerHTML = [0, 1].map(i => `<button class="cup">${i === seed ? SEEDSVG : ''}<span class="shell">${CUPSVG}</span></button>`).join('');
+    const cups = [...L.children], place = () => cups.forEach((c, i) => { c.style.setProperty('--cx', pos[i] ? 10.5 : -10.5); c.dataset.i = pos[i]; c.setAttribute('aria-label', pos[i] ? 'The cup on the right' : 'The cup on the left'); });
+    place(); const g = GAME = G = { k: 'cups', at: seed, ready: false, n: ++n, pick: null, again: null };
+    say('Watch the seed.', 2200); await pause(500); if (over()) break;
+    cups[seed].classList.add('up'); await pause(1300); cups[seed].classList.remove('up'); await pause(600);
+    for (let s = 3 + (Math.random() * 3 | 0); s > 0 && !over(); s--) { pos = [pos[1], pos[0]]; cups[0].classList.toggle('over'); place(); SND.pop(); await pause(520); }
+    if (over()) break;
+    g.at = pos[seed]; g.ready = true;
+    askOwn('Where is it?', 'Left', 'Right', k => { g.pick = k; }, 60000);
+    for (let t = 0; t < 60000 && g.pick === null && !over(); t += 100) await wait(100);
+    if (g.pick === null || over()) break;                                         // no answer is fine: the cups are put away
+    const hit = g.pick === g.at; g.ready = false;
+    cups.forEach(c => c.classList.add('up')); played(); pose('happy'); if (hit) { SND.chirp(); fx('star', 3); }
+    say(pick(hit ? PLAYSAY.found : PLAYSAY.miss), 3800); await pause(2600); if (over()) break;
+    cups.forEach(c => c.classList.remove('up')); await pause(500); if (over()) break;
+    askOwn('Again?', 'One more', 'That was fun', k => { g.again = k; }, 30000);
+    for (let t = 0; t < 30000 && g.again === null && !over(); t += 100) await wait(100);
+    if (over()) break;
+    if (g.again !== 0) { if (g.again === 1) { pose('happy'); playOver(); say(pick(PLAYSAY.end), 4200); await nap(1600); } break; }
+  }
+  if (G && GAME === G) playStop();
+  L.onclick = null;
+}
+
+// Catch: seeds fall for twenty seconds, and the friend runs to wherever a finger (or the pointer) is.
+async function catchGame() {
+  const L = $('play'), LONG = 20000, EVERY = 1600, FALL = 2600;
+  await go(0); if (want > busy) return;
+  const G = GAME = { k: 'catch', got: 0, sent: 0, tx: 0 }, over = () => want > busy || GAME !== G;
+  pills(); say('Catch them with me!', 2200);
+  const a = app.getBoundingClientRect(), p = pet.getBoundingClientRect(), y0 = $('sill').getBoundingClientRect().bottom - a.top, yC = p.top - a.top + p.height * .3, yE = p.bottom - a.top - U * 3;
+  const tC = FALL * clamp((yC - y0) / Math.max(1, yE - y0), .2, .95), lim = WU / 2 - 11;
+  const aim = e => { G.tx = clamp((e.clientX - a.left - a.width / 2) / U, -lim, lim); };
+  addEventListener('pointermove', aim); addEventListener('pointerdown', aim);
+  pet.style.transitionDuration = '60ms';
+  for (let t = 0, next = 1000; t < LONG + FALL && !over(); t += 50) {
+    if (t >= next && t < LONG) {
+      next += EVERY; G.sent++;
+      const x = clamp(rnd(-.5, .5) * (WU - 30), -lim, lim), star = Math.random() < .12, el = document.createElement('i');
+      el.className = 'drop'; el.style.setProperty('--dx', x.toFixed(1)); el.style.top = y0.toFixed(0) + 'px';
+      el.innerHTML = star ? `<svg viewBox="0 0 24 24">${STAR(12, 12, 10, '#FFD84D')}</svg>` : SEEDSVG.replace('class="seed" ', '');
+      L.append(el);
+      try { el.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${(yE - y0).toFixed(0)}px) rotate(${star ? 180 : 80}deg)` }], { duration: FALL, easing: 'linear', fill: 'forwards' }); } catch (e) { }
+      setTimeout(() => { if (GAME === G && el.isConnected && Math.abs(x - X) <= 7.5) { G.got++; el.remove(); SND.pop(); pills(); } }, tC);
+      setTimeout(() => el.remove(), FALL);
+    }
+    const d = clamp(G.tx - X, -3.2, 3.2);
+    if (Math.abs(d) > .2) { X += d; placePet(); pet.style.setProperty('--lx', d > 0 ? 2.4 : -2.4); if (!pet.classList.contains('walk')) pose('walk'); }
+    else if (pet.classList.contains('walk')) { pet.style.setProperty('--lx', 0); pose('idle'); }
+    await wait(50);
+  }
+  removeEventListener('pointermove', aim); removeEventListener('pointerdown', aim); pet.style.setProperty('--lx', 0);
+  const stop = over(); if (GAME === G) playOver(); if (stop) return;
+  played(); pose('happy'); if (G.got) { SND.chirp(); fx('star', 3); }
+  say(G.got ? `You caught ${G.got}! ${pick(PLAYSAY.caught)}` : 'They all got away. That was fun anyway!', 5200); await nap(2400);
+}
+
 // ============================================================================
 // SHEET: alarms, and everything that can be changed.
 // ============================================================================
@@ -2377,7 +2514,7 @@ function tabClock() {
       : `<span class="face" style="font-family:${f[2] === 'Inter' ? '-apple-system,BlinkMacSystemFont,Inter' : `'${f[2]}'`},sans-serif;font-weight:${f[3]};letter-spacing:${f[4]}em">9:41</span>`;
   return miniBox()
     + group('Face', strip(FACES.map(f => tile('face', f[0], f[1], sample(f), '', 'wide'))))
-    + group('Layout', segRow('Size', 'size', [[0, 'Small'], [1, 'Medium'], [2, 'Large']]) + (HU > 125 ? segRow('Sits', 'cpos', [['top', 'High'], ['mid', 'Centred']]) : '') + sw('date', 'Show the date') + sw('secs', 'Show seconds') + sw('h24', '24-hour time'));
+    + group('Layout', segRow('Size', 'size', [[0, 'Small'], [1, 'Medium'], [2, 'Large']]) + (HU > 125 ? segRow('Sits', 'cpos', [['top', 'High'], ['mid', 'Centred']]) : '') + sw('date', 'Show the date') + sw('hearts', 'Show the hearts', 'How close you two are, beside the date.') + sw('secs', 'Show seconds') + sw('h24', '24-hour time'));
 }
 function tabSound() {
   return ambCard() + group('Volume', range('vol', 0, 100, 'Chirps and the hourly call'), 'Alarms are never quieter than a little over half.')
@@ -2539,7 +2676,7 @@ function start(hot) {
   try { app.classList.toggle('blur', (navigator.hardwareConcurrency || 4) > 4 && (CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-backdrop-filter', 'blur(2px)'))); } catch (e) { }
   if (/kiosk/.test(location.hash)) app.style.cursor = 'none';
   $('bAl').innerHTML = ICO.alarm; $('bMore').innerHTML = ICO.more; $('tub').innerHTML = TUB; $('desk').innerHTML = STUDYDESK; $('mail').innerHTML = MAILSVG;
-  $('dock').innerHTML = [['food', 'Feed', ICO.feed], ['water', 'Water', ICO.water], ['clean', 'Bath', ICO.bath]].map(([k, l, ic]) =>
+  $('dock').innerHTML = [['food', 'Feed', ICO.feed], ['water', 'Water', ICO.water], ['clean', 'Bath', ICO.bath], ['play', 'Play', ICO.play]].map(([k, l, ic]) =>
     `<button id="c-${k}" aria-label="${l}"><svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="lv" cx="18" cy="18" r="15.5"/>${ic.replace('<svg ', '<svg x="9.9" y="9.9" width="16.2" height="16.2" ')}</svg><span>${l}</span></button>`).join('');
   stars(); listen(); onWeb(); decay(); apply(); mailShow();
   if (!S.hatched) showEgg();
