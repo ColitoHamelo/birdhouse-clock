@@ -852,8 +852,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 8;
-const BUILT = 1798635436139;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 9;
+const BUILT = 1798640820939;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -2288,7 +2288,10 @@ const TABS = [['today', 'Today'], ['alarms', 'Alarms'], ['pet', 'Friend'], ['wea
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
-let tab = 'pet', ED = null, volT = 0;
+let tab = 'pet', own = 'pet', ED = null, volT = 0;
+// The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
+// last used there: a visit to Today or Alarms in between does not move it.
+const keep = k => { if (k !== 'today' && k !== 'alarms') own = k; return k; };
 
 // ---- the parts every tab is built from -----------------------------------------
 const getp = k => k.split('.').reduce((o, p) => o[p], S);
@@ -2438,7 +2441,7 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; if (t) tab = t; ED = null; CD = null; TV = ''; sheetOpen = true; hush();
+  if (ringing) return; tab = keep(t || own); ED = null; CD = null; TV = ''; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
@@ -2500,7 +2503,7 @@ function action(a) {
 sheet.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = D.tab; ED = null; CD = null; TV = ''; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; TV = ''; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
