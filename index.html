@@ -322,7 +322,8 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 #say .ab{display:flex;gap:calc(var(--u)*2);justify-content:center;margin-top:calc(var(--u)*1.8);padding-bottom:calc(var(--u)*.6)}
 #say .ab button{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4.2);border-radius:calc(var(--u)*4.8);background:var(--fav);color:#fff;font-weight:700;font-size:calc(var(--u)*4)}
 #say .ab button:active{transform:scale(.96)}
-.hearts{display:flex;gap:calc(var(--u)*.8);flex:none}.hearts svg{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);fill:var(--line)}.hearts .full{fill:#F0567A}
+.hearts{display:flex;gap:calc(var(--u)*.6);flex:none}.hearts svg{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3);fill:var(--line)}.hearts .full{fill:#F0567A}
+b.two{text-align:right;flex:none;font-weight:600;line-height:1.3}
 .lovebar{height:calc(var(--u)*1.2);background:var(--line);margin:0 calc(var(--u)*3.6) calc(var(--u)*2.8);border-radius:calc(var(--u)*.6);overflow:hidden}.lovebar i{display:block;height:100%;background:#F0567A;border-radius:inherit}
 .sw[disabled]{opacity:.4}
 #say .who{display:flex;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.8)}
@@ -851,8 +852,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 7;
-const BUILT = 1798619208062;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 8;
+const BUILT = 1798635436139;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -900,7 +901,8 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false,
+  together: { d: 0, s: 0, p: 0, all: 0 },      // time spent together: the day, seconds that day, points given for them, seconds in all
   amb: { on: false, end: 0, mins: 30, lv: { rain: 60, fire: 0, waves: 0, wind: 0, brook: 0, crickets: 0 } },     // sleep sounds: each one's share of the mix, and how long they play
   dawn: 10,                                                                                                 // minutes of gentle morning before an alarm; 0 is off
   post: { from: '', draft: [], seal: [], got: [], day: 0, wait: null, kept: [] }
@@ -942,6 +944,7 @@ function adopt(o) {
   for (const k in d.amb.lv) S.amb.lv[k] = clamp(Math.round(+S.amb.lv[k]) || 0, 0, 100);
   if (![0, 15, 30, 60].includes(S.amb.mins)) S.amb.mins = 30; S.amb.on = false; S.amb.end = 0;      // sleep sounds never start again by themselves when the clock is reopened
   if (![0, 5, 10, 20].includes(S.dawn)) S.dawn = 10;
+  { const g = S.together && typeof S.together === 'object' ? S.together : {}, n = v => Math.max(0, Math.floor(+v) || 0); S.together = { d: n(g.d), s: n(g.s), p: n(g.p), all: n(g.all) }; }
   if (!S.loveGot || typeof S.loveGot !== 'object') S.loveGot = {}; S.love = Math.max(0, +S.love || 0); S.you = String(S.you || '').slice(0, 16);
   for (const k in S) if (S[k] === undefined) S[k] = d[k];
   if (!SP[S.sp]) S.sp = 'bird';
@@ -1418,8 +1421,8 @@ async function brain() {
   }
 }
 
-// ---- love: it grows with every kindness and never goes down ---------------------
-const LOVE = [[0, 'Just met'], [8, 'Friends'], [30, 'Good friends'], [80, 'Close friends'], [170, 'Best friends']];
+// ---- love: it grows with every kindness and with time together, and never goes down
+const LOVE = [[0, 'Just met'], [8, 'Friends'], [30, 'Good friends'], [80, 'Close friends'], [170, 'Best friends'], [320, 'Kindred spirits'], [560, 'Family'], [900, 'Forever friends']];
 const loveLevel = (p = S.love) => LOVE.reduce((l, [n], i) => p >= n ? i : l, 0);
 const LOVECAP = { pet: 6, food: 4, water: 4, clean: 2, alarm: 3, hello: 1, chat: 5, study: 4, note: 1 };   // a little each day goes further than a lot at once
 let cheerDue = 0;
@@ -1431,6 +1434,33 @@ function loved(n, why) {
   const was = loveLevel(); S.love = Math.min(99999, (S.love || 0) + n);
   if (loveLevel() > was) cheerDue = loveLevel();
 }
+// Time together. A clock is open all day and all night, so being open is not enough: nobody is keeping a clock company
+// in an empty room. "Here" is a touch or a key in the last five minutes, or a study round in progress, and not while
+// the friend is asleep in bed. The first hour of a day counts fastest (a point every five minutes); after that more time
+// still gives more, a point every quarter of an hour, so there is never a reason to grind. Nothing is ever taken away,
+// and the friend never asks anyone to stay.
+const NEAR = 3e5, togDue = s => Math.floor(Math.min(s, 3600) / 300) + Math.floor(Math.max(0, s - 3600) / 900);
+let seen = 0, togAt = 0, togMs = 0;
+function together(t, d) {
+  const dt = t - togAt; togAt = t;
+  if (!(dt > 0 && dt <= 5000) || !S.hatched || document.hidden) return;        // the first tick, a phone that slept, a page nobody can see
+  const study = !!S.focus && S.focus.k === 'focus';
+  if (!study && (t - seen >= NEAR || abed(d))) return;                         // nobody here, or the friend is asleep in bed
+  togMs += dt; const add = Math.floor(togMs / 1000); if (add) { togMs -= add * 1000; togAdd(add, d, study); }
+}
+function togAdd(add, d, study) {
+  const g = S.together, day = dayNo(d); if (g.d !== day) { g.d = day; g.s = 0; g.p = 0; }
+  const minute = Math.floor(g.s / 60); g.s += add; g.all += add;
+  const due = togDue(g.s);
+  if (due > g.p) {
+    const was = loveLevel(); S.love = Math.min(99999, (S.love || 0) + due - g.p); g.p = due; if (loveLevel() > was) cheerDue = loveLevel();
+    if (!study && !sheetOpen && !inBed) fx('heart');                           // a small sign that it counted; nothing during a study round
+    save();
+  } else if (Math.floor(g.s / 60) !== minute) save();                          // so closing the clock loses under a minute of it
+}
+// Ticks never fall exactly on the start and the end of a round, so a part of a second is always left over when one
+// ends. It is counted as a whole one: 25 minutes side by side is 25 minutes, every time.
+function togFlush() { if (togMs > 0) { togMs = 0; togAdd(1, now(), true); } }
 const cheer = l => run(1, async () => { await go(0); pose('happy'); confetti(30); SND.box(); fx('heart', 5); say(yo(`We\u2019re ${LOVE[l][1].toLowerCase()} now.`), 6500); await nap(2800); });
 
 // ---- things it says: always kind, never a telling-off ------------------------------
@@ -1592,7 +1622,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, lv: { food: .62, water: .5, clean: .9 } }); save();
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, lv: { food: .62, water: .5, clean: .9 } }); save();
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -1710,7 +1740,7 @@ function tick() {
   if (gone) return;
   const d = now(), t = +d, m = d.getHours() * 60 + d.getMinutes();
   try {
-    drawTime(d); checkAlarms(t); dawnCheck(t); sleepCheck(); ambTick();
+    drawTime(d); checkAlarms(t); dawnCheck(t); sleepCheck(); ambTick(); together(t, d);
     if (m !== lastMin) {
       const first = lastMin < 0; lastMin = m;
       decay(); dress(); sky(); care(); drawTop(d); shift(); wxFetch(); mailShow();
@@ -1724,9 +1754,9 @@ function tick() {
 
 // ---- touches, keys and the perch -----------------------------------------------
 // A switch behind the perch can be wired to act as the space bar.
-function perch() { if (ringing) quiet(true); else if (app.classList.contains('asleep')) wakeUp(); else { wakeUp(); act('pet'); } }
+function perch() { seen = Date.now(); if (ringing) quiet(true); else if (app.classList.contains('asleep')) wakeUp(); else { wakeUp(); act('pet'); } }
 function listen() {
-  addEventListener('pointerdown', () => { audio(); stayAwake(); loved(1, 'hello'); awake = Date.now(); if (peekUntil && Date.now() > peekUntil - 6500) peekUntil = 0; }, true);
+  addEventListener('pointerdown', () => { audio(); stayAwake(); loved(1, 'hello'); awake = seen = Date.now(); if (peekUntil && Date.now() > peekUntil - 6500) peekUntil = 0; }, true);
   $('night').onclick = $('dim').onclick = wakeUp;
   $('dock').onclick = e => { const b = e.target.closest('button'); if (b) act(b.id.slice(2)); };
   pet.onclick = () => { if (inBed) { fx('heart'); blink(); } else act('pet'); };
@@ -1742,6 +1772,7 @@ function listen() {
   $('snooze').onclick = () => quiet(true); $('stop').onclick = () => quiet(false);
   $('pills').onclick = () => { if (S.focus && /^(Studying|Break) /.test($('pills').innerText.trim())) studyPill(); else if (S.amb.on && pillKey.includes('Sleep sounds')) { ambStop(); toast('Sleep sounds off.'); } else if (S.missed && pillKey.includes('Missed')) { S.missed = null; save(); pills(); } else if (newer && pillKey.includes('New edition')) { save(); location.reload(); } };
   addEventListener('keydown', e => {
+    seen = Date.now();                                                                     // any key at all means someone is here
     if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === ' ' || e.key === 'Enter') { if (sheetOpen && !ringing) return; e.preventDefault(); audio(); perch(); }
     else if (e.key === 'Escape') { if (ringing) quiet(false); else if (sheetOpen) closeSheet(); }
@@ -1850,7 +1881,7 @@ const STUDYSAY = {
 const studyGo = () => run(1.5, studySit);       // above pottering about, below anything you ask for
 function studyStart() {
   if (!S.hatched || ringing) return;
-  S.focus = { k: 'focus', end: Date.now() + S.fl * 6e4, n: 1 }; save(); closeSheet(); wakeUp(); pills();
+  S.focus = { k: 'focus', end: Date.now() + S.fl * 6e4, n: 1, l0: S.love }; save(); closeSheet(); wakeUp(); pills();
   say(yo(pick(STUDYSAY.start), .5), 4200); studyGo();
 }
 function studyStop(early) {
@@ -1881,15 +1912,16 @@ async function studyTurn(f) {
   const t = Date.now(), stale = t - f.end > 6e5;            // found long after it ended: count it, and say nothing
   if (f.k === 'focus') {
     const d = dayNo(now()), st = S.studied; if (st.day !== d) { st.day = d; st.n = 0; }
-    st.n++; st.all++; st.min += S.fl; loved(2, 'study');
+    togFlush(); st.n++; st.all++; st.min += S.fl; loved(2, 'study');
     S.focus = stale ? null : { k: 'break', end: t + S.fb * 6e4, n: f.n }; save(); if (stale) return;
+    if (f.l0 >= 0) { const more = S.love - f.l0; toast(`${S.fl} minutes side by side.${more > 0 ? ` Love grew by ${more}.` : ''}`); }      // what the round was worth
     pose('happy'); SND.chime(); fx('star', 3); say(yo(pick(STUDYSAY.done), .4), 5200); await nap(2600);
   } else if (f.k === 'break' && !stale) {
     S.focus = { k: 'ask', end: t + 6e4, n: f.n }; save();
     await go(0); pose('wave'); SND.chirp();
     askOwn('Ready for another round?', 'One more', 'Done for now', n => {
       if (n) return studyStop();
-      S.focus = { k: 'focus', end: Date.now() + S.fl * 6e4, n: f.n + 1 }; save(); pills(); say('Here we go.', 2600);
+      S.focus = { k: 'focus', end: Date.now() + S.fl * 6e4, n: f.n + 1, l0: S.love }; save(); pills(); say('Here we go.', 2600);
     }, 6e4);
     await nap(1200);
   } else { S.focus = null; lastPas = Date.now(); save(); if (asking && asking.fn) hush(); }      // no answer is fine: it ends quietly
@@ -1967,7 +1999,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -1999,7 +2031,7 @@ function studyCard() {
   const tally = st.all ? `<div class="row"><span>Rounds today</span><b>${today}</b></div><div class="row"><span>So far</span><b>${plural(st.all, 'round')}, ${st.min >= 60 ? `${+h.toFixed(1)} ${h === 1 ? 'hour' : 'hours'}` : `${st.min} minutes`}</b></div>` : '';
   if (f) return group('Study together', `<div class="row"><span>${f.k === 'focus' ? 'Studying' : 'On a break'}, round ${f.n}<small>${f.k === 'ask' ? 'Waiting to hear if you want another.' : mmss(f.end - Date.now()) + ' left.'}</small></span><button class="btn bad" data-act="studystop">Stop</button></div>` + tally);
   return group('Study together', segRow('Study for', 'fl', FOCUS.map(m => [m, m + ' min'])) + segRow('Then rest for', 'fb', BREAKS.map(m => [m, m + ' min'])) + tally,
-    'Your friend studies beside you, then takes the break with you. The hourly call waits while you study. Alarms still ring.')
+    'Your friend studies beside you, then takes the break with you, and time side by side brings you closer. Good for any quiet work, or an hour off your phone. The hourly call waits while you study. Alarms still ring.')
     + '<div class="acts"><button class="btn go" data-act="study">Start studying</button></div>';
 }
 function daysCard() {
@@ -2276,9 +2308,11 @@ const stageIn = () => (S.name ? `<span>${esc(S.name)}</span>` : '') + petSVG(LOO
 const stage = () => `<div class="sticky"><div class="stage idle">${stageIn()}</div></div>`;
 const miniBox = () => '<div class="sticky"><div class="mini" inert aria-hidden="true"></div></div>';
 const HEART24 = 'M12 21C-4 10 5 0 12 7c7-7 16 3 0 14z';
+const dur = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`; };
 const loveCard = () => {
+  const g = S.together, today = g.d === dayNo(now()) ? g.s : 0;
   const l = loveLevel(), nx = LOVE[l + 1], lo = LOVE[l][0], f = nx ? clamp((S.love - lo) / (nx[0] - lo), 0, 1) : 1;
-  return `<div class="card"><div class="row"><span>${LOVE[l][1]}<small>${nx ? 'Love grows each time you feed, water, bathe, pet or chat. It never goes down.' : 'As close as can be, and it never goes down.'}</small></span><span class="hearts" role="img" aria-label="${l + 1} of 5 hearts">${LOVE.map((_, i) => `<svg viewBox="0 0 24 24"${i <= l ? ' class="full"' : ''}><path d="${HEART24}"/></svg>`).join('')}</span></div><div class="lovebar"><i style="width:${(f * 100).toFixed(0)}%"></i></div></div>`;
+  return `<div class="card"><div class="row"><span>${LOVE[l][1]}<small>${nx ? 'Love grows with time together and with every kindness. It never goes down.' : 'As close as can be, and it never goes down.'}</small></span><span class="hearts" role="img" aria-label="${l + 1} of ${LOVE.length} hearts">${LOVE.map((_, i) => `<svg viewBox="0 0 24 24"${i <= l ? ' class="full"' : ''}><path d="${HEART24}"/></svg>`).join('')}</span></div><div class="lovebar"><i style="width:${(f * 100).toFixed(0)}%"></i></div><div class="row"><span>Time together<small>It counts while you are here: studying side by side, or a touch now and then.</small></span><b class="two">${dur(today)} today<small>${dur(g.all)} in all</small></b></div></div>`;
 };
 const WXWORD = { clear: 'clear', cloudy: 'cloudy', rain: 'rain', snow: 'snow' };
 const realCard = () => {
@@ -2456,7 +2490,7 @@ function action(a) {
     setTimeout(() => { if (sheetOpen) drawSheet(); }, 500); return false;
   }
   else if (name === 'egg' || name === 'wrap') {
-    toast(name === 'egg' ? 'Start again with a surprise egg?' : 'Put your friend back in its egg?', 'Yes', () => { Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
+    toast(name === 'egg' ? 'Start again with a surprise egg?' : 'Put your friend back in its egg?', 'Yes', () => { Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
       if (S.post.wait) S.post.seal.unshift(S.post.wait); Object.assign(S.post, { wait: null, day: 0, kept: [] }); noteHide(); mailShow(); save(); closeSheet(); showEgg(); }); return false;
   }
   else if (name === 'reset') {
