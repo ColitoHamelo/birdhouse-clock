@@ -271,6 +271,12 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 .btn{min-height:calc(var(--u)*11.4);padding:0 calc(var(--u)*4.4);border-radius:calc(var(--u)*3.2);background:var(--card);font-weight:600;flex:none}
 .btn.go{background:var(--fav);color:#fff}.btn.soft{background:var(--line)}.btn.bad{color:#D8343A}
 .btn.sq{width:calc(var(--u)*11.4);padding:0;font-size:calc(var(--u)*5.4);line-height:1}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}a.btn.go{color:#fff}
+/* said plainly: when an alarm can ring */
+.card.truth{box-shadow:inset 0 0 0 calc(var(--u)*.5) #F0B93A}
+.truth b{display:block;margin-bottom:calc(var(--u)*.8)}
+.steps{margin:0;padding:0 calc(var(--u)*1) 0 calc(var(--u)*5.5);font-size:calc(var(--u)*3.8);line-height:1.5}.steps b{display:inline;margin:0}
+.truth .sub{margin:calc(var(--u)*1) 0 0}.truth .row.col>small{color:var(--mute);font-size:calc(var(--u)*3.4);line-height:1.36}
 .acts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*3)}
 .stp{display:flex;align-items:center;gap:calc(var(--u)*1.4);flex:none}.stp b{min-width:calc(var(--u)*19);text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 #sheet input[type=text],#sheet textarea{width:100%;font-size:max(16px,calc(var(--u)*4.1));border:0;background:var(--well);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2.6) calc(var(--u)*3);color:inherit;user-select:text;-webkit-user-select:text;line-height:1.35}
@@ -392,6 +398,7 @@ html.app body{touch-action:pan-x pan-y}
 /* ---- edition 7: sleep and waking ---- */
 .seg.wrap{flex-wrap:wrap}
 @media (max-width:520px){.seg.wrap button{flex-basis:40%}}   /* on a narrow screen four choices sit two and two */
+@media (max-width:520px){.seg.wrap.n5 button{flex-basis:30%}}   /* and five sit three and two */
 /* a gentle morning: for a while before an alarm the dark lifts off the room, slowly. A touch lifts the rest at once. */
 #app.dawn #dim{opacity:calc((1 - var(--dawn,0))*.92);pointer-events:auto;transition:opacity 2s linear}
 
@@ -868,8 +875,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 10;
-const BUILT = 1798646859877;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 11;
+const BUILT = 1798651629674;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -918,9 +925,9 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, hearts: true,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, hearts: true, rest: 0,
   together: { d: 0, s: 0, p: 0, all: 0 },      // time spent together: the day, seconds that day, points given for them, seconds in all
-  amb: { on: false, end: 0, mins: 30, lv: { rain: 60, fire: 0, waves: 0, wind: 0, brook: 0, crickets: 0 } },     // sleep sounds: each one's share of the mix, and how long they play
+  amb: { on: false, end: 0, mins: 30, lv: { rain: 60, fire: 0, waves: 0, wind: 0, brook: 0, crickets: 0, white: 0, pink: 0, brown: 0, green: 0, fan: 0 } },     // sleep sounds: each one's share of the mix, and how long they play
   dawn: 10,                                                                                                 // minutes of gentle morning before an alarm; 0 is off
   post: { from: '', draft: [], seal: [], got: [], day: 0, wait: null, kept: [] }
 };
@@ -961,6 +968,7 @@ function adopt(o) {
   for (const k in d.amb.lv) S.amb.lv[k] = clamp(Math.round(+S.amb.lv[k]) || 0, 0, 100);
   if (![0, 15, 30, 60].includes(S.amb.mins)) S.amb.mins = 30; S.amb.on = false; S.amb.end = 0;      // sleep sounds never start again by themselves when the clock is reopened
   if (![0, 5, 10, 20].includes(S.dawn)) S.dawn = 10;
+  if (![0, 1, 5, 15].includes(S.rest)) S.rest = 0;      // minutes left alone by day before the screen rests; 0 is never
   { const g = S.together && typeof S.together === 'object' ? S.together : {}, n = v => Math.max(0, Math.floor(+v) || 0); S.together = { d: n(g.d), s: n(g.s), p: n(g.p), all: n(g.all) }; }
   if (!S.loveGot || typeof S.loveGot !== 'object') S.loveGot = {}; S.love = Math.max(0, +S.love || 0); S.you = String(S.you || '').slice(0, 16);
   for (const k in S) if (S[k] === undefined) S[k] = d[k];
@@ -1285,7 +1293,8 @@ function drawTop(d) {
   const al = a ? `${ICO.bell}${soon ? '' : DN[a.getDay()] + ' '}${fmt(a.getHours(), a.getMinutes())}` : '';
   const h = (S.date ? `<span>${esc(date)}</span>` : '') + (al ? `<span data-go="alarms">${al}</span>` : '') + (S.hearts && S.hatched ? `<span data-go="pet">${heartsSVG()}</span>` : '');
   if (h !== topWas) $('top').innerHTML = topWas = h;                               // left alone while nothing on it changes, so a touch in progress is never lost
-  $('nsub').innerHTML = al;
+  // The dark face: at night only the next alarm, as always. Resting by day it also carries the date, like a phone that is locked.
+  $('nsub').innerHTML = (night(d) ? '' : `<span>${esc(d.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }))}</span>`) + al;
 }
 
 // ============================================================================
@@ -1659,7 +1668,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); drawTop(now());
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -1763,9 +1772,13 @@ async function stayAwake() {
 }
 
 // ---- night -----------------------------------------------------------------------
-// At bedtime the screen goes dark by itself after twenty seconds without a touch.
+// At bedtime the screen goes dark by itself after twenty seconds without a touch. By day it rests the same way only if a
+// time has been chosen for that: the clock's own lock screen. A study round, an alarm and the settings always keep it lit.
 function wakeUp() { awake = Date.now(); peekUntil = 0; app.classList.remove('asleep'); dawnLift(); }
-function sleepCheck() { app.classList.toggle('asleep', !ringing && !sheetOpen && (Date.now() < peekUntil || S.hatched && abed() && !dawning && !S.focus && Date.now() - awake > 2e4)); }
+function sleepCheck() {
+  const idle = Date.now() - awake;
+  app.classList.toggle('asleep', !ringing && !sheetOpen && (Date.now() < peekUntil || S.hatched && !dawning && !S.focus && (abed() ? idle > 2e4 : S.rest > 0 && idle > S.rest * 6e4)));
+}
 // Nothing stays on exactly the same pixels for long, which is kinder to phone screens.
 function shift() {
   const st = app.style, r = () => (rnd(-1, 1) * U * .5).toFixed(1) + 'px';
@@ -1808,7 +1821,7 @@ function listen() {
   };
   $('mail').onclick = postRead; $('note').onclick = e => { if (e.target.closest('button')) postKeep(); };
   $('snooze').onclick = () => quiet(true); $('stop').onclick = () => quiet(false);
-  $('pills').onclick = () => { if (S.focus && /^(Studying|Break) /.test($('pills').innerText.trim())) studyPill(); else if (S.amb.on && pillKey.includes('Sleep sounds')) { ambStop(); toast('Sleep sounds off.'); } else if (S.missed && pillKey.includes('Missed')) { S.missed = null; save(); pills(); } else if (newer && pillKey.includes('New edition')) { save(); location.reload(); } };
+  $('pills').onclick = () => { if (S.focus && /^(Studying|Break) /.test($('pills').innerText.trim())) studyPill(); else if (S.amb.on && pillKey.includes('Sleep sounds')) { ambStop(); toast('Sleep sounds off.'); } else if (S.missed && pillKey.includes('Missed')) { S.missed = null; save(); pills(); if (PHONE) openSheet('alarms'); } else if (newer && pillKey.includes('New edition')) { save(); location.reload(); } };
   addEventListener('keydown', e => {
     seen = Date.now();                                                                     // any key at all means someone is here
     if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -1823,7 +1836,7 @@ function listen() {
   // so the time is fitted to the window again each time some arrives.
   const refit = () => { fitClock(); orbFade(); };
   if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
-  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
+  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
     lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
 }
 
@@ -1839,6 +1852,8 @@ const IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' &&
 const ANDROID = /Android/.test(UA);
 const mq = q => { try { return matchMedia(q).matches; } catch (e) { return false; } };
 const TOUCH = IOS || ANDROID || mq('(pointer: coarse)');
+// A phone or tablet: its screen locks, and another app can come in front. The birdhouse's own screen and a computer are not.
+const PHONE = TOUCH && !DESK && !/kiosk/.test(location.hash);
 const STANDALONE = navigator.standalone === true || mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)');
 // Opened from a link inside another app (a message, a feed), the page is in that app's own small browser,
 // which cannot put anything on the Home Screen.
@@ -1857,8 +1872,8 @@ function coachHTML() {
   if (STANDALONE) how = '<p>This clock is already on your Home Screen. You opened it from its own icon.</p>';
   else if (installEvt) { how = '<p>It gets its own icon, opens full screen and works with no signal.</p>'; go = '<button class="go" data-inst="go">Install</button>'; }
   else if (INAPP) how = `<p>This page is open inside another app, which can\u2019t keep it. Open it in ${IOS ? 'Safari' : 'Chrome'} first: look for \u2022\u2022\u2022 or a compass, then \u201COpen in ${IOS ? 'Safari' : 'browser'}\u201D.</p>`;
-  else if (IOS) how = `<ol><li>Tap Share ${SHAREICO}. On newer iPhones it is under \u2022\u2022\u2022.</li><li>Choose \u201CAdd to Home Screen\u201D.</li><li>Open the clock from its new icon.</li></ol><p>${S.hatched ? 'The clock on your Home Screen starts with its own new egg.' : 'Your friend lives where it hatches, so add it first.'} If Share has no such choice, open this page in Safari itself.</p>`;
-  else if (TOUCH) how = '<p>Open your browser\u2019s menu and choose \u201CInstall app\u201D or \u201CAdd to Home screen\u201D. It gets its own icon and works with no signal.</p>';
+  else if (IOS) how = `<ol><li>Tap Share ${SHAREICO}. On newer iPhones it is under \u2022\u2022\u2022.</li><li>Choose \u201CAdd to Home Screen\u201D.</li><li>Open the clock from its new icon.</li></ol><p>${S.hatched ? 'The clock on your Home Screen starts with its own new egg.' : 'Your friend lives where it hatches, so add it first.'} If Share has no such choice, open this page in Safari itself.</p><p>An alarm rings only while the clock is open on the screen.</p>`;
+  else if (TOUCH) how = '<p>Open your browser\u2019s menu and choose \u201CInstall app\u201D or \u201CAdd to Home screen\u201D. It gets its own icon and works with no signal.</p><p>An alarm rings only while the clock is open on the screen.</p>';
   else how = '<p>Open this address on a phone or tablet, then add it to the Home Screen. In Chrome or Edge on a computer, the address bar has an install button.</p>';
   return `<div role="dialog" aria-label="Keep this clock"><b>Keep this clock on your Home Screen</b>${how}<div class="ab">${go}<button data-inst="no">${go ? 'Not now' : STANDALONE || !TOUCH ? 'Close' : 'Not now'}</button></div></div>`;
 }
@@ -1881,7 +1896,7 @@ async function shareClock() {
 // A clock that stays open for weeks would never notice a newer edition, so now and then it asks. It only
 // ever offers: reloading by itself could leave an alarm without sound until the next touch.
 async function checkNewer() {
-  if (!WEB || newer || typeof fetch !== 'function') return;
+  if (!WEB || newer || typeof fetch !== 'function' || navigator.onLine === false) return;      // with no signal there is nothing to ask
   try { const r = await fetch('version.json', { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (j && +j.built > BUILT) { newer = true; pills(); } } catch (e) { }
 }
 function onWeb() {
@@ -2037,7 +2052,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2158,7 +2173,9 @@ function todayAct(name, x, y) {
 // ---- sleep sounds --------------------------------------------------------------------
 // Each one is built from plain parts: hiss, short clicks and chirps worked out once and looped, filters, and slow
 // swells. Nothing is recorded. They play for a set time and fade out, and an alarm always quiets them first.
-const AMB = [['rain', 'Rain'], ['fire', 'Fireplace'], ['waves', 'Waves'], ['wind', 'Wind'], ['brook', 'Stream'], ['crickets', 'Crickets']];
+const AMB = [['rain', 'Rain'], ['fire', 'Fireplace'], ['waves', 'Waves'], ['wind', 'Wind'], ['brook', 'Stream'], ['crickets', 'Crickets'],
+  ['white', 'White noise'], ['pink', 'Pink noise'], ['brown', 'Brown noise'], ['green', 'Green noise'], ['fan', 'Fan']];
+const NOISE = ['white', 'pink', 'brown', 'green', 'fan'];        // the steady ones: listed apart, and heard a little differently by each ear
 const AMBMIN = [[15, '15 min'], [30, '30 min'], [60, '1 hour'], [0, 'Until morning']];
 const AMBSET = [['rain', 'Rainy night', { rain: 70, wind: 15 }], ['camp', 'Campfire', { fire: 75, crickets: 30 }], ['sea', 'Seaside', { waves: 75, wind: 20 }], ['woods', 'Woods', { brook: 60, crickets: 35, wind: 15 }]];
 const SLEEPSAY = ['Sleep well.', 'Sweet dreams.', 'I\u2019ll be right here.'];
@@ -2178,7 +2195,24 @@ function ambBuf(a, kind) {
   const chirps = (period, f, pulses) => mk(period, d => {
     for (let p = 0; p < pulses; p++) for (let i = 0, n = Math.round(.046 * sr), at = Math.round((.02 + p * .058) * sr); i < n; i++) d[at + i] += Math.sin(6.2832 * f * i / sr) * Math.sin(3.1416 * i / n) ** 2;
   });
-  return m[kind] = kind === 'hiss' ? mk(3, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; })
+  // Steady noise with a slope to it: worked out once, long enough that the ear finds no pattern in it, and with its end
+  // folded into its beginning so that the loop has no seam to click at.
+  const sloped = step => mk(12, d => {
+    const n = d.length, x = Math.round(sr * .5), s = new Float32Array(n + x); step(s);
+    for (let i = 0; i < n; i++) d[i] = s[i];
+    for (let i = 0; i < x; i++) { const p = i / x * 1.5708; d[i] = s[i] * Math.sin(p) + s[n + i] * Math.cos(p); }
+    let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(d[i]));
+    for (let i = 0; i < n; i++) d[i] *= .98 / pk;
+  });
+  const pink = s => { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;                      // the same strength in every octave
+    for (let i = -4096; i < s.length; i++) { const w = Math.random() * 2 - 1;
+      b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898;
+      if (i >= 0) s[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362; b6 = w * .115926; } };
+  const brown = s => { const k = 1 - Math.exp(-6.2832 * 60 / sr); let b = 0;                            // falling away steadily above a low rumble
+    for (let i = -8192; i < s.length; i++) { b += k * (Math.random() * 2 - 1 - b); if (i >= 0) s[i] = b; } };
+  return m[kind] = kind === 'pink' ? sloped(pink) : kind === 'brown' ? sloped(brown)
+    : kind === 'long' ? mk(12, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; })
+    : kind === 'hiss' ? mk(3, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; })
     : kind === 'crackA' ? bursts(3.7, 5, [.12, .8], [.0015, .009])
       : kind === 'crackB' ? bursts(5.3, 1.6, [.5, 1], [.004, .02])
         : kind === 'dropA' ? bursts(4.1, 9, [.05, .3], [.004, .012], [1500, 4200])
@@ -2193,6 +2227,8 @@ function ambMake(k, a, dest) {
   const vol = v => { const x = a.createGain(); x.gain.value = v; return x; };
   const lfo = (f, depth, target) => { const o = a.createOscillator(), d = a.createGain(); o.frequency.value = f; d.gain.value = depth; o.connect(d); d.connect(target); o.start(t0); live.push(o); };
   const chain = (...n) => { for (let i = 0; i < n.length - 1; i++) n[i].connect(n[i + 1]); };
+  // The same kind of noise twice, from different places in its loop, one for each ear: wide, and with no pattern to catch.
+  const wide = (kind, ...per) => { const m = a.createChannelMerger(2); for (const ch of [0, 1]) { const n = [src(kind), ...per.map(f => f())]; chain(...n); n[n.length - 1].connect(m, 0, ch); } return m; };
   g.gain.value = 0; g.connect(dest);
   if (k === 'rain') {
     const v = vol(.22); chain(src(), bq('highpass', 1100), bq('lowpass', 7200), v, g); lfo(.11, .04, v.gain);    // the hiss of it falling
@@ -2213,6 +2249,17 @@ function ambMake(k, a, dest) {
     for (const [f, q, lf, dep] of [[1700, 2.2, 4.3, 520], [950, 3, 2.7, 240], [2900, 3.5, 6.1, 700]]) { const b = bq('bandpass', f, q); chain(src(), b, hp); lfo(lf, dep, b.frequency); }
   } else if (k === 'crickets') {
     chain(src('crickA'), vol(.19), g); chain(src('crickB'), vol(.13), g);
+  } else if (k === 'white') {
+    chain(wide('long', () => bq('lowpass', 12000, .5)), vol(.2), g);                                         // even from low to high, with the very top softened
+  } else if (k === 'pink') {
+    chain(wide('pink', () => bq('highpass', 30)), vol(.8), g);                                                // the rumble below hearing left out: it only uses up room
+  } else if (k === 'brown') {
+    chain(wide('brown', () => bq('highpass', 28)), vol(.95), g);                                              // nothing below what a loudspeaker can give
+  } else if (k === 'green') {
+    chain(wide('pink', () => bq('bandpass', 520, .55)), vol(1.4), g);                                        // the middle of the range, like wind in leaves that never gusts
+  } else if (k === 'fan') {
+    const v = vol(.6); chain(wide('brown', () => bq('lowpass', 1400, .6)), v, g); lfo(11, .018, v.gain);     // the rush of air, with the faint flutter of the blades
+    chain(wide('pink', () => bq('bandpass', 260, .8)), vol(1), g);                                           // and the body of the motor, without a note in it
   }
   return { g, stop: () => { for (const n of live) try { n.stop(); } catch (e) { } try { g.disconnect(); } catch (e) { } } };
 }
@@ -2247,7 +2294,7 @@ function ambStart() {
 function ambStop() { S.amb.on = false; S.amb.end = 0; ambHello = false; save(); ambSync(); pills(); }
 // Once a second: the timer running out, and the sound catching up with anything that changed.
 function ambTick() {
-  if (S.amb.on && Date.now() >= S.amb.end) { S.amb.on = false; S.amb.end = 0; save(); if (sheetOpen && tab === 'sound') drawSheet(); }
+  if (S.amb.on && Date.now() >= S.amb.end) { S.amb.on = false; S.amb.end = 0; save(); if (sheetOpen && (tab === 'sound' || tab === 'night')) drawSheet(); }
   if (S.amb.on || Object.keys(ambLive).length) ambSync();
   const m = ambLeft(); if (m !== ambMin) { ambMin = m; const el = $('amb-left'); if (el && S.amb.on) el.textContent = ambNote(); }     // only the words change: a slider being dragged is left alone
 }
@@ -2258,13 +2305,19 @@ function ambGoodnight() {
   if (ambPlaying() && S.hatched && near) run(2, async () => { if (!inBed) pose('yawn'); say(yo(pick(SLEEPSAY), .5), 4200); await nap(2200); });
 }
 const ambNote = () => { const e = new Date(S.amb.end); return S.amb.mins ? `${plural(ambLeft(), 'minute')} left, then they fade out.` : `Until ${fmt(e.getHours(), e.getMinutes())}, or an alarm.`; };
+// The one sound that is playing by itself, if that is so.
+const ambOnly = () => { const up = AMB.filter(([k]) => S.amb.lv[k] > 0); return S.amb.on && up.length === 1 ? up[0][0] : ''; };
+const ambPlayRow = (idle, sub) => `<div class="row"><span>${S.amb.on ? 'Playing' : idle}<small id="amb-left">${S.amb.on ? ambNote() : sub}</small></span><button class="btn ${S.amb.on ? '' : 'go'}" data-act="amb,${S.amb.on ? 'stop' : 'play'}">${S.amb.on ? 'Stop' : 'Play'}</button></div>`;
+const ambOneRow = label => `<div class="row col"><span>${label}</span><div class="seg wrap n5">${AMB.filter(([k]) => NOISE.includes(k)).map(([k, n]) => `<button data-act="amb,one,${k}" aria-pressed="${ambOnly() === k}">${n.replace(' noise', '')}</button>`).join('')}</div></div>`;
 function ambCard() {
-  const on = S.amb.on;
-  return group('Sleep sounds', `<div class="row"><span>${on ? 'Playing' : 'Sounds to fall asleep to'}<small id="amb-left">${on ? ambNote() : 'Rain, a fire, the sea. Mix your own below.'}</small></span><button class="btn ${on ? '' : 'go'}" data-act="amb,${on ? 'stop' : 'play'}">${on ? 'Stop' : 'Play'}</button></div>`
+  return group('Sleep sounds', ambPlayRow('Sounds to fall asleep to', 'Rain, a fire, the sea, or steady noise. Mix your own below.')
     + `<div class="row col"><span>Start from</span><div class="seg wrap">${AMBSET.map(([k, n]) => `<button data-act="amb,set,${k}">${n}</button>`).join('')}</div></div>`
-    + AMB.map(([k, n]) => range('amb.lv.' + k, 0, 100, n)).join('')
+    + AMB.filter(([k]) => !NOISE.includes(k)).map(([k, n]) => range('amb.lv.' + k, 0, 100, n)).join('')
     + segRow('Play for', 'amb.mins', AMBMIN),
-    'Each slider is how much of that sound is in the mix. They play while the clock is open on the screen, and an alarm always quiets them first.');
+    'Each slider is how much of that sound is in the mix. They play while the clock is open on the screen, and an alarm always quiets them first.')
+    + group('Steady noise', ambOneRow('Just one')
+      + AMB.filter(([k]) => NOISE.includes(k)).map(([k, n]) => range('amb.lv.' + k, 0, 100, n)).join(''),
+      'White is a bright, even hiss. Pink is softer, brown is deep like a far-off waterfall, and green sits in between. They mix with the sounds above and stop with the same timer. For a whole night, keep them low.');
 }
 // What the sheet's buttons do here. Returns null when the button is not one of these.
 function sleepAct(name, x, y) {
@@ -2272,6 +2325,7 @@ function sleepAct(name, x, y) {
   if (x === 'play') ambStart();
   else if (x === 'stop') ambStop();
   else if (x === 'set') { const s = AMBSET.find(q => q[0] === y); if (s) { for (const [k] of AMB) S.amb.lv[k] = s[2][k] || 0; ambStart(); } }
+  else if (x === 'one') { if (NOISE.includes(y)) { for (const [k] of AMB) S.amb.lv[k] = k === y ? 60 : 0; ambStart(); } }
   return true;
 }
 
@@ -2425,7 +2479,7 @@ const TABS = [['today', 'Today'], ['alarms', 'Alarms'], ['pet', 'Friend'], ['wea
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
-let tab = 'pet', own = 'pet', ED = null, volT = 0;
+let tab = 'pet', own = 'pet', ED = null, CLK = '', volT = 0;
 // The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
 // last used there: a visit to Today or Alarms in between does not move it.
 const keep = k => { if (k !== 'today' && k !== 'alarms') own = k; return k; };
@@ -2464,17 +2518,49 @@ const autoNone = k => [tile(k, 'auto', 'Auto', ICO.auto, 'ico'), tile(k, 'none',
 
 // ---- the tabs ---------------------------------------------------------------------
 const dayText = a => a.days.length === 7 ? 'Every day' : !a.days.length ? 'Once' : a.days.join() === '1,2,3,4,5' ? 'Weekdays' : a.days.join() === '0,6' ? 'Weekends' : a.days.map(i => DN[i]).join(', ');
+// On a phone a web page can only ring while it is in front, on a lit screen. That is said plainly wherever an alarm is set.
+const TRUTH = 'rings only while this clock is open on the screen';
+const alarmTruth = () => !PHONE ? '' : `<div class="card truth"><div class="row col"><span><b>On a phone, keep this clock open</b><small>An alarm here ${TRUTH}. If the phone is locked, or another app is in front, it cannot ring. For a morning that matters, set the same time in your phone\u2019s own Clock app as well.</small></span>${IOS || ANDROID ? '<button class="btn soft" data-act="guide,stay">Keep it open all night</button>' : ''}${IOS ? '<button class="btn soft" data-act="guide,clock">Send an alarm to the iPhone\u2019s Clock</button>' : ''}</div></div>`;
+// A trial: an alarm handed to the iPhone's own Clock rings like any other alarm there. It goes through a shortcut the
+// person makes once, opened by an ordinary link, so nothing here pretends to have set anything.
+function clockGuide() {
+  const on = S.alarms.filter(a => a.on), t12 = a => S.h24 ? fmt(a.h, a.m) : `${a.h % 12 || 12}:${pad2(a.m)} ${a.h < 12 ? 'am' : 'pm'}`;
+  return `<div class="card truth"><div class="row col"><span><b>Ring through the iPhone\u2019s own Clock</b><small>A trial. An alarm in the iPhone\u2019s Clock rings even when the phone is locked. This hands it one of yours, through a small shortcut that you make once on this iPhone:</small></span>`
+    + '<ol class="steps"><li>Open the Shortcuts app and tap +.</li><li>Add the action \u201CCreate Alarm\u201D.</li><li>Touch and hold the time in that action, then choose \u201CShortcut Input\u201D.</li><li>Name the shortcut exactly <b>Birdhouse Alarm</b>, then tap Done.</li></ol></div></div>'
+    + group('Send to the Clock', on.length ? on.map(a => `<div class="row"><span>${t12(a)}<small>${esc(dayText(a))}</small></span><a class="btn go" data-clock href="shortcuts://run-shortcut?name=Birdhouse%20Alarm&amp;input=text&amp;text=${pad2(a.h)}%3A${pad2(a.m)}">Send ${t12(a)}</a></div>`).join('') : '<div class="row"><span>No alarm is switched on.</span></div>',
+      'It is added to the Clock app as a new alarm for that time. Afterwards, open the Clock app and check that it is there. An alarm changed or switched off here later stays as it was in the Clock app.')
+    + '<div class="acts"><button class="btn" data-act="guide,back">Back</button></div>';
+}
+// The nearest thing to a lock screen that a phone allows: the phone held on the clock for the night, by its own settings.
+// The steps are the phone makers' own. How this clock behaves inside them could not be tried here, so the guide asks for one try by day.
+function stayGuide() {
+  const steps = a => `<ol class="steps">${a.map(t => `<li>${t}</li>`).join('')}</ol>`;
+  const how = IOS
+    ? ['An iPhone can be held on one app. Nothing then closes the clock, and a press of the side button does not lock the phone, so an alarm can always ring. Apple calls it Guided Access.',
+      ['Open Settings, then Accessibility, then Guided Access, and switch it on.', 'In Passcode Settings there, set a passcode. It is what ends a session.', 'Under Display Auto-Lock there, choose Never.'],
+      ['Plug the phone in and open this clock.', 'Triple-click the side button (the top button on an iPad, the Home button on an iPhone that has one). If a list appears, choose Guided Access.', 'The first time, tap Start.'],
+      'A press of the side button should now do nothing. If it still locks the phone, change the Side Button choice under Session Settings (Options on older iPhones), on the screen where you tap Start. In the morning, triple-click the same button, enter the passcode and tap End.']
+    : ['An Android phone can pin one app in front, so that nothing else takes the clock\u2019s place. With the screen left on, an alarm can always ring.',
+      ['Open Settings and search for \u201Cpin\u201D.', 'Switch on App pinning. On a Samsung it is called Pin app.'],
+      ['Plug the phone in and open this clock.', 'Open the recent apps view, touch the clock\u2019s icon above its picture, and choose Pin.', 'Leave the screen on. The power button would put the clock to sleep.'],
+      'In the morning, unpin it: swipe up and hold or, with buttons, hold Back and Overview together.'];
+  return `<div class="card truth"><div class="row col"><span><b>Keep this clock open all night</b><small>${how[0]}</small></span><b class="sub">Once</b>${steps(how[1])}<b class="sub">Each night</b>${steps(how[2])}<small>${how[3]}</small></div></div>`
+    + '<p class="hint">Try it once in the daytime first, with an alarm two minutes ahead. At night the clock dims itself, and by day it can rest like a lock screen: both are chosen under Night.</p>'
+    + '<div class="acts"><button class="btn" data-act="guide,back">Back</button></div>';
+}
 function tabAlarms() {
+  if (CLK === 'clock') return clockGuide();
+  if (CLK === 'stay') return stayGuide();
   if (ED) {
     const col = (k, v, l) => `<div><button class="btn sq soft" data-act="e,${k},1" aria-label="${l} up">+</button><b>${v}</b><button class="btn sq soft" data-act="e,${k},-1" aria-label="${l} down">\u2212</button></div>`;
     return `<div class="card"><div class="big">${col('h', S.h24 ? pad2(ED.h) : ED.h % 12 || 12, 'Hour')}<b>:</b>${col('t', ED.m / 10 | 0, 'Tens of minutes')}${col('o', ED.m % 10, 'Minutes')}${S.h24 ? '' : `<button class="btn soft" data-act="e,ap">${ED.h < 12 ? 'am' : 'pm'}</button>`}</div></div>`
       + group('Repeat', `<div class="days">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => `<button data-act="e,day,${i}" aria-pressed="${ED.days.includes(i)}" aria-label="${DN[i]}">${d}</button>`).join('')}</div>`, 'With no days picked, it rings once.')
       + group('What your friend says', `<div class="row col"><input type="text" id="e-label" maxlength="60" autocomplete="off" value="${esc(ED.label)}" aria-label="What your friend says"></div>`)
       + group('Sound', `<div class="row col"><div class="seg">${ALNAME.map(([v, l]) => `<button data-act="e,sound,${v}" aria-pressed="${ED.sound === v}">${l}</button>`).join('')}</div></div>`, 'It starts quietly and builds over a minute.')
-      + `<div class="acts"><button class="btn go" data-act="e,save">Save alarm</button><button class="btn" data-act="e,hear">Hear it</button>${ED.id ? '<button class="btn bad" data-act="e,del">Delete</button>' : ''}<button class="btn" data-act="e,cancel">Cancel</button></div>`;
+      + `<div class="acts"><button class="btn go" data-act="e,save">Save alarm</button><button class="btn" data-act="e,hear">Hear it</button>${ED.id ? '<button class="btn bad" data-act="e,del">Delete</button>' : ''}<button class="btn" data-act="e,cancel">Cancel</button></div>` + (PHONE ? `<p class="hint">On a phone it ${TRUTH}.</p>` : '');
   }
   const time = a => S.h24 ? fmt(a.h, a.m) : `${a.h % 12 || 12}:${pad2(a.m)}<small>${a.h < 12 ? 'am' : 'pm'}</small>`;
-  return `<div class="card">${S.alarms.map(a => `<div class="row"><button class="al ${a.on ? '' : 'off'}" data-act="edit,${a.id}"><b>${time(a)}</b><span>${esc(dayText(a) + (a.label ? ', ' + a.label : ''))}</span></button><button class="sw" role="switch" aria-checked="${!!a.on}" data-act="tg,${a.id}" aria-label="Alarm on"></button></div>`).join('') || '<div class="row"><span>No alarms yet.</span></div>'}</div>`
+  return alarmTruth() + `<div class="card">${S.alarms.map(a => `<div class="row"><button class="al ${a.on ? '' : 'off'}" data-act="edit,${a.id}"><b>${time(a)}</b><span>${esc(dayText(a) + (a.label ? ', ' + a.label : ''))}</span></button><button class="sw" role="switch" aria-checked="${!!a.on}" data-act="tg,${a.id}" aria-label="Alarm on"></button></div>`).join('') || '<div class="row"><span>No alarms yet.</span></div>'}</div>`
     + '<div class="acts"><button class="btn go" data-act="new">Add an alarm</button></div>'
     + group('Gentle morning', segRow('Before an alarm', 'dawn', DAWNS), 'Before a morning alarm, while it is still night, the room brightens slowly for this long. Your friend wakes, stretches and sings very softly in the last minute. The alarm itself rings at its time, as always.')
     + group('Snooze', step('Snooze lasts', 'snooze', 3, 20, S.snooze + ' min'), 'An alarm that was due while the clock was off or unplugged still rings if it comes back within half an hour. Only Snooze or Stop settles it.');
@@ -2525,7 +2611,9 @@ function tabSound() {
 }
 function tabNight() {
   return group('Bedtime', step('Goes to bed at', 'from', 0, 23, fmt(S.from, 0), true) + step('Gets up at', 'to', 0, 23, fmt(S.to, 0), true), 'Overnight your friend sleeps in its bed and the hourly call stays quiet. Alarms still ring.')
-    + group('Screen at night', segRow('Shows', 'nmode', [['dim', 'Dim clock'], ['scene', 'Dim room'], ['off', 'Nothing']]) + range('nlev', 5, 100, 'Brightness') + dots('ncol', NCOLS), 'It goes dark twenty seconds after the last touch. Touch it to see the room again.')
+    + group('Sleep sounds', ambPlayRow('Sounds and steady noise to fall asleep to', 'Play starts the mix you had last.') + ambOneRow('Steady noise')
+      + '<div class="row"><span>Rain, a fire, the sea, and your own mix</span><button class="btn soft" data-tab="sound">Sounds</button></div>')
+    + group('Screen at night', segRow('Shows', 'nmode', [['dim', 'Dim clock'], ['scene', 'Dim room'], ['off', 'Nothing']]) + range('nlev', 5, 100, 'Brightness') + dots('ncol', NCOLS) + segRow('By day, rests after', 'rest', [[0, 'Never'], [1, '1 min'], [5, '5 min'], [15, '15 min']]), 'At night it goes dark twenty seconds after the last touch. By day it rests the same way only if you choose a time: a lock screen of its own. Touch it to see the room again.')
     + '<div class="acts"><button class="btn" data-act="peek">Show me for a moment</button></div>';
 }
 function tabMore() {
@@ -2549,7 +2637,7 @@ const DRAW = { today: tabToday, alarms: tabAlarms, pet: tabPet, wear: tabWear, r
 
 // ---- drawing and opening ----------------------------------------------------------
 function drawSheet() {
-  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + TV, same = body.dataset.tab === key;
+  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV, same = body.dataset.tab === key;
   const keep = same ? [body.scrollTop, [...body.querySelectorAll('.strip')].map(s => s.scrollLeft)] : null;
   sheet.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   body.dataset.tab = key; body.innerHTML = DRAW[tab]();
@@ -2578,11 +2666,11 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; tab = keep(t || own); ED = null; CD = null; TV = ''; sheetOpen = true; hush();
+  if (ringing) return; tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
-function closeSheet() { if (!sheetOpen) return; sheetOpen = false; ED = null; CD = null; TV = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
+function closeSheet() { if (!sheetOpen) return; sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
 
 // ---- what the buttons do ------------------------------------------------------------
 function action(a) {
@@ -2591,7 +2679,8 @@ function action(a) {
   if (sleepAct(name, x, y)) return;
   if (name === 'new') ED = { id: 0, h: 7, m: 30, days: [], label: 'Good morning', sound: 'sunrise', on: true };
   else if (name === 'edit') { if (al) ED = { ...al, days: [...al.days] }; }
-  else if (name === 'tg') { if (al) { al.on = !al.on; al.since = t; if (!al.on && S.snz && S.snz.id === al.id) S.snz = null; } }
+  else if (name === 'guide') CLK = x === 'clock' || x === 'stay' ? x : '';
+  else if (name === 'tg') { if (al) { al.on = !al.on; al.since = t; if (!al.on && S.snz && S.snz.id === al.id) S.snz = null; if (al.on && PHONE) toast('It ' + TRUTH + '.'); } }
   else if (name === 'e' && ED) {
     const tn = ED.m / 10 | 0, un = ED.m % 10;
     if (x === 'h') ED.h = (ED.h + +y + 24) % 24;
@@ -2605,6 +2694,7 @@ function action(a) {
       const n = { ...ED, on: true, since: t, done: 0 };
       if (ED.id) S.alarms = S.alarms.map(q => q.id === ED.id ? n : q); else { n.id = t; S.alarms.push(n); }
       S.alarms.sort((p, q) => p.h * 60 + p.m - q.h * 60 - q.m); if (S.snz && S.snz.id === n.id) S.snz = null; ED = null;
+      if (PHONE) toast('Saved. It ' + TRUTH + '.');
     }
     else if (x === 'del') { S.alarms = S.alarms.filter(q => q.id !== ED.id); if (S.snz && S.snz.id === ED.id) S.snz = null; ED = null; }
     else if (x === 'cancel') ED = null;
@@ -2638,9 +2728,10 @@ function action(a) {
   }
 }
 sheet.addEventListener('click', e => {
+  if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; TV = ''; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
