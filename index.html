@@ -914,8 +914,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 13;
-const BUILT = 1798716003582;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 14;
+const BUILT = 1798729064918;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -2169,12 +2169,14 @@ function keptPage() {
   const day = n => new Date(n * 864e5).toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
   return S.post.kept.map(([n, t, f]) => `<div class="card kept"><p>${esc(t)}</p><small>${esc(day(n))}${f ? ', from ' + esc(f) : ''}</small></div>`).join('') + '<div class="acts"><button class="btn" data-act="tv,">Back</button></div>';
 }
+// Essembl, a separate wardrobe app. Off until someone switches it on in Set-up. The clock only links to it, and passes nothing.
+const essCard = () => S.ess ? '<div class="card"><div class="row"><span>Essembl<small>Opens in its own page. Needs a signal, and an account with access.</small></span><a class="btn soft" href="https://claude.ai/artifact/DXzCinvHkHA7cYYr82Pukv" target="_blank" rel="noopener">Open</a></div></div>' : '';
 function tabToday() {
   if (CD) return dayEditor();
   if (TV === 'write') return writePage();
   if (TV === 'kept' && S.post.kept.length) return keptPage();
   const w = S.post.wait;
-  return todayTop() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
+  return todayTop() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
 }
 async function giftShare() {
   const n = draftNotes().length; if (!n) return toast('Write a note or two first.');
@@ -2974,8 +2976,9 @@ function tabMore() {
     + `<div class="row"><span>Edition</span><b>${EDITION}${BUILT ? ', ' + new Date(BUILT).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</b></div>`
     + (bat ? `<div class="row"><span>Power</span><b>${bat.charging ? 'Plugged in' : 'On battery'}, ${Math.round(bat.level * 100)}%</b></div>` : ''),
     DESK ? 'Alarms ring only while this window is open and the computer is awake.' : 'Alarms ring only while this page is open and the screen is on. On a phone, set the phone\u2019s own alarm as well.')
-    + (WEB ? group('Keep and share', `<div class="row"><span>On this Home Screen<small>${STANDALONE ? 'You opened it from its own icon.' : 'Added there, it opens like an app and needs no signal.'}</span>${ok(STANDALONE, 'Yes', 'Not yet')}</div>`, 'Each phone keeps its own friend. Sharing sends the clock itself, with a new egg to hatch.')
+    + (WEB ? group('Keep and share', `<div class="row"><span>On this Home Screen<small>${STANDALONE ? 'You opened it from its own icon.' : 'Added there, it opens like an app and needs no signal.'}</small></span>${ok(STANDALONE, 'Yes', 'Not yet')}</div>`, 'Each phone keeps its own friend. Sharing sends the clock itself, with a new egg to hatch.')
       + `<div class="acts">${STANDALONE ? '' : '<button class="btn go" data-act="inst">Add to Home Screen</button>'}<button class="btn" data-act="share">Share this clock</button></div>` : '')
+    + group('Essembl', sw('ess', 'Essembl button', 'Adds a button under Today that opens the wardrobe app.'))
     + group('Sunrise and sunset', stp('Follows the sky in', esc(place()[0] || 'This time zone'), 'data-act="city,-1"', 'data-act="city,1"'))
     + group('Fit to the opening', step('Turn the picture', 'turn', 0, 3, (S.turn | 0) * 90 + '\u00B0', true) + range('ix', 0, 20, 'Trim the sides') + range('iy', 0, 20, 'Trim the top and bottom') + sw('round', 'Round screen', 'Keeps everything clear of the corners.'), 'Turn the picture if the screen is mounted on its side or upside down. If a frame covers the edges of the screen, pull the picture in until it lines up.')
     + `<div class="acts"><button class="btn" data-act="full">${document.fullscreenElement ? 'Leave full screen' : 'Full screen'}</button><button class="btn" data-act="wrap">Wrap as a gift</button><button class="btn bad" data-act="reset">Reset everything</button></div>`
