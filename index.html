@@ -277,23 +277,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .card.truth{box-shadow:inset 0 0 0 calc(var(--u)*.5) #F0B93A}
 .truth b{display:block;margin-bottom:calc(var(--u)*.8)}
 .steps{margin:0;padding:0 calc(var(--u)*1) 0 calc(var(--u)*5.5);font-size:calc(var(--u)*3.8);line-height:1.5}.steps b{display:inline;margin:0}
-/* the games */
-.gsay{display:flex;flex-direction:column;gap:calc(var(--u)*.6);padding:calc(var(--u)*3) calc(var(--u)*3.6)}
-.gsay b{font-size:calc(var(--u)*3.3);color:var(--mute);font-weight:600}.gsay span{font-size:calc(var(--u)*4.4);line-height:1.3;min-height:1.3em}
-.shelfg{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.4);margin-bottom:calc(var(--u)*3)}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.9);padding:calc(var(--u)*3.2);border-radius:calc(var(--u)*4);background:var(--card);text-align:left;min-height:calc(var(--u)*27)}
-.tile b{font-size:calc(var(--u)*4.2);line-height:1.2}.tile small{font-size:calc(var(--u)*3.2);color:var(--mute);line-height:1.3}
-.gico{width:calc(var(--u)*9.4);height:calc(var(--u)*9.4);border-radius:calc(var(--u)*2.8);background:var(--fav);color:#fff;display:grid;place-items:center;margin-bottom:calc(var(--u)*.6)}.gico svg{width:62%;height:62%}
-.tile.shut{opacity:.62}.tile.shut .gico{background:var(--line);color:var(--mute)}
-.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.6);padding:calc(var(--u)*3.6);max-width:calc(var(--u)*78);margin:0 auto}
-.ttt button{aspect-ratio:1;border-radius:calc(var(--u)*3);background:var(--line);font-size:calc(var(--u)*11);line-height:1;font-weight:600}
-.ttt button.x{color:var(--fav)}.ttt button.o{color:#E0484D}.ttt button.win{box-shadow:inset 0 0 0 calc(var(--u)*.8) #F0B93A}
-.rps{display:flex;gap:calc(var(--u)*2);padding:calc(var(--u)*3.6);flex-wrap:wrap}.rps .btn{flex:1 1 28%;background:var(--line);padding:0 calc(var(--u)*1.5)}
-.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.8);padding:calc(var(--u)*3.6);max-width:calc(var(--u)*84);margin:0 auto}
-.mm button{aspect-ratio:1;border-radius:calc(var(--u)*3);background:var(--fav);display:grid;place-items:center}
-.mm button.up,.mm button.done{background:var(--line)}.mm button.done{opacity:.6}.mm svg{width:66%;height:66%}
-.qt{padding:calc(var(--u)*3.6)}.qpad{width:100%;min-height:calc(var(--u)*40);border-radius:calc(var(--u)*4);background:var(--line);font-size:calc(var(--u)*7);font-weight:600}
-.qpad.go{background:#3FA35A;color:#fff}.qpad.wait{background:#E0A100;color:#fff}
 /* tricks and the ball */
 .row .acts{margin:0}
 .btn[disabled]{opacity:.42;cursor:default}
@@ -460,6 +443,222 @@ html.app body{touch-action:pan-x pan-y}
 .ftop{margin-top:0}.btn:disabled{opacity:.6}
 @media (min-aspect-ratio:13/10){.fday{display:grid;grid-template-columns:minmax(0,calc(var(--u)*62)) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start}}
 
+/* ---- Birdhouse Clock Arcade: a cabinet with a birdhouse roof in a dim room, the friend beside it ---- */
+#arc{inset:0;z-index:21;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--gt) + var(--u)*2) calc(var(--gr) + var(--u)*3.4) var(--gb) calc(var(--gl) + var(--u)*3.4);background:radial-gradient(120% 70% at 50% 0,#3B2C6E,#221A40 70%);color:#FFF6E3;font-size:calc(var(--u)*4);line-height:1.3;overflow:hidden;--cab:#B4824E;--cab2:#8C6239;--bulb:#FFD98A;--bulb2:#FFB45C;--glass:#12162E;--acard:#222949;--adim:#A9B0D6;--coin:#FFD24A;--legs:calc(var(--u)*15)}
+#arc::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--gb) + var(--u)*17);background:linear-gradient(#6B4A2B,#4A3320);box-shadow:inset 0 calc(var(--u)*.6) 0 rgba(255,255,255,.12)}
+#arc>*{position:relative}
+.arc-roof{grid-row:1}.arc-body{grid-row:2}.arc-floor{grid-row:3}      /* each keeps its row when another is hidden */
+#arc.in{animation:arcin .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes arcin{from{opacity:0;transform:scale(1.14)}}
+#arc.cab1{--cab:#C8414B;--cab2:#96262F}#arc.cab2{--cab:#58B79A;--cab2:#2F8A70}#arc.cab3{--cab:#34407C;--cab2:#1F2754}#arc.cab4{--cab:#E3B341;--cab2:#B07F17}
+#arc.lit1{--bulb:#FF8FB1;--bulb2:#4EA7DA}#arc.lit2{--bulb:#CFEAFF;--bulb2:#8FC7FF}
+#arc h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:calc(var(--u)*6.2);line-height:1.1}
+#arc h4{margin:calc(var(--u)*4) 0 calc(var(--u)*1.6);font-size:calc(var(--u)*3.4);color:var(--adim);font-weight:700}
+.arc-roof{height:calc(var(--u)*21);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0 calc(var(--u)*-1.6);padding-bottom:calc(var(--u)*1.3)}
+.arc-roof::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--cab2),var(--cab));clip-path:polygon(50% 0,100% 58%,100% 100%,0 100%,0 58%)}
+.arc-roof::after{content:"";position:absolute;left:50%;top:24%;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);margin-left:calc(var(--u)*-3.2);border-radius:50%;background:#1A1230;box-shadow:0 0 0 calc(var(--u)*.9) rgba(0,0,0,.22),inset 0 calc(var(--u)*.7) calc(var(--u)*1.2) rgba(0,0,0,.7)}
+.arc-marq{position:relative;margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:calc(var(--u)*5.2);letter-spacing:-.01em;line-height:1;color:#FFF6E3;text-shadow:0 0 calc(var(--u)*2.4) rgba(255,217,138,.6);white-space:nowrap}
+.arc-marq b{color:var(--bulb)}
+.arc-bulbs{position:relative;display:flex;justify-content:space-between;width:90%;margin-top:calc(var(--u)*1.3)}
+.arc-bulbs i{width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:var(--bulb);box-shadow:0 0 calc(var(--u)*1.6) var(--bulb);animation:abulb 1.4s ease-in-out infinite}
+.arc-bulbs i:nth-child(even){background:var(--bulb2);box-shadow:0 0 calc(var(--u)*1.6) var(--bulb2);animation-delay:.7s}
+@keyframes abulb{50%{opacity:.35}}
+.arc-body{display:flex;flex-direction:column;min-height:0;background:linear-gradient(var(--cab),var(--cab2));border-radius:0 0 calc(var(--u)*5) calc(var(--u)*5);padding:calc(var(--u)*3) calc(var(--u)*2.6) calc(var(--u)*1.4);box-shadow:0 calc(var(--u)*1.6) calc(var(--u)*5) rgba(0,0,0,.5),inset 0 0 0 calc(var(--u)*.6) rgba(255,255,255,.14)}
+.arc-body::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--u)*1.2);background:var(--fav)}
+.arc-body::after{content:"";position:absolute;left:9%;right:9%;top:100%;height:var(--legs);background:linear-gradient(90deg,var(--cab2) 0 8%,transparent 8% 92%,var(--cab2) 92%);z-index:-1}
+.arc-screen{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--glass);border-radius:calc(var(--u)*3.6);padding:calc(var(--u)*2.6);box-shadow:inset 0 0 calc(var(--u)*5) rgba(96,140,255,.25),inset 0 0 0 calc(var(--u)*.5) rgba(0,0,0,.55);display:flex;flex-direction:column;position:relative;scrollbar-width:none}
+.arc-screen::-webkit-scrollbar{display:none}
+.arc-deck{display:flex;align-items:center;gap:calc(var(--u)*1.8);padding:calc(var(--u)*2) calc(var(--u)*.6) calc(var(--u)*.8);flex:none}
+.arc-key{width:calc(var(--u)*10.6);height:calc(var(--u)*10.6);flex:none;border-radius:50%;display:grid;place-items:center;background:#FFF6E3;color:#3A2E22;box-shadow:0 calc(var(--u)*.7) 0 rgba(0,0,0,.28)}
+.arc-key:active{transform:translateY(calc(var(--u)*.5));box-shadow:0 calc(var(--u)*.2) 0 rgba(0,0,0,.28)}
+.arc-key svg{width:56%;height:56%}
+.arc-key.sm{width:calc(var(--u)*9);height:calc(var(--u)*9);box-shadow:none;background:#343C66;color:#FFF6E3}
+.arc-coin{display:inline-flex;align-items:center;gap:calc(var(--u)*1.2);background:rgba(0,0,0,.32);border-radius:99px;padding:calc(var(--u)*1.2) calc(var(--u)*2.8) calc(var(--u)*1.2) calc(var(--u)*1.4);font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.arc-coin svg,.arc-earn svg{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);flex:none}
+.arc-lv{font-size:calc(var(--u)*3.3);font-weight:700;color:rgba(255,255,255,.88);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-floor{display:flex;align-items:flex-end;gap:calc(var(--u)*1.4);height:calc(var(--u)*31);padding-bottom:calc(var(--u)*2.2)}
+#arc-pal{flex:none;height:100%;max-height:calc(var(--u)*30);aspect-ratio:1}
+.apal svg{width:100%;height:100%;overflow:visible}
+#arc-say{position:relative;align-self:center;background:rgba(255,255,255,.97);color:#16181D;border-radius:calc(var(--u)*4.2);padding:calc(var(--u)*2) calc(var(--u)*3.4);font-size:calc(var(--u)*3.9);font-weight:600;line-height:1.3;opacity:0;transform:translateY(calc(var(--u)*1.5)) scale(.96);transform-origin:0 60%;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(0,0,0,.3)}
+#arc-say.on{opacity:1;transform:none}
+#arc-say::before{content:"";position:absolute;left:calc(var(--u)*-1.5);top:50%;margin-top:calc(var(--u)*-1.7);border:calc(var(--u)*1.7) solid transparent;border-right-color:rgba(255,255,255,.97);border-left:0}
+.apal.pout .p-head{transform:rotate(8deg) translateY(5px)}.apal.pout .p-open{display:none}.apal.pout .p-shut{display:block}.apal.pout .p-armL{transform:rotate(34deg)}.apal.pout .p-armR{transform:rotate(-34deg)}
+.apal.think .p-head{transform:rotate(-8deg) translateY(-1px)}.apal.think .p-armR{transform:rotate(-128deg)}
+.apal.cheer .p-open{display:none}.apal.cheer .p-joy{display:block}.apal.cheer .p-all{animation:pjump .5s ease-out infinite}.apal.cheer .p-armL{animation:pflapL .22s ease-in-out infinite}.apal.cheer .p-armR{animation:pflapR .22s ease-in-out infinite}
+.apal.peck .p-head{animation:ppeck .4s ease-in-out}
+.apal.bleh .p-open{display:none}.apal.bleh .p-shut{display:block}.apal.bleh .p-mo{display:block}.apal.bleh .p-all{animation:pwash .2s ease-in-out infinite}
+/* the games to choose from */
+.arc-chal{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2);width:100%;text-align:left;background:linear-gradient(90deg,#3C2F74,#2A3063);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2.2) calc(var(--u)*2.8);margin-bottom:calc(var(--u)*2);flex:none;font-weight:600}
+.arc-chal small{display:block;font-size:calc(var(--u)*2.9);color:var(--coin);font-weight:800;margin-bottom:calc(var(--u)*.3)}
+.arc-chal b{flex:none;background:var(--coin);color:#3A2A00;border-radius:99px;padding:calc(var(--u)*.9) calc(var(--u)*2.4);font-size:calc(var(--u)*3.3)}
+.arc-chal.done b{background:#59B368;color:#fff}
+.arc-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2)}
+.arc-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.7);text-align:left;background:var(--acard);border-radius:calc(var(--u)*3.2);padding:calc(var(--u)*2.4);min-height:calc(var(--u)*21);box-shadow:inset 0 0 0 calc(var(--u)*.3) rgba(255,255,255,.06)}
+.arc-tile:active,.abtn:active{transform:scale(.97)}
+.arc-ico{width:calc(var(--u)*8.8);height:calc(var(--u)*8.8);border-radius:calc(var(--u)*2.6);display:grid;place-items:center;background:var(--tc,#4EA7DA);color:#fff;flex:none}
+.arc-ico svg{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6)}
+.arc-ico.big{width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:calc(var(--u)*4.4)}.arc-ico.big svg{width:calc(var(--u)*9.6);height:calc(var(--u)*9.6)}
+.t-bug{--tc:#3FA66B}.t-pop{--tc:#E7404A}.t-feed{--tc:#F0941F}.t-copy{--tc:#8B5CF6}.t-ttt{--tc:#3F8FD6}.t-rps{--tc:#E0669A}.t-match{--tc:#1FA59A}.t-quick{--tc:#D99A1E}.t-cups{--tc:#A9774A}.t-catch{--tc:#B98A2E}
+.arc-tile b{font-size:calc(var(--u)*4.2);line-height:1.15}
+.arc-tile small{font-size:calc(var(--u)*3.1);color:var(--adim);line-height:1.25}
+.arc-tile.shut{opacity:.6}
+.arc-tile.apick{box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--coin)}
+.arc-tile em{position:absolute;top:calc(var(--u)*1.8);right:calc(var(--u)*1.8);font-style:normal;font-size:calc(var(--u)*2.7);font-weight:800;background:var(--coin);color:#3A2A00;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*1.6);max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-sub{margin:calc(var(--u)*1) 0 0;color:var(--adim);font-size:calc(var(--u)*3.5)}
+.arc-how{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*2.4);margin:auto 0;padding:calc(var(--u)*2) 0}
+.arc-how ul,.arc-howl{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*3.9);max-width:calc(var(--u)*76)}
+.arc-howl{margin-top:calc(var(--u)*3);color:var(--adim);font-size:calc(var(--u)*3.5)}
+.arc-acts{display:flex;gap:calc(var(--u)*2);justify-content:center;flex-wrap:wrap;margin-top:calc(var(--u)*3)}
+.arc-acts.col{flex-direction:column;align-items:stretch}
+.abtn{min-height:calc(var(--u)*11.4);padding:0 calc(var(--u)*5);border-radius:calc(var(--u)*3.2);background:#343C66;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.abtn.go{background:var(--coin);color:#3A2A00}
+.arc-seg{display:flex;background:rgba(0,0,0,.3);border-radius:calc(var(--u)*3);padding:calc(var(--u)*.7);gap:calc(var(--u)*.6)}
+.arc-seg button{min-height:calc(var(--u)*9.4);padding:0 calc(var(--u)*3.6);border-radius:calc(var(--u)*2.4);font-weight:700;color:var(--adim)}
+.arc-seg button[aria-pressed=true]{background:#FFF6E3;color:#16181D}
+/* a game in play */
+.ag-head{flex:none}
+.ag-top{display:flex;align-items:center;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*1.6)}
+#arc-name{flex:1;font-size:calc(var(--u)*4.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag-time{font-size:calc(var(--u)*3.8);font-weight:800;color:var(--coin)}
+.ag-time.num{font-family:DSEG7,ui-monospace,monospace;font-size:calc(var(--u)*6);font-weight:400}
+.ag-score{display:flex;justify-content:space-between;align-items:center;background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.2);margin-bottom:calc(var(--u)*2);flex:none}
+.ag-score span{display:flex;align-items:baseline;gap:calc(var(--u)*1.8)}
+.ag-score small{font-size:calc(var(--u)*3.2);color:var(--adim);font-weight:700}
+.ag-score b{font-family:DSEG7,ui-monospace,monospace;font-weight:400;font-size:calc(var(--u)*7);line-height:1.1}
+.ag-you b{color:#7BE0A0}.ag-them b{color:#FF9DBB}.ag-best b{color:var(--coin)}
+#arc-field{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;container-type:size;border-radius:calc(var(--u)*2.6)}
+#arc-field.paused *{animation-play-state:paused!important}
+#arc-over{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;padding:calc(var(--u)*3)}
+#arc-over>*{pointer-events:auto}
+.ag-count{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:calc(var(--u)*30);line-height:1;color:#fff;text-shadow:0 0 calc(var(--u)*5) rgba(255,210,74,.85);animation:acount .55s ease-out}
+#arc-over>.ag-count{pointer-events:none}
+.ag-count.go{font-size:calc(var(--u)*20);color:var(--coin)}
+@keyframes acount{from{transform:scale(1.7);opacity:0}}
+.arc-pause,.arc-end{background:rgba(18,22,46,.96);border-radius:calc(var(--u)*4.4);padding:calc(var(--u)*4.4);text-align:center;width:min(100%,calc(var(--u)*84));box-shadow:0 0 0 calc(var(--u)*.5) rgba(255,255,255,.14),0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.5);max-height:100%;overflow:auto}
+.arc-end{animation:aend .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes aend{from{transform:scale(.8);opacity:0}}
+.res-you h3{color:#7BE0A0}.res-pal h3{color:#FF9DBB}.res-solo h3,.res-draw h3{color:var(--coin)}
+.arc-earn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);margin:calc(var(--u)*2.6) 0 0;font-size:calc(var(--u)*5);font-weight:800}
+.arc-bonus{margin:calc(var(--u)*1.6) 0 0;font-weight:700;color:var(--coin);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.2)}
+.arc-bonus .acup{width:calc(var(--u)*6);height:calc(var(--u)*6);--cupc:#FFD24A;--cupd:#C98F12;flex:none}
+.arc-note{margin:calc(var(--u)*1.6) 0 0;color:var(--adim);font-size:calc(var(--u)*3.4)}
+.bugf{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.2);width:min(100cqw,100cqh);height:min(100cqw,100cqh);padding:calc(var(--u)*1.6);background:linear-gradient(#3E8E4E,#2F7340);border-radius:calc(var(--u)*4)}
+.hole{position:relative;overflow:hidden;border-radius:calc(var(--u)*3);background:radial-gradient(ellipse 46% 20% at 50% 84%,#1A1108 0 98%,transparent 100%),linear-gradient(#57AB62,#4A9A55)}
+.bugw{position:absolute;left:16%;right:16%;top:100%;height:68%;transition:top .12s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.bugw svg{width:100%;height:100%}
+.hole.up .bugw{top:14%}
+.hole.gold{--bug:#F2B72B}
+.hole.hit{animation:ahit .36s ease-out}.hole.peck{animation:apeck .36s ease-out}
+@keyframes ahit{0%{box-shadow:inset 0 0 0 calc(var(--u)*5) rgba(255,255,255,.9)}100%{box-shadow:inset 0 0 0 0 rgba(255,255,255,0)}}
+@keyframes apeck{0%{box-shadow:inset 0 0 0 calc(var(--u)*5) rgba(255,143,177,.9)}100%{box-shadow:inset 0 0 0 0 rgba(255,143,177,0)}}
+.popf,.feedf{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:linear-gradient(#1B2452,#2B3D80)}
+.bal{position:absolute;top:100%;width:calc(var(--u)*15);height:calc(var(--u)*21);margin-left:calc(var(--u)*-7.5);animation:arise var(--dur,4s) linear forwards;--bal:#E7404A}
+.bal svg{width:100%;height:100%;pointer-events:none}
+.bal.c1{--bal:#4EA7DA}.bal.c2{--bal:#59B368}.bal.c3{--bal:#FFB020}.bal.c4{--bal:#8B5CF6}.bal.gold{--bal:#FFD24A}
+.bal.aim::after{content:"";position:absolute;left:-8%;right:-8%;top:-5%;height:80%;border:calc(var(--u)*.7) dashed #FF9DBB;border-radius:50%}
+.bal.gone{animation-play-state:paused;opacity:0;transition:opacity .2s}
+.bal.gone svg{transform:scale(1.5);transition:transform .2s}
+@keyframes arise{to{transform:translateY(calc(var(--fh,600px)*-1 - 100%))}}
+.feedf{background:linear-gradient(#1B2452,#2B3D80 80%,#6B4A2B 80.2%,#4A3320);touch-action:none}
+#arc-eater{position:absolute;bottom:0;width:calc(var(--u)*24);height:calc(var(--u)*24);margin-left:calc(var(--u)*-12);transition:left .09s linear;pointer-events:none}
+#arc-eater.gulp svg{transform:scale(1.06)}
+.food{position:absolute;top:-12%;width:calc(var(--u)*8.4);height:calc(var(--u)*8.4);margin-left:calc(var(--u)*-4.2);animation:adrop var(--dur,2s) linear forwards;pointer-events:none}
+.food svg{width:100%;height:100%}
+@keyframes adrop{to{transform:translateY(calc(var(--fh,400px)*1.22)) rotate(150deg)}}
+@media (prefers-reduced-motion:reduce){#arc-field .bal{animation:arise var(--dur,4s) linear forwards!important}#arc-field .food{animation:adrop var(--dur,2s) linear forwards!important}#arc-field .bugw{transition:top .12s!important}}      /* these are the games themselves, so they keep moving */
+.copyw,.matchw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);width:100%;height:100%}
+.copyf{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.4);width:min(100cqw,100cqh - var(--u)*9);height:min(100cqw,100cqh - var(--u)*9)}
+.cpad{border-radius:calc(var(--u)*5);opacity:.42;transition:opacity .08s,transform .08s,box-shadow .08s}
+.cpad.p0{background:#E7404A}.cpad.p1{background:#4EA7DA}.cpad.p2{background:#FFD24A}.cpad.p3{background:#59B368}
+.cpad.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 calc(var(--u)*6) rgba(255,255,255,.55)}
+.copy-msg,.match-turn,.rps-msg,.quick-msg{font-size:calc(var(--u)*4.2);font-weight:800;color:var(--coin);text-align:center;min-height:1.3em;flex:none}
+.tttf{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2);width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.cell{background:var(--acard);border-radius:calc(var(--u)*3);font-size:min(15cqw,15cqh);font-weight:800;line-height:1;color:#7BE0A0;display:grid;place-items:center}
+.cell.o{color:#FF9DBB}.cell.win{background:#3B4C90;box-shadow:inset 0 0 0 calc(var(--u)*.6) var(--coin)}
+.rpsf{display:flex;flex-direction:column;gap:calc(var(--u)*3);width:100%;height:100%}
+.rps-hands{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-around;gap:calc(var(--u)*2)}
+.hand{width:min(30cqw,46cqh);aspect-ratio:1;border-radius:50%;background:var(--acard);display:grid;place-items:center;flex:none}
+.hand svg{width:58%;height:58%}
+.hand.you{color:#7BE0A0}.hand.pal{color:#FF9DBB}
+.rps-msg{flex:1}
+.rps-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2);flex:none}
+.abtn.big{flex-direction:column;gap:calc(var(--u)*.8);min-height:calc(var(--u)*19);padding:calc(var(--u)*1.6) calc(var(--u)*1);font-size:calc(var(--u)*3.3);line-height:1.15}
+.abtn.big svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
+.matchf{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.8);width:min(100cqw,(100cqh - var(--u)*9)*.98)}
+.mcard{aspect-ratio:3/4;border-radius:calc(var(--u)*2.4);background:linear-gradient(135deg,#40509A,#2A3063);display:grid;place-items:center;box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(255,255,255,.12)}
+.mcard.up,.mcard.done{background:#FFF6E3}
+.mcard svg{width:72%;height:72%}
+.mcard.done.you{box-shadow:0 0 0 calc(var(--u)*.8) #7BE0A0}.mcard.done.pal{box-shadow:0 0 0 calc(var(--u)*.8) #FF9DBB}
+.quickf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);width:100%;height:100%}
+.qpad{width:min(72cqw,100cqh - var(--u)*12);aspect-ratio:1;border-radius:50%;font-size:calc(var(--u)*6);font-weight:800;background:#343C66;box-shadow:inset 0 calc(var(--u)*-1.4) 0 rgba(0,0,0,.25)}
+.qpad.wait{background:#B4572E}.qpad.go,.qpad.won{background:#2FA862}.qpad.lost{background:#C24E7A}
+/* the Hall of Fame and the prizes */
+.arc-hall,.arc-prizes{display:flex;flex-direction:column}
+.arc-tros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*3)}
+.tro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.5);background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*1.2);opacity:.62}
+.tro .acup{width:calc(var(--u)*11);height:calc(var(--u)*11)}
+.tro b{font-size:calc(var(--u)*3.3);line-height:1.15}.tro small{font-size:calc(var(--u)*2.7);color:var(--adim);line-height:1.2}
+.tro.got{opacity:1;--cupc:#FFD24A;--cupd:#C98F12;box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(255,210,74,.5)}
+.arc-stats{background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*.6) calc(var(--u)*3);margin-top:calc(var(--u)*3)}
+#arc h4+.arc-stats{margin-top:0}
+.arc-row{display:flex;justify-content:space-between;gap:calc(var(--u)*3);padding:calc(var(--u)*1.9) 0;font-size:calc(var(--u)*3.6)}
+.arc-row+.arc-row{border-top:calc(var(--u)*.25) solid rgba(255,255,255,.08)}
+.arc-row b{text-align:right}
+.arc-plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2);margin-top:calc(var(--u)*3)}
+.arc-prize{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.6);text-align:left;background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2.4)}
+.arc-prize.on{box-shadow:inset 0 0 0 calc(var(--u)*.6) var(--coin)}
+.arc-prize b{font-size:calc(var(--u)*3.8)}.arc-prize small{font-size:calc(var(--u)*3.1);color:var(--adim)}
+.asw{width:100%;height:calc(var(--u)*9);border-radius:calc(var(--u)*2);margin-bottom:calc(var(--u)*.8)}
+.asw-cab0{background:linear-gradient(#B4824E,#8C6239)}.asw-cab1{background:linear-gradient(#C8414B,#96262F)}.asw-cab2{background:linear-gradient(#58B79A,#2F8A70)}.asw-cab3{background:linear-gradient(#34407C,#1F2754)}.asw-cab4{background:linear-gradient(#E3B341,#B07F17)}
+.asw-lit0{background:#12162E radial-gradient(circle,#FFD98A 20%,transparent 23%) 0 0/20% 100%}
+.asw-lit1{background:radial-gradient(circle,#FF8FB1 20%,transparent 23%) 0 0/40% 100%,radial-gradient(circle,#4EA7DA 20%,transparent 23%) 33.3% 0/40% 100%,#12162E}
+.asw-lit2{background:#12162E radial-gradient(circle,#CFEAFF 20%,transparent 23%) 0 0/20% 100%}
+/* a game takes the whole cabinet */
+#arc[data-view=game]{--legs:calc(var(--u)*5)}
+#arc[data-view=game] .arc-roof,#arc[data-view=game] .arc-deck{display:none}
+#arc[data-view=game] .arc-body{border-radius:calc(var(--u)*5);padding-bottom:calc(var(--u)*2.6)}
+#arc[data-view=game] .arc-floor{height:calc(var(--u)*21)}
+#arc[data-game=feed] .arc-floor{height:calc(var(--u)*13)}
+#arc[data-game=feed] #arc-pal,#arc[data-game=feed] #arc-say::before{display:none}
+/* a tall screen, such as a phone held upright: the board is square, and the friend stands large below it */
+#arc.tall[data-view=game]{grid-template-rows:auto auto minmax(calc(var(--u)*24),1fr);--legs:calc(var(--u)*40)}
+#arc.tall[data-view=game] .arc-screen{flex:none;overflow:visible}
+#arc.tall[data-view=game] #arc-field{flex:none;width:100%;aspect-ratio:1/1}
+#arc.tall[data-game=pop] #arc-field{aspect-ratio:5/6}
+#arc.tall[data-view=game] .arc-floor{height:auto}
+#arc.tall[data-view=game] #arc-pal{max-height:calc(var(--u)*52)}
+#arc.tall[data-view=game] #arc-say{font-size:calc(var(--u)*4.3)}
+#arc.tall[data-game=feed]{grid-template-rows:auto minmax(0,1fr) auto}
+#arc.tall[data-game=feed] .arc-screen{flex:1}
+#arc.tall[data-game=feed] #arc-field{flex:1;aspect-ratio:auto}
+#arc.tall[data-game=feed] .arc-floor{height:calc(var(--u)*13)}
+#arc.tall #arc-eater{width:calc(var(--u)*30);height:calc(var(--u)*30);margin-left:calc(var(--u)*-15)}
+/* a wide or square screen, such as a laptop or the one in the birdhouse: the friend stands to the left of its cabinet, with its words above it */
+#arc.wide{grid-template-columns:min(calc(var(--u)*34),27%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--u)*2);--legs:0px}
+#arc.wide .arc-roof{grid-column:2;grid-row:1;height:calc(var(--u)*12);width:min(100%,calc(var(--u)*150));justify-self:center}
+#arc.wide .arc-roof::before{clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
+#arc.wide .arc-roof::after{display:none}
+#arc.wide .arc-body{grid-column:2;grid-row:2;margin-bottom:calc(var(--gb) + var(--u)*4);width:min(100%,calc(var(--u)*147));justify-self:center}
+#arc.wide .arc-floor,#arc.wide[data-view=game] .arc-floor{grid-column:1;grid-row:1/3;height:auto;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-start;gap:calc(var(--u)*2.4);padding-bottom:calc(var(--gb) + var(--u)*3)}
+#arc.wide #arc-pal{height:auto;width:min(100%,calc(var(--u)*30));max-height:none}
+#arc.wide #arc-say{align-self:stretch;font-size:calc(var(--u)*3.6)}
+#arc.wide #arc-say::before{top:100%;left:calc(var(--u)*11);margin-top:0;border:calc(var(--u)*1.7) solid transparent;border-top-color:rgba(255,255,255,.97);border-bottom:0}
+#arc.wide .arc-tiles{grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*24),1fr))}
+#arc.wide .arc-tros{grid-template-columns:repeat(5,minmax(0,1fr))}
+#arc.wide .arc-plist{grid-template-columns:repeat(4,minmax(0,1fr))}
+#arc.wide[data-view=game] .arc-body{margin-top:calc(var(--u)*1)}
+#arc.wide .bal{width:calc(var(--u)*11);height:calc(var(--u)*15.4);margin-left:calc(var(--u)*-5.5)}
+#arc.wide #arc-eater{width:calc(var(--u)*18);height:calc(var(--u)*18);margin-left:calc(var(--u)*-9)}
+/* wider than it is high: a game's name and its score share one line */
+#arc.wide:not(.near) .ag-head{display:flex;align-items:center;gap:calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1.6)}
+#arc.wide:not(.near) .ag-top{flex:1;margin-bottom:0}
+#arc.wide:not(.near) .ag-score{margin-bottom:0;gap:calc(var(--u)*5);padding:calc(var(--u)*0.5) calc(var(--u)*2.6)}
+/* square, or nearly: the cabinet is narrower, so its tiles and buttons are a size smaller */
+#arc.near .arc-tile{min-height:calc(var(--u)*16);padding:calc(var(--u)*2);gap:calc(var(--u)*0.4)}#arc.near .arc-tile b{font-size:calc(var(--u)*3.6)}#arc.near .arc-tile small{font-size:calc(var(--u)*2.8)}#arc.near .arc-tile .arc-ico{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}#arc.near .arc-tile .arc-ico svg{width:calc(var(--u)*4.7);height:calc(var(--u)*4.7)}
+#arc.near .arc-chal{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1.6)}
+#arc.near .arc-key{width:calc(var(--u)*8.8);height:calc(var(--u)*8.8)}#arc.near .arc-deck{gap:calc(var(--u)*1.3)}#arc.near .arc-lv{display:none}#arc.near .arc-coin{margin-right:auto}
+#arc.near .arc-tros{grid-template-columns:repeat(3,minmax(0,1fr))}#arc.near .arc-plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+
 </style></head><body>
 <i id="probe"></i>
 <main id="app">
@@ -497,6 +696,7 @@ html.app body{touch-action:pan-x pan-y}
 <div id="flash"></div>
 <div id="dim"></div>
 <div id="night"><div><div id="ntime"></div><div id="nsub"></div></div></div>
+<section id="arc" hidden aria-label="Birdhouse Clock Arcade"></section>
 <div id="ring" hidden><button id="snooze"></button><button id="stop">Stop</button></div>
 <section id="sheet" hidden aria-label="Alarms and settings"></section>
 <div id="toast" role="status" hidden></div>
@@ -933,8 +1133,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 15;
-const BUILT = 1798731476858;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 16;
+const BUILT = 1798740458493;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -983,7 +1183,8 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, games: {}, hearts: true, rest: 0,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, games: {}, hearts: true, rest: 0,
+  arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
   grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, jar: { day: 0, n: 2 },      // its life: days together, what was done, a keepsake per heart, firsts, today's wish, today's treats
  
   together: { d: 0, s: 0, p: 0, all: 0 },      // time spent together: the day, seconds that day, points given for them, seconds in all
@@ -1032,6 +1233,12 @@ function adopt(o) {
   { const ob = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, n = v => Math.max(0, Math.floor(+v) || 0);      // its life, well formed whatever was saved
     S.grow = { n: n(ob(S.grow).n), day: n(ob(S.grow).day) }; S.did = ob(S.did); for (const k in S.did) S.did[k] = n(S.did[k]); S.keeps = ob(S.keeps); S.moments = ob(S.moments);
     S.games = ob(S.games); for (const k in S.games) { const r = ob(S.games[k]); for (const f in r) r[f] = n(r[f]); S.games[k] = r; }      // each game's record
+    { const a = ob(S.arc), own = [...new Set(['cab0', 'lit0', ...(Array.isArray(a.own) ? a.own.filter(x => /^(cab[0-4]|lit[0-2])$/.test(x)) : [])])];      // the Arcade, well formed whatever was saved
+      S.arc = { coins: n(a.coins), xp: n(a.xp), n: n(a.n), w: n(a.w), l: n(a.l), d: n(a.d), streak: n(a.streak), best: n(a.best), day: n(a.day), got: n(a.got), cn: n(a.cn), secs: Math.max(0, +a.secs || 0), ttt: a.ttt === undefined ? 1 : Math.min(2, n(a.ttt)), sfx: a.sfx !== false,
+        chal: a.chal && typeof a.chal === 'object' && Array.isArray(a.chal.c) ? { d: n(a.chal.d), c: a.chal.c.slice(0, 3), n: n(a.chal.n), done: a.chal.done ? 1 : 0, seen: Array.isArray(a.chal.seen) ? a.chal.seen.filter(x => typeof x === 'string').slice(0, 12) : [] } : null,
+        pick: a.pick && typeof a.pick === 'object' && typeof a.pick.k === 'string' ? { d: n(a.pick.d), k: a.pick.k, done: a.pick.done ? 1 : 0 } : null,
+        own, cab: own.includes(a.cab) && /^cab/.test(a.cab) ? a.cab : 'cab0', lit: own.includes(a.lit) && /^lit/.test(a.lit) ? a.lit : 'lit0', tro: ob(a.tro), seen: ob(a.seen), last: ob(a.last), hist: Array.isArray(a.hist) ? a.hist.slice(-12) : [] };
+      for (const k in S.arc.last) if (typeof S.arc.last[k] !== 'string') delete S.arc.last[k]; for (const k in S.arc.tro) S.arc.tro[k] = n(S.arc.tro[k]); }
     S.jar = { day: n(ob(S.jar).day), n: clamp(n(ob(S.jar).n), 0, 9) }; const w = S.wish;
     S.wish = w && typeof w === 'object' && ['pet', 'food', 'water', 'clean', 'play', 'snack', 'study'].includes(w.k) && w.day > 0 ? { k: w.k, day: n(w.day), done: w.done ? 1 : 0 } : null; }      // minutes left alone by day before the screen rests; 0 is never
   { const g = S.together && typeof S.together === 'object' ? S.together : {}, n = v => Math.max(0, Math.floor(+v) || 0); S.together = { d: n(g.d), s: n(g.s), p: n(g.p), all: n(g.all) }; }
@@ -1498,7 +1705,7 @@ async function glance() { pet.style.setProperty('--lx', pick([-2.6, 2.6])); pet.
 async function brain() {
   for (;;) {
     await wait(rnd(2600, 6400));
-    if (busy || !S.hatched || sheetOpen || ringing) continue;
+    if (busy || !S.hatched || sheetOpen || arcOn || ringing) continue;
     if (S.focus) { await studyGo(); continue; }          // a round of studying carries on, whatever the hour
     if (dawning) { await run(1, dawnStir); continue; }   // a gentle morning: it stirs, gets up and stretches as the light comes
     const nt = abed();
@@ -1740,7 +1947,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, games: {}, grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -1777,7 +1984,7 @@ function checkAlarms(t) {
 }
 function ring(a, d, n) {
   ringing = { a, due: d, t0: Date.now(), k: 0, n };
-  closeSheet(); uncoach(); noteHide(); playStop(); sessionType('playback'); app.classList.add('ringing'); $('ring').hidden = false; $('snooze').innerHTML = `Snooze<small>${S.snooze} minutes</small>`;
+  closeSheet(); arcClose(); uncoach(); noteHide(); playStop(); sessionType('playback'); app.classList.add('ringing'); $('ring').hidden = false; $('snooze').innerHTML = `Snooze<small>${S.snooze} minutes</small>`;
   if (S.amb.on) { S.amb.on = false; S.amb.end = 0; } ambSync();                 // sleep sounds give way to the alarm, and stay off
   wakeUp(); audio();
   run(4, async () => {
@@ -1849,7 +2056,7 @@ async function stayAwake() {
 function wakeUp() { awake = Date.now(); peekUntil = 0; app.classList.remove('asleep'); dawnLift(); }
 function sleepCheck() {
   const idle = Date.now() - awake, here = Date.now() - Math.max(awake, openedAt);      // by day the time alone starts when the clock is opened or comes back to the front
-  app.classList.toggle('asleep', !ringing && !sheetOpen && (Date.now() < peekUntil || S.hatched && !dawning && !S.focus && (abed() ? idle > 2e4 : S.rest > 0 && here > S.rest * 6e4)));
+  app.classList.toggle('asleep', !ringing && !sheetOpen && !arcOn && (Date.now() < peekUntil || S.hatched && !dawning && !S.focus && (abed() ? idle > 2e4 : S.rest > 0 && here > S.rest * 6e4)));
 }
 // Nothing stays on exactly the same pixels for long, which is kinder to phone screens.
 function shift() {
@@ -1867,8 +2074,8 @@ function tick() {
     if (m !== lastMin) {
       const first = lastMin < 0; lastMin = m;
       decay(); dress(); sky(); care(); lifeMinute(d); drawTop(d); shift(); wxFetch(); mailShow();
-      if (!first && d.getMinutes() === 0 && d.getHours() !== S.to && S.cuckoo && S.hatched && !night(d) && !ringing && !sheetOpen && !(S.focus && S.focus.k === 'focus')) hourly();   // not at getting-up time: that has its own hello
-      if (S.hatched && LOOK.hi && S.hi !== dayNo(d) && !night(d) && !busy && !sheetOpen) { S.hi = dayNo(d); const party = LOOK.party, hi = LOOK.hi; run(2, async () => { await go(0); pose('happy'); say(hi, 6000); if (party) confetti(); SND.box(); await nap(2400); }); }
+      if (!first && d.getMinutes() === 0 && d.getHours() !== S.to && S.cuckoo && S.hatched && !night(d) && !ringing && !sheetOpen && !arcOn && !(S.focus && S.focus.k === 'focus')) hourly();   // not at getting-up time: that has its own hello
+      if (S.hatched && LOOK.hi && S.hi !== dayNo(d) && !night(d) && !busy && !sheetOpen && !arcOn) { S.hi = dayNo(d); const party = LOOK.party, hi = LOOK.hi; run(2, async () => { await go(0); pose('happy'); say(hi, 6000); if (party) confetti(); SND.box(); await nap(2400); }); }
       if (t - lastBeat > 3e5) { lastBeat = t; S.beat = t; save(); }
     }
     pills();
@@ -1897,19 +2104,19 @@ function listen() {
   addEventListener('keydown', e => {
     seen = Date.now();                                                                     // any key at all means someone is here
     if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.key === ' ' || e.key === 'Enter') { if (sheetOpen && !ringing) return; e.preventDefault(); audio(); perch(); }
-    else if (e.key === 'Escape') { if (ringing) quiet(false); else if (sheetOpen) closeSheet(); }
+    if (e.key === ' ' || e.key === 'Enter') { if ((sheetOpen || arcOn) && !ringing) return; e.preventDefault(); audio(); perch(); }
+    else if (e.key === 'Escape') { if (ringing) quiet(false); else if (sheetOpen) closeSheet(); else if (arcOn) { if (AGM && !AGM.over && !AGM.paused) agPause(true); else arcClose(); } }
   });
   addEventListener('contextmenu', e => e.preventDefault());
-  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fit(); sky(); if (sheetOpen) drawSheet(); }, 120); });
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fit(); sky(); if (sheetOpen) drawSheet(); arcRefit(); }, 120); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { openedAt = Date.now(); audio(); stayAwake(); tick(); checkNewer(); } });
   try { if (navigator.getBattery) navigator.getBattery().then(b => { bat = b; }).catch(() => { }); } catch (e) { }
   // A style's lettering can arrive a moment after the page does, and it is not the width of its stand-in,
   // so the time is fitted to the window again each time some arrives.
   const refit = () => { fitClock(); orbFade(); };
   if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
-  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, page: PG, gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
-    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...GAMELINES(), ...LIFESAY(), ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
+  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, arc: arcPeek(), gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
+    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...GAMELINES(), ...ARCLINES(), ...LIFESAY(), ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
 }
 
 // ============================================================================
@@ -2124,7 +2331,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip12', 'New: six games on the shelf. Tap Play.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2470,7 +2677,7 @@ function playAsk() {
   if (playStop()) return;
   if (inBed) { wakeUp(); say('Let\u2019s play tomorrow. Sleep well.', 4200); return; }
   if (S.focus && S.focus.k === 'focus') { say('Let\u2019s finish this round first.', 4200); return; }
-  openSheet('play');                                          // the shelf: six games to pick from
+  arcOpen();                                                  // the Arcade: the cabinet, and your friend beside it
 }
 // The friend finishes what it is doing first (a meal, a bath); then the game begins.
 async function playStart(n) {
@@ -2500,7 +2707,7 @@ async function cupsGame() {
     for (let t = 0; t < 60000 && g.pick === null && !over(); t += 100) await wait(100);
     if (g.pick === null || over()) break;                                         // no answer is fine: the cups are put away
     const hit = g.pick === g.at; g.ready = false;
-    cups.forEach(c => c.classList.add('up')); played(); gbump('cups', 'n'); pose('happy'); if (hit) { SND.chirp(); fx('star', 3); }
+    cups.forEach(c => c.classList.add('up')); played(); gbump('cups', 'n'); arcRoom(); pose('happy'); if (hit) { SND.chirp(); fx('star', 3); }
     say(pick(hit ? PLAYSAY.found : PLAYSAY.miss), 3800); await pause(2600); if (over()) break;
     cups.forEach(c => c.classList.remove('up')); await pause(500); if (over()) break;
     askOwn('Again?', 'One more', 'That was fun', k => { g.again = k; }, 30000);
@@ -2541,7 +2748,7 @@ async function catchGame() {
   }
   removeEventListener('pointermove', aim); removeEventListener('pointerdown', aim); pet.style.setProperty('--lx', 0);
   const stop = over(); if (GAME === G) playOver(); if (stop) return;
-  played(); gbump('catch', 'n'); gbest('catch', G.got, false); pose('happy'); if (G.got) { SND.chirp(); fx('star', 3); }
+  played(); gbump('catch', 'n'); gbest('catch', G.got, false); arcRoom(); pose('happy'); if (G.got) { SND.chirp(); fx('star', 3); }
   say(G.got ? `You caught ${G.got}! ${pick(PLAYSAY.caught)}` : 'They all got away. That was fun anyway!', 5200); await nap(2400);
 }
 
@@ -2684,20 +2891,16 @@ function tabLove() {
 }
 
 // ============================================================================
-// GAMES: the shelf behind the Play button, and four games played on the page.
-// Cups and Catch are played in the room (play.js). A game is for the fun of it: your friend is cheeky, never mean,
-// and a round counts toward love whether it was won or not.
+// GAMES: what the Arcade (arcade.js, arcgames.js) and the room games (play.js) share, the tricks and the ball, and the
+// Play page of the settings, which is a door to the Arcade. A game is for the fun of it: your friend is cheeky,
+// never mean, and a round counts toward love whether it was won or not.
 // ============================================================================
-const GAMES = [['cups', 'Cups', 0], ['catch', 'Catch', 0], ['ttt', 'Tic-Tac-Toe', 0], ['rps', 'Rock Paper Scissors', 0], ['match', 'Memory Match', 1], ['quick', 'Quick Tap', 2]];     // key, name, the heart that opens it (0: open from the start)
-const gameOpen = k => loveLevel() >= GAMES.find(g => g[0] === k)[2];
+const GAMES = [['cups', 'Cups', 0], ['catch', 'Catch', 0], ['ttt', 'Tic-Tac-Toe', 0], ['rps', 'Rock Paper Scissors', 0], ['match', 'Memory Match', 1], ['quick', 'Quick Tap', 2]];     // the games from before the Arcade, and the heart that opens each
 const gameAt = l => { const g = l > 0 && GAMES.find(q => q[2] === l); return g ? g[1] : ''; };          // the game a heart brings, if it brings one
 const gameNew = l => `And a new game for us: ${gameAt(l)}!`;
-let PG = null, GSAY = '', quickTok = 0;                             // the game on the page, and what the friend says beside it
 const grec = k => (S.games[k] = S.games[k] && typeof S.games[k] === 'object' && !Array.isArray(S.games[k]) ? S.games[k] : {});
 const gbump = (k, f, by = 1) => { const r = grec(k); r[f] = (+r[f] || 0) + by; };
 const gbest = (k, v, lower) => { const r = grec(k); if (!(r.best > 0) || (lower ? v < r.best : v > r.best)) r.best = v; };
-const gdraw = () => { if (sheetOpen && tab === 'play') drawSheet(); };
-function gdone(k, res) { gbump(k, 'n'); if (res === 'you') gbump(k, 'w'); played(); }
 const GICO = {
   cups: '<path d="M6 20l2-13q1-3 4-3t4 3l2 13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   catch: '<ellipse cx="12" cy="14" rx="6" ry="4" transform="rotate(-18 12 14)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v4M8 4.500l1.500 2.500M16 4.500l-1.500 2.500" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
@@ -2706,94 +2909,10 @@ const GICO = {
   match: '<rect x="4" y="5" width="8" height="11" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="8" width="8" height="11" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   quick: '<path d="M13 3L6 13h5l-1 8 7-10h-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
 };
-const recText = k => {
-  const r = S.games[k] || {}, n = +r.n || 0;
-  return k === 'cups' ? (n ? `Played ${n}` : 'In the room') : k === 'catch' ? (r.best ? `Best: ${r.best} caught` : 'In the room')
-    : k === 'match' ? (r.best ? `Best: ${plural(r.best, 'turn')}` : 'Find the pairs') : k === 'quick' ? (r.best ? `Best: ${r.best} ms` : 'How quick are you?')
-    : n ? `Played ${n}, won ${+r.w || 0}` : k === 'ttt' ? 'Three in a row' : 'First to two';
-};
-const GFIRST = { ttt: 'Your turn. You are the crosses.', rps: 'Rock, paper or scissors? First to two.', match: 'Find the pairs. They are our keepsakes.', quick: 'Tap when I say now. Ready?' };
-const GNEW = {}, GSTEP = {}, GVIEW = {};
-
-// ---- Tic-Tac-Toe: your friend plays well enough to be fun and misses often enough to be beaten
 const TTTL = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-const TTTSAY = { you: ['Three in a row! You got me.', 'Well played. That was clever.'], pal: ['Three in a row for me! One more?', 'I got lucky there. Again?'], draw: ['A draw. We think alike.', 'Nobody wins, nobody minds.'], think: ['Hmm, let me think.', 'My turn.'] };
 const tttWin = (b, m) => TTTL.find(l => l.every(i => b[i] === m)) || null;
 const tttNeed = (b, m) => { for (const l of TTTL) { const mine = l.filter(i => b[i] === m), free = l.filter(i => !b[i]); if (mine.length === 2 && free.length === 1) return free[0]; } return -1; };
-function tttEnd(g) {
-  const x = tttWin(g.b, 'x'), o = tttWin(g.b, 'o');
-  if (!x && !o && g.b.some(v => !v)) return false;
-  g.over = x ? 'you' : o ? 'pal' : 'draw'; g.line = x || o; g.wait = false; GSAY = pick(TTTSAY[g.over]); gdone('ttt', g.over); return true;
-}
-GNEW.ttt = () => ({ k: 'ttt', b: Array(9).fill(''), over: '', line: null, wait: false });
-GSTEP.ttt = (g, y) => {
-  if (y === 'again') { Object.assign(g, GNEW.ttt()); GSAY = GFIRST.ttt; return; }
-  const i = +y; if (g.over || g.wait || !(i >= 0 && i < 9) || g.b[i]) return;
-  g.b[i] = 'x'; if (tttEnd(g)) return;
-  g.wait = true; GSAY = pick(TTTSAY.think);
-  setTimeout(() => {
-    if (PG !== g || g.over) return;
-    const w = tttNeed(g.b, 'o'), bl = tttNeed(g.b, 'x'), free = g.b.map((v, q) => v ? -1 : q).filter(q => q >= 0);
-    const mv = w >= 0 && Math.random() < .8 ? w : bl >= 0 && Math.random() < .7 ? bl : free[Math.min(free.length - 1, Math.floor(Math.random() * free.length))];
-    g.b[mv] = 'o'; g.wait = false; if (!tttEnd(g)) GSAY = 'Your turn.'; gdraw();
-  }, 700);
-};
-GVIEW.ttt = g => `<div class="card"><div class="ttt">${g.b.map((v, i) => `<button data-act="game,go,${i}" class="${v}${g.line && g.line.includes(i) ? ' win' : ''}" aria-label="Square ${i + 1}${v ? (v === 'x' ? ', yours' : ', your friend\u2019s') : ''}">${v === 'x' ? '\u2715' : v === 'o' ? '\u25EF' : ''}</button>`).join('')}</div></div>`;
-
-// ---- Rock Paper Scissors: first to two points
 const RPS = ['Rock', 'Paper', 'Scissors'], RPSWHY = ['Rock blunts scissors', 'Paper wraps rock', 'Scissors cut paper'];     // RPSWHY[i]: how i wins
-const RPSSAY = { you: ['You win the match. Well played!', 'That is the match. You read my mind.'], pal: ['The match is mine this time. Again?', 'I got there first. One more?'] };
-GNEW.rps = () => ({ k: 'rps', you: 0, pal: 0, over: '', last: null });
-GSTEP.rps = (g, y) => {
-  if (y === 'again') { Object.assign(g, GNEW.rps()); GSAY = GFIRST.rps; return; }
-  const i = +y; if (g.over || !(i >= 0 && i < 3)) return;
-  const j = Math.min(2, Math.floor(Math.random() * 3)), r = (i - j + 3) % 3;                 // 0 a tie, 1 you win, 2 your friend wins
-  g.last = [i, j]; if (r === 1) g.you++; else if (r === 2) g.pal++;
-  const why = r === 0 ? `We both chose ${RPS[i].toLowerCase()}. Again!` : `${RPSWHY[r === 1 ? i : j]}. A point to ${r === 1 ? 'you' : 'me'}!`;
-  if (g.you === 2 || g.pal === 2) { g.over = g.you === 2 ? 'you' : 'pal'; gdone('rps', g.over); GSAY = why + ' ' + pick(RPSSAY[g.over]); } else GSAY = why;
-};
-GVIEW.rps = g => `<div class="card"><div class="row"><span>You ${g.you} \u00B7 ${esc(S.name || 'Your friend')} ${g.pal}<small>${g.last ? `You chose ${RPS[g.last[0]].toLowerCase()}, your friend chose ${RPS[g.last[1]].toLowerCase()}.` : 'First to two points.'}</small></span></div><div class="rps">${RPS.map((n, i) => `<button class="btn" data-act="game,go,${i}"${g.over ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>`;
-
-// ---- Memory Match: six pairs of the keepsakes
-const MATCHSAY = { pair: ['A pair!', 'You remembered!', 'Two of a kind.'], miss: ['Not a pair. Have another look.', 'Almost. I mix those up too.'], end: ['What a memory!', 'You know our keepsakes well.'] };
-GNEW.match = () => {
-  const ks = KEEPS.map(k => k[0]); for (let i = ks.length - 1; i > 0; i--) { const j = Math.min(i, Math.floor(Math.random() * (i + 1))); [ks[i], ks[j]] = [ks[j], ks[i]]; }
-  const cards = [...ks.slice(0, 6), ...ks.slice(0, 6)].map(k => ({ k, up: false, done: false }));
-  for (let i = cards.length - 1; i > 0; i--) { const j = Math.min(i, Math.floor(Math.random() * (i + 1))); [cards[i], cards[j]] = [cards[j], cards[i]]; }
-  return { k: 'match', cards, first: -1, lock: false, turns: 0, over: '' };
-};
-GSTEP.match = (g, y) => {
-  if (y === 'again') { Object.assign(g, GNEW.match()); GSAY = GFIRST.match; return; }
-  const i = +y, c = g.cards[i]; if (g.over || g.lock || !c || c.up || c.done) return;
-  c.up = true; if (g.first < 0) { g.first = i; return; }
-  const a = g.cards[g.first]; g.first = -1; g.turns++;
-  if (a.k === c.k) {
-    a.done = c.done = true; a.up = c.up = false;
-    if (g.cards.every(q => q.done)) { g.over = 'you'; gbest('match', g.turns, true); gdone('match', ''); GSAY = `All six pairs in ${plural(g.turns, 'turn')}! ${pick(MATCHSAY.end)}`; } else GSAY = pick(MATCHSAY.pair);
-    return;
-  }
-  g.lock = true; GSAY = pick(MATCHSAY.miss);
-  setTimeout(() => { if (PG !== g) return; a.up = c.up = false; g.lock = false; gdraw(); }, 1000);
-};
-GVIEW.match = g => `<div class="card"><div class="mm">${g.cards.map((c, i) => `<button data-act="game,go,${i}" class="${c.done ? 'done' : c.up ? 'up' : ''}" aria-label="Card ${i + 1}${c.up || c.done ? ', ' + KEEPS.find(k => k[0] === c.k)[1].toLowerCase() : ''}">${c.up || c.done ? `<svg viewBox="0 0 24 24" aria-hidden="true">${KEEPSVG[c.k]}</svg>` : ''}</button>`).join('')}</div><div class="row"><span>Turns</span><b class="val">${g.turns}</b></div></div>`;
-
-// ---- Quick Tap: wait for the word, then tap
-const QUICKSAY = ['Quick as a wink.', 'That was fast.', 'Nice and steady.'], QUICKEARLY = 'Too soon! That happens to me too. Try again.';
-GNEW.quick = () => ({ k: 'quick', phase: 'ready', at: 0, ms: 0, over: '' });
-GSTEP.quick = (g, y) => {
-  if (y === 'again' || y === 'start') {
-    if (g.phase === 'wait' || g.phase === 'go') return;
-    Object.assign(g, GNEW.quick(), { phase: 'wait' }); GSAY = 'Wait for it\u2026'; const tk = ++quickTok;
-    setTimeout(() => { if (PG !== g || tk !== quickTok || g.phase !== 'wait') return; g.phase = 'go'; g.at = Date.now(); GSAY = 'Now!'; gdraw(); }, 1200 + Math.random() * 2300);
-    return;
-  }
-  if (y !== 'tap') return;
-  if (g.phase === 'wait') { quickTok++; g.phase = 'early'; GSAY = QUICKEARLY; return; }
-  if (g.phase !== 'go') return;
-  g.ms = Math.max(1, Date.now() - g.at); g.phase = 'done'; g.over = 'you'; gbest('quick', g.ms, true); gdone('quick', '');
-  GSAY = `${g.ms} ms! ${QUICKSAY[g.ms < 250 ? 0 : g.ms < 450 ? 1 : 2]}`;
-};
-GVIEW.quick = g => `<div class="card"><div class="qt"><button class="qpad ${g.phase}" data-act="game,go,${g.phase === 'wait' || g.phase === 'go' ? 'tap' : 'start'}">${{ ready: 'I\u2019m ready', wait: 'Wait\u2026', go: 'Tap!', early: 'Try again', done: g.ms + ' ms' }[g.phase]}</button></div><div class="row"><span>Your best</span><b class="val">${S.games.quick && S.games.quick.best ? S.games.quick.best + ' ms' : 'Not yet'}</b></div></div>`;
 
 // ---- tricks, which come with growing up, and a ball to chase
 const TRICKS = [['hop', 'Hop', 0], ['spin', 'Twirl', 1], ['bow', 'Bow', 2]];               // key, name, the age that brings it
@@ -2809,36 +2928,722 @@ DO.toy = async () => {
 };
 
 // ---- every line the friend can say here, for the reading for kindness
-const GAMELINES = () => ['What shall we play?', 'Your turn.', 'Wait for it\u2026', 'Now!', QUICKEARLY, ...Object.values(GFIRST), ...Object.values(TTTSAY).flat(), ...Object.values(RPSSAY).flat(), ...Object.values(MATCHSAY).flat(), ...QUICKSAY, ...GAMES.filter(g => g[2]).map(g => gameNew(g[2])), ...Object.values(TRICKSAY).flat(), ...TOYSAY, PLAYNIGHT, PLAYWAIT, ...TRICKS.filter(t => t[2]).map(t => trickNew(t[2]))];
-function gameLine(s) {
-  const st = GAMELINES(); if (st.includes(s)) return true;
-  const m = String(s).match(/^(?:We both chose (?:rock|paper|scissors)\. Again!|(?:Rock blunts scissors|Paper wraps rock|Scissors cut paper)\. A point to (?:you|me)!|All six pairs in \d+ turns?!|\d+ ms!|That one opens with heart \d\. We\u2019re getting there\.)(?: (.+))?$/);
-  return !!m && (!m[1] || st.includes(m[1]));
-}
+const GAMELINES = () => [...GAMES.filter(g => g[2]).map(g => gameNew(g[2])), ...Object.values(TRICKSAY).flat(), ...TOYSAY, PLAYNIGHT, PLAYWAIT, ...TRICKS.filter(t => t[2]).map(t => trickNew(t[2]))];
+const gameLine = s => GAMELINES().includes(s) || ARCLINES().includes(s);
 
-// ---- the shelf, and the page a game is played on
+// ---- the Play page of the settings: a door to the Arcade, and the tricks and the ball
 function tabPlay() {
-  const head = t => `<div class="card gsay"><b>${esc(S.name || 'Your friend')}</b><span id="gsay">${esc(t)}</span></div>`;
-  if (PG) return head(GSAY) + GVIEW[PG.k](PG) + `<div class="acts">${PG.over ? '<button class="btn go" data-act="game,go,again">Play again</button>' : ''}<button class="btn" data-act="game,back">Back to the games</button></div>`;
-  return head(GSAY || 'What shall we play?') + `<div class="shelfg">${GAMES.map(([k, nm, lv]) => { const open = gameOpen(k); return `<button class="tile${open ? '' : ' shut'}" data-act="game,${k}"><span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">${GICO[k]}</svg></span><b>${nm}</b><small>${open ? recText(k) : 'Opens with heart ' + (lv + 1)}</small></button>`; }).join('')}</div>`
-    + '<p class="hint">Cups and Catch are played in the room, the others right here. Every round counts toward love, won or not.</p>'
+  const A = S.arc, t = Object.keys(A.tro).length;
+  return `<div class="card"><div class="row"><span>Birdhouse Clock Arcade<small>Ten games with ${esc(S.name || 'your friend')}. Level ${arcLevel()}, ${plural(A.coins, 'coin')}, ${t} ${t === 1 ? 'trophy' : 'trophies'}.</small></span><button class="btn go" data-act="game,arcade">Open</button></div></div>`
     + group('Tricks and a toy', `<div class="row col"><span>Tricks</span><div class="acts">${TRICKS.map(([k, nm, st]) => `<button class="btn soft" data-act="game,trick,${k}"${lifeStage() >= st ? '' : ' disabled'}>${nm}</button>`).join('')}</div></div><div class="row"><span>A ball to chase</span><button class="btn soft" data-act="game,toy,ball">Throw it</button></div>`,
-      lifeStage() < 2 ? `Tricks come with growing up: ${lifeStage() ? '' : 'Twirl when it is ' + stageWord(1) + ', '}Bow when it is grown.` : 'Ask for one and watch the room.');
+      lifeStage() < 2 ? `Tricks come with growing up: ${lifeStage() ? '' : 'Twirl when it is ' + stageWord(1) + ', '}Bow when it is grown.` : 'Ask for one and watch the room.');;
 }
 function gameAct(x, y) {
-  if (x === 'back') { PG = null; GSAY = ''; return; }
-  if (x === 'go') { if (PG) GSTEP[PG.k](PG, y); return; }
-  if (x === 'trick' || x === 'toy') {                           // done in the room: the page closes first
-    const t = TRICKS.find(q => q[0] === y); if (x === 'trick' && !(t && lifeStage() >= t[2])) return;
-    closeSheet(); if (inBed) { wakeUp(); say(PLAYNIGHT, 4200); return false; }
-    if (S.focus && S.focus.k === 'focus') { say(PLAYWAIT, 4200); return false; }
-    if (x === 'trick') { TRICK = y; act('trick'); } else act('toy'); return false;
-  }
-  const g = GAMES.find(q => q[0] === x); if (!g) return;
-  if (!gameOpen(x)) { GSAY = `That one opens with heart ${g[2] + 1}. We\u2019re getting there.`; return; }
-  if (x === 'cups' || x === 'catch') { closeSheet(); playStart(x === 'catch' ? 1 : 0); return false; }
-  PG = GNEW[x](); GSAY = GFIRST[x];
+  const t = TRICKS.find(q => q[0] === y); if (x !== 'arcade' && x !== 'toy' && !(x === 'trick' && t && lifeStage() >= t[2])) return;
+  closeSheet(); if (inBed) { wakeUp(); say(PLAYNIGHT, 4200); return false; }                // all of these happen in the room: the page closes first
+  if (S.focus && S.focus.k === 'focus') { say(PLAYWAIT, 4200); return false; }
+  if (x === 'arcade') arcOpen(); else if (x === 'trick') { TRICK = y; act('trick'); } else act('toy');
+  return false;
 }
+
+// ============================================================================
+// BIRDHOUSE CLOCK ARCADE
+// Your friend's own little arcade: a cabinet with a roof like a birdhouse, ten games, and the friend beside it as
+// the one to beat. It is cheeky when it wins and sulks for a second when it loses, and it is never unkind.
+// Coins and trophies come from playing. Nothing here costs money, and nothing is lost by staying away.
+// The games themselves are in arcgames.js; Cups and Catch are still played in the room (play.js).
+// ============================================================================
+const arc = $('arc');
+const ARCADE = [
+  { k: 'bug', name: 'Whack-a-Bug', sub: 'Catch more bugs than your friend', vs: 1, len: 30, how: ['Bugs pop out of the holes.', 'Tap one before your friend pecks it.', 'Most bugs in 30 seconds wins. A golden bug counts for three.'] },
+  { k: 'pop', name: 'Balloon Pop', sub: 'Race to pop the most', vs: 1, len: 25, how: ['Balloons float up the screen.', 'Tap one to pop it. Your friend is after them too.', 'Most pops in 25 seconds wins. A golden balloon counts for three.'] },
+  { k: 'feed', name: 'Feed Frenzy', sub: 'Catch the falling food', len: 30, how: ['Slide your finger and your friend runs under it.', 'Seeds are 1, berries 2, a golden seed 5.', 'Steer clear of the hot peppers. Yuck!'] },
+  { k: 'copy', name: 'Copycat', sub: 'Repeat the tune', how: ['Your friend plays a tune on the four pads.', 'Play it back in the same order.', 'Each round the tune grows by one note.'] },
+  { k: 'ttt', name: 'Tic-Tac-Toe', sub: 'Three in a row', vs: 1, how: ['You are the crosses, and you go first.', 'Three in a row wins.', 'Choose how clever your friend plays.'] },
+  { k: 'rps', name: 'Rock Paper Scissors', sub: 'First to three', vs: 1, how: ['Rock blunts scissors, scissors cut paper, paper wraps rock.', 'First to three points wins.', 'Your friend has its own way of choosing. See if you can read it.'] },
+  { k: 'match', name: 'Memory Match', sub: 'Find more pairs', vs: 1, heart: 1, how: ['Turn over two cards. A pair is yours, and you go again.', 'No pair, and it is your friend\u2019s turn.', 'Most pairs wins. The cards are your keepsakes.'] },
+  { k: 'quick', name: 'Quick Tap', sub: 'Who is quicker?', vs: 1, heart: 2, how: ['Wait for the pad to turn green, then tap.', 'Quicker than your friend wins the round.', 'First to three rounds wins.'] },
+  { k: 'cups', name: 'Cups', sub: 'In the room', room: 1 },
+  { k: 'catch', name: 'Catch', sub: 'In the room', room: 1 }
+];
+const ARC1 = k => ARCADE.find(g => g.k === k);
+const arcOpenAt = k => loveLevel() >= (ARC1(k).heart || 0);
+const ACAP = 20;                                   // coins a day from playing; after that a game is for the fun of it
+const arcLevel = () => 1 + Math.floor(Math.sqrt(Math.max(0, +S.arc.xp || 0) / 4));
+const palName = () => S.name || 'Your friend';
+const mss = s => `${Math.floor(s / 60)}:${pad2(s % 60)}`;
+let arcOn = false, AV = 'lobby', AGM = null, ASEL = '', ATICK = 0, ASAYT = 0, APOSET = 0, AIDLE = 0, ADOWN = null, ADOWNAT = 0, ALAST = '';
+const AG = {};                                     // the games, by key (arcgames.js)
+
+// What the tests may look at: the arcade's state, and the game in play without its timers and page elements.
+const arcPeek = () => { const g = AGM; return { on: arcOn, view: AV, traits: palTraits(), nature: palNature(), level: arcLevel(), cap: ACAP, lines: ARCLINES(),
+  g: g && { k: g.k, t: g.t, you: g.you, pal: g.pal, over: g.over, paused: g.paused, skill: g.skill, x: g.x, seq: g.seq, inp: g.inp, show: g.show, b: g.b, lvl: g.lvl, fin: g.fin, hist: g.hist, lock: !!g.lock, turn: g.turn, phase: g.phase, r: g.r, bestMs: g.bestMs,
+    holes: g.holes && g.holes.map(h => h ? (h.gold ? 2 : 1) : 0), bal: g.bal && [...g.bal.keys()], cards: g.cards && g.cards.map(c => ({ k: c.k, up: c.up, done: c.done })) } }; };
+
+// ---- pictures
+const AICO = {
+  bug: '<ellipse cx="12" cy="13.500" rx="5.500" ry="6.500" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v13M8.500 4.500L10.500 7M15.500 4.500L13.500 7M6.500 11L3.500 9.500M6.500 15L3.500 16.500M17.500 11l3-1.500M17.500 15l3 1.500" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  pop: '<ellipse cx="12" cy="9.500" rx="5.500" ry="6.500" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16v1.500q-2.500 2 0 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  feed: '<path d="M4 13h16l-2 6.500H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.500 4v3.500M12 6v3.500M15.500 3.500V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  copy: '<rect x="4" y="4" width="7" height="7" rx="1.800" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.800" fill="currentColor" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.800" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.800" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  ttt: GICO.ttt, rps: GICO.rps, match: GICO.match, quick: GICO.quick, cups: GICO.cups, catch: GICO.catch
+};
+const AKEY = {
+  leave: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  hall: '<path d="M8 4h8v4.500a4 4 0 0 1-8 0zM8 5.500H5v1a3 3 0 0 0 3 3M16 5.500h3v1a3 3 0 0 1-3 3M12 12.500V17M8.500 20h7M9.500 17h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  prizes: '<path d="M4.500 10h15v10h-15zM3.500 7h17v3h-17zM12 7v13M12 7c-1.500-3.500-5.500-3-4.500-.500C8 8 10 7.500 12 7zm0 0c1.500-3.500 5.500-3 4.500-.500C16 8 14 7.500 12 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  on: '<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  off: '<path d="M4 10v4h3.500L12 18V6L7.500 10zM16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  pause: '<path d="M8.500 5.500v13M15.500 5.500v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+};
+const akey = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${AKEY[k]}</svg>`;
+const COINSVG = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFD24A" stroke="#C98F12" stroke-width="1.6"/><circle cx="12" cy="12" r="6.600" fill="none" stroke="#C98F12" stroke-width="1.2" opacity=".7"/><path d="M12 7.600l1.300 2.900 3.100.300-2.300 2.100.700 3.100L12 14.400 9.200 16l.700-3.100-2.300-2.100 3.100-.300z" fill="#C98F12"/></svg>';
+const TROSVG = '<svg class="acup" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="var(--cupc,#5A6190)"/><path d="M12 9H6.500v2a5.500 5.500 0 0 0 5.500 5.500M28 9h5.500v2a5.500 5.500 0 0 1-5.500 5.500" fill="none" stroke="var(--cupc,#5A6190)" stroke-width="2.6" stroke-linecap="round"/><path d="M18 21.500h4V28h-4z" fill="var(--cupc,#5A6190)"/><path d="M12.500 28h15l1.500 6h-18z" fill="var(--cupd,#454B75)"/><path d="M15.500 8.500v5a4.500 4.500 0 0 0 2 3.700" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+// ---- what the friend is like at games: two traits, the same for the whole of its life
+const TRAITS = [['competitive', 'competitive'], ['silly', 'silly'], ['shy', 'a little shy'], ['mischievous', 'mischievous'], ['confident', 'confident'], ['dreamy', 'easily distracted'], ['playful', 'playful'], ['clever', 'clever']];
+const palTraits = () => { const s = Math.floor((+S.born || 1) / 1000) | 0, a = Math.min(7, Math.floor(hash(s, 71) * 8)), b = (a + 1 + Math.min(6, Math.floor(hash(s, 72) * 7))) % 8; return [TRAITS[a][0], TRAITS[b][0]]; };
+const palNature = () => palTraits().map(t => TRAITS.find(q => q[0] === t)[1]).join(' and ');
+// How well it plays a game, from 0 to 1. It eases off after winning twice running and tries harder after losing three.
+function palSkill(k) {
+  const t = palTraits(), l = S.arc.last[k] || '';
+  let s = .5 + (t.includes('clever') ? .1 : 0) + (t.includes('competitive') ? .07 : 0) - (t.includes('dreamy') ? .1 : 0) - (t.includes('silly') ? .04 : 0);
+  if (/pp$/.test(l)) s -= .1; if (/yyy$/.test(l)) s += .1;
+  return clamp(s, .25, .8);
+}
+
+// ---- what it says. Cheeky, never unkind: it teases itself more than it teases you.
+const ASAY = {
+  first: 'Welcome to my arcade! Pick any game and I\u2019ll show you how.',
+  greet: ['Welcome to my arcade!', 'Pick a game. I\u2019m feeling lucky today.', 'The lights are on and the buttons are warm.', 'I\u2019ve been practising. Come and see!'],
+  idle: ['Which one shall we play?', 'I polished the buttons this morning.', 'Coins buy new colours for the cabinet.', 'The trophy button opens our Hall of Fame.'],
+  go: ['Here we go!', 'Ready, steady\u2026', 'May the best beak win!', 'Good luck! I mean it. Mostly.'],
+  win: ['I win! Champion of the rug!', 'Victory dance! You may join in.', 'Ha! Did you see that? Rematch?', 'That one\u2019s mine. You nearly had me!'],
+  lose: ['Hmph! \u2026Okay, that was brilliant.', 'You got me! I demand a rematch. Please?', 'My beak slipped! Best of three?', 'Well played. I\u2019m still proud of my feathers.'],
+  draw: ['A tie! We\u2019re too evenly matched.', 'Neck and neck. Again?', 'Nobody wins, nobody minds.'],
+  solo: ['That was fun to watch!', 'Nicely done.', 'Look at you go!'],
+  best: ['A new best! I\u2019m telling everyone.', 'That\u2019s your best yet!', 'Top score! Onto the wall it goes.'],
+  streakYou: ['Three in a row for you. I need a snack and a plan.', 'You\u2019re unstoppable today!'],
+  streakPal: ['Three in a row for me! I\u2019ll sign an autograph for you.', 'I\u2019m on fire! Not really. Feathers are fine.'],
+  trophy: ['A trophy! Polish it. Polish it!', 'Onto the shelf it goes. I\u2019m so proud.', 'A new trophy for our wall!'],
+  jar: 'The coin jar is full for today. Playing on is just for fun.',
+  poor: ['A few more coins and it\u2019s ours.', 'Not quite enough yet. A game or two will do it.'],
+  bought: ['Ooh, shiny! I love it.', 'It suits the place.', 'Now it feels like ours.'],
+  used: ['Good choice.', 'I like that one.'],
+  chalDone: ['Today\u2019s challenge is done! Coins for the jar.', 'Challenge complete. We make a good team.'],
+  chalAsk: ['That\u2019s today\u2019s challenge. Shall we?', 'Five coins if we manage it today.'],
+  pause: ['Take your time. I\u2019ll mind the game.', 'Paused. I won\u2019t peek.'],
+  copyOk: ['Yes!', 'That\u2019s it!', 'Spot on!', 'You\u2019ve got the tune.'],
+  yuck: ['Bleh! Not the pepper!', 'Too spicy!'],
+  early: ['Too soon! That happens to me too.', 'Easy does it. Wait for the green.'],
+  dreamy: ['Oh! A butterfly\u2026', 'Sorry, I was miles away.'],
+  think: ['Hmm, let me think.', 'My turn.', 'Now, where was I\u2026'],
+  bye: ['Come back soon!', 'That was fun. Thank you!', 'Same time tomorrow?'],
+  hall: ['Our wall of fame. I dust it every day.', 'Look at all we\u2019ve done together.'],
+  tro: ['I remember that one!', 'We earned that together.', 'One of my favourites.'],
+  troNot: ['That one is still waiting for us.', 'We\u2019ll get there. No rush.'],
+  soundOn: 'Arcade sounds on.', soundOff: 'Arcade sounds off.',
+  invite: 'Fancy a game? I\u2019ve been practising.'
+};
+const ASAYF = {                                            // lines with a name in them
+  pick: n => [`My pick today: ${n}!`, `I fancy ${n} today. Shall we?`],
+  hot: n => [`You\u2019re on a roll at ${n}. Today I\u2019m ready for you!`, `I\u2019ve been thinking about ${n} all day. Rematch?`],
+  cold: n => [`I\u2019m unbeaten at ${n} this week. Want to change that?`, `Another go at ${n}? I\u2019ve a feeling it\u2019s your turn.`],
+  shut: n => [`That one opens with heart ${n}. We\u2019re getting there.`]
+};
+const ATRAIT = {
+  competitive: { win: ['Yes! Still the champion!', 'I trained all week for that.'], lose: ['Rematch. Right now. Please!', 'That\u2019s it, I\u2019m practising all night. Kidding. Mostly.'], greet: ['Ready to play? I am SO ready.'] },
+  silly: { win: ['I win! I think. Did I? I did!', 'Wheee! I got it by accident.'], lose: ['I was distracted by my own feet.', 'Oops! I pressed the snack button.'], greet: ['Which button makes the popcorn?'] },
+  shy: { win: ['Oh! I won. That was nice.', 'I did it\u2026 thank you for playing.'], lose: ['You\u2019re so good at this.', 'I like watching you win.'], greet: ['Um, want to play something? I\u2019d like that.'] },
+  mischievous: { win: ['Quick as a wink! Hee hee.', 'I may have practised while you slept.'], lose: ['I blinked, and there you were. Well played!', 'Next time I\u2019m hiding the buttons.'], greet: ['I\u2019ve got a trick or two today.'] },
+  confident: { win: ['Naturally. Shall we go again?', 'I do make it look easy.'], lose: ['Well, well. You\u2019ve been practising!', 'Impressive. I\u2019ll allow it.'], greet: ['Step right up and face the champion.'] },
+  dreamy: { win: ['Oh, did I win? I was watching a cloud.', 'I won! I was only half looking.'], lose: ['I was thinking about seeds. Good game!', 'Was that the end? Well done, you.'], greet: ['Oh, hello! I was miles away.'] },
+  playful: { win: ['Again, again!', 'That was the best one yet.'], lose: ['So much fun! One more?', 'You win! Let\u2019s keep playing.'], greet: ['Play with me! Any game. All the games!'] },
+  clever: { win: ['Just as I planned.', 'I saw that coming three moves ago.'], lose: ['Fascinating. I\u2019m taking notes.', 'A clever move. I\u2019ll remember it.'], greet: ['I\u2019ve worked out a new plan.'] }
+};
+const apool = k => [...ASAY[k], ...palTraits().flatMap(q => ATRAIT[q][k] || [])];
+// Every line it can say here, for the reading for kindness.
+const ARCLINES = () => [...Object.values(ASAY).flat(), ...Object.values(ATRAIT).flatMap(t => Object.values(t).flat()), ...ARCADE.flatMap(g => [...ASAYF.pick(g.name), ...ASAYF.hot(g.name), ...ASAYF.cold(g.name)]), ...[2, 3].flatMap(n => ASAYF.shut(n)), ...ARCADE.flatMap(g => g.how || []), ...TROS.flatMap(t => [t[1], t[2]]), ...CHALS().map(chalText), ...Object.values(COPYBYE).flat(), TIP13];
+const TIP13 = 'New: the Arcade. Tap Play.';
+
+// ---- sounds: little square-wave blips, through the clock's own volume, with a switch of their own
+const ASND = {
+  open: () => [523, 659, 784].forEach((f, i) => note(f, i * .08, .16, .14, f, 'square')),
+  tap: () => note(660, 0, .05, .09, 660, 'square'),
+  hit: () => note(880, 0, .09, .18, 1320, 'square'),
+  peck: () => note(520, 0, .09, .13, 390, 'triangle'),
+  miss: () => note(200, 0, .08, .07, 160, 'triangle'),
+  pop: () => note(420, 0, .12, .24, 900),
+  eat: () => note(990, 0, .07, .15, 1480, 'triangle'),
+  yuck: () => note(300, 0, .3, .16, 140, 'sawtooth'),
+  pair: () => { note(784, 0, .12, .16, 784, 'triangle'); note(1047, .1, .2, .16, 1047, 'triangle'); },
+  tick: () => note(440, 0, .08, .14, 440, 'square'),
+  go: () => note(880, 0, .3, .18, 880, 'square'),
+  coin: () => { note(988, 0, .08, .14, 988, 'square'); note(1319, .08, .3, .14, 1319, 'square'); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * .11, .26, .18, f, 'square')),
+  lose: () => [392, 330, 262].forEach((f, i) => note(f, i * .16, .3, .14, f, 'triangle')),
+  draw: () => { note(440, 0, .2, .14, 440, 'triangle'); note(440, .24, .3, .14, 440, 'triangle'); },
+  n0: () => note(392, 0, .32, .22, 392, 'triangle'), n1: () => note(494, 0, .32, .22, 494, 'triangle'), n2: () => note(587, 0, .32, .22, 587, 'triangle'), n3: () => note(784, 0, .32, .22, 784, 'triangle')
+};
+const asnd = k => { if (S.arc.sfx !== false && ASND[k]) try { ASND[k](); } catch (e) { } };
+
+// ---- today's challenge, the friend's pick, and the coin jar: all start afresh each day
+const CHALS = () => [['win', 'bug'], ['win', 'pop'], ['win', 'ttt'], ['win', 'rps'], ['win', 'match'], ['win', 'quick'], ['three'], ['score', 'feed', 20], ['score', 'copy', 5], ['score', 'bug', 10], ['score', 'pop', 10], ['row']];
+const chalGoal = c => c[0] === 'three' ? 3 : c[0] === 'row' ? 2 : 1;
+function chalText(c) {
+  const [t, x, y] = c, n = x && ARC1(x) ? ARC1(x).name : '';
+  return t === 'win' ? `Beat ${palName()} at ${n}` : t === 'three' ? 'Play three different games' : t === 'row' ? 'Win two games in a row'
+    : x === 'feed' ? `Score ${y} in Feed Frenzy` : x === 'copy' ? `Reach round ${y} in Copycat` : x === 'bug' ? `Catch ${y} bugs in one game` : `Pop ${y} balloons in one game`;
+}
+function arcDay() {
+  const A = S.arc, d = dayNo(now());
+  if (A.day !== d) { A.day = d; A.got = 0; }
+  if (!A.chal || A.chal.d !== d || !Array.isArray(A.chal.c) || !CHALS().some(c => c.join() === A.chal.c.join())) {
+    const list = CHALS().filter(c => !c[1] || arcOpenAt(c[1]));
+    A.chal = { d, c: list[Math.min(list.length - 1, Math.floor(hash(d, 7) * list.length))].slice(), n: 0, done: 0, seen: [] };
+  }
+  if (!A.pick || A.pick.d !== d || !ARC1(A.pick.k)) {
+    const open = ARCADE.filter(g => !g.room && arcOpenAt(g.k));
+    A.pick = { d, k: open[Math.min(open.length - 1, Math.floor(hash(d, 13) * open.length))].k, done: 0 };
+  }
+}
+function chalFeed(g) {
+  const A = S.arc, C = A.chal; if (!C || C.done) return 0;
+  const [t, x, y] = C.c; let hit = false;
+  if (t === 'win') hit = g.k === x && g.over === 'you';
+  else if (t === 'three') { if (!C.seen.includes(g.k)) C.seen.push(g.k); C.n = C.seen.length; hit = C.n >= 3; }
+  else if (t === 'score') hit = g.k === x && g.you >= y;
+  else if (t === 'row') { if (g.vs) C.n = g.over === 'you' ? C.n + 1 : 0; hit = C.n >= 2; }
+  if (!hit) return 0;
+  C.done = 1; C.n = chalGoal(C.c); A.cn = (A.cn | 0) + 1; A.coins += 5; A.xp += 5; return 5;
+}
+
+// ---- trophies: each is won once, and brings three coins
+const TROS = [
+  ['first', 'First Game', 'Play any game', A => A.n >= 1],
+  ['win1', 'First Win', 'Beat your friend at something', A => A.w >= 1],
+  ['row3', 'Three in a Row', 'Win three games running', A => A.best >= 3],
+  ['row5', 'On a Roll', 'Win five games running', A => A.best >= 5],
+  ['bug15', 'Bug Catcher', 'Catch 15 bugs in one game', (A, g) => !!g && g.k === 'bug' && g.you >= 15],
+  ['pop15', 'Balloon Ace', 'Pop 15 balloons in one game', (A, g) => !!g && g.k === 'pop' && g.you >= 15],
+  ['feed30', 'Good Catch', 'Score 30 in Feed Frenzy', (A, g) => !!g && g.k === 'feed' && g.you >= 30],
+  ['copy8', 'Sharp Ears', 'Reach round 8 in Copycat', (A, g) => !!g && g.k === 'copy' && g.you >= 8],
+  ['quick250', 'Quick as a Wink', 'React in under 250 ms', (A, g) => !!g && g.k === 'quick' && g.bestMs > 0 && g.bestMs < 250],
+  ['fox', 'Outfoxed', 'Win Tic-Tac-Toe on Clever', (A, g) => !!g && g.k === 'ttt' && g.lvl === 2 && g.over === 'you'],
+  ['all', 'Tried Everything', 'Play every game once', () => ARCADE.every(q => (S.games[q.k] || {}).n > 0)],
+  ['g25', 'Regular', 'Play 25 games', A => A.n >= 25],
+  ['g100', 'Arcade Legend', 'Play 100 games', A => A.n >= 100],
+  ['coin100', 'Full Piggy Bank', 'Earn 100 coins in all', A => A.xp >= 100],
+  ['chal7', 'Seven Challenges', 'Finish seven daily challenges', A => (A.cn | 0) >= 7]
+];
+function troNew(g) {
+  const A = S.arc, got = TROS.filter(t => !A.tro[t[0]] && t[3](A, g));
+  for (const t of got) { A.tro[t[0]] = dayNo(now()); A.coins += 3; A.xp += 3; }
+  return got;
+}
+// A finished game: the record, the coins, the challenge, the trophies. Leaving a game half-way brings none of this.
+function arcReward(g) {
+  const A = S.arc, r = grec(g.k), meta = ARC1(g.k); arcDay();
+  r.n = (+r.n || 0) + 1; A.n++; let coins = 1, best = false;
+  if (meta.vs) {
+    if (g.over === 'you') { r.w = (+r.w || 0) + 1; A.w++; A.streak++; A.best = Math.max(A.best, A.streak); coins += 2; }
+    else if (g.over === 'pal') { r.l = (+r.l || 0) + 1; A.l++; A.streak = 0; }
+    else { r.d = (+r.d || 0) + 1; A.d++; }
+    A.last[g.k] = ((A.last[g.k] || '') + (g.over === 'you' ? 'y' : g.over === 'pal' ? 'p' : 'd')).slice(-5);
+    if (g.pal > (+r.pb || 0)) r.pb = g.pal;
+  }
+  const sc = AG[g.k].score ? AG[g.k].score(g) : 0, lower = !!AG[g.k].lower;
+  if (sc > 0) { const beat = lower ? sc < r.best : sc > r.best; if (r.best > 0 && beat) { best = true; coins += 2; } if (!(r.best > 0) || beat) r.best = sc; }
+  if (A.pick && A.pick.k === g.k && !A.pick.done) { A.pick.done = 1; coins += 1; }
+  const give = Math.max(0, Math.min(coins, ACAP - A.got)); A.got += give; A.coins += give; A.xp += give;
+  const ch = chalFeed(g), tro = troNew(g);
+  A.hist = [...(Array.isArray(A.hist) ? A.hist : []), [g.k, g.over, g.you | 0, g.pal | 0, dayNo(now())]].slice(-12);
+  played();
+  return { give, full: give < coins, best, ch, tro };
+}
+// Cups and Catch are finished in the room: they count as a game and bring a coin.
+function arcRoom() {
+  const A = S.arc; arcDay(); A.n++; const give = Math.max(0, Math.min(1, ACAP - A.got)); A.got += give; A.coins += give; A.xp += give; troNew(null);
+}
+
+// ---- the friend beside the cabinet
+function apose(p, ms) {
+  const el = $('arc-pal'); if (!el) return; clearTimeout(APOSET); el.className = 'apal ' + p;
+  if (ms) APOSET = setTimeout(() => { const e = $('arc-pal'); if (e) e.className = 'apal idle'; }, ms);
+}
+function asay(t, ms = 3800) {
+  const el = $('arc-say'); if (!el) return; clearTimeout(ASAYT); ALAST = t; el.textContent = t; el.classList.add('on');
+  ASAYT = setTimeout(() => { const e = $('arc-say'); if (e) e.classList.remove('on'); }, ms);
+}
+function arcConfetti(n = 36) {
+  const cols = ['#E7404A', '#FFD84D', '#4EA7DA', '#59B368', '#FF8FB1', '#8B5CF6'];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i'); e.className = 'conf';
+    e.style.cssText = `position:absolute;left:${rnd(2, 98).toFixed(0)}%;background:${cols[i % cols.length]};--dx:${rnd(-12, 12).toFixed(0)}vmin;--rot:${rnd(-540, 540).toFixed(0)}deg;animation-duration:${rnd(2.2, 4.2).toFixed(1)}s;animation-delay:${rnd(0, .8).toFixed(2)}s`;
+    arc.append(e); setTimeout(() => e.remove(), 5400);
+  }
+}
+function arcGreet() {
+  const A = S.arc, r = Math.random(), find = re => Object.keys(A.last).find(k => ARC1(k) && re.test(A.last[k]) && arcOpenAt(k)), hot = find(/yy$/), cold = find(/pp$/);
+  const line = !A.n ? ASAY.first : hot && r < .3 ? pick(ASAYF.hot(ARC1(hot).name)) : cold && r < .3 ? pick(ASAYF.cold(ARC1(cold).name)) : r < .62 ? pick(ASAYF.pick(ARC1(A.pick.k).name)) : pick(apool('greet'));
+  apose('wave', 1800); asay(line, 5200);
+}
+function arcIdle() {
+  const el = $('arc-pal'); if (!arcOn || !el) return;
+  if (el.className === 'apal idle') { el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 170); }
+  if (AV === 'lobby' && !$('arc-say').classList.contains('on') && Math.random() < .3) asay(pick(ASAY.idle), 4200);
+}
+
+// ---- in and out
+// Three shapes of screen: wide or square (your friend stands beside the cabinet), tall (below it, large), and in between.
+const arcCls = () => ['on', WU > HU * 1.25 ? 'wide' : HU < 118 ? 'wide near' : HU >= 150 ? 'tall' : '', S.arc.cab, S.arc.lit].filter(Boolean).join(' ');
+function arcOpen() {
+  if (arcOn || ringing || !S.hatched) return false;
+  closeSheet(); hush(); playStop(); arcOn = true; AV = 'lobby'; AGM = null; ASEL = ''; arcDay(); save();
+  arc.hidden = false; arcDraw(); arc.classList.add('in'); setTimeout(() => arc.classList.remove('in'), 600);
+  arcGreet(); asnd('open'); clearInterval(AIDLE); AIDLE = setInterval(arcIdle, 9000); return true;
+}
+function arcClose() {
+  if (!arcOn) return; agStop(); clearInterval(AIDLE); clearTimeout(ASAYT); clearTimeout(APOSET);
+  arcOn = false; AGM = null; arc.hidden = true; arc.innerHTML = ''; awake = Date.now(); save(); drawTop(now());
+}
+function arcDraw() {
+  if (!arcOn) return; const A = S.arc;
+  arc.className = arcCls(); arc.dataset.view = AV; arc.dataset.game = AGM ? AGM.k : '';
+  arc.innerHTML = `<div class="arc-roof"><h2 class="arc-marq">Birdhouse Clock <b>Arcade</b></h2><div class="arc-bulbs" aria-hidden="true">${'<i></i>'.repeat(11)}</div></div>`
+    + '<div class="arc-body"><div class="arc-screen" id="arc-screen"></div>'
+    + `<div class="arc-deck"><button class="arc-key" data-a="leave" aria-label="Leave the arcade">${akey('leave')}</button><span class="arc-coin" id="arc-coins" aria-label="Coins">${COINSVG}<b>${A.coins}</b></span><span class="arc-lv" id="arc-level">Level ${arcLevel()}</span>`
+    + `<button class="arc-key" data-a="sfx" id="arc-sfx" aria-label="Arcade sounds" aria-pressed="${A.sfx !== false}">${akey(A.sfx !== false ? 'on' : 'off')}</button><button class="arc-key" data-a="hall" aria-label="Hall of Fame">${akey('hall')}</button><button class="arc-key" data-a="prizes" aria-label="Prizes">${akey('prizes')}</button></div></div>`
+    + `<div class="arc-floor"><div id="arc-pal" class="apal idle">${petSVG(LOOK)}</div><div id="arc-say" role="status"></div></div>`;
+  arcView();
+}
+function arcView() {
+  const sc = $('arc-screen'); if (!sc) return;
+  arc.dataset.view = AV; arc.dataset.game = AGM ? AGM.k : '';
+  sc.innerHTML = AV === 'lobby' ? arcLobbyV() : AV === 'how' ? arcHowV() : AV === 'hall' ? arcHallV() : AV === 'prizes' ? arcPrizeV() : AV === 'game' ? arcGameV() : '';
+  sc.scrollTop = 0; arcDeck();
+}
+function arcDeck() {
+  const c = $('arc-coins'), l = $('arc-level'); if (c) c.querySelector('b').textContent = S.arc.coins; if (l) l.textContent = 'Level ' + arcLevel();
+}
+function arcRefit() { if (!arcOn) return; const keep = ['in'].filter(c => arc.classList.contains(c)); arc.className = arcCls() + (keep.length ? ' ' + keep.join(' ') : ''); if (AGM && AG[AGM.k].fit) AG[AGM.k].fit(AGM); }
+
+// ---- what is on the cabinet's screen
+const arcRec = g => {
+  const r = S.games[g.k] || {}, n = +r.n || 0;
+  if (g.room) return g.k === 'catch' && r.best ? `Best ${r.best} caught` : n ? `Played ${n}` : g.sub;
+  if (g.vs) return n ? `You ${+r.w || 0} \u00B7 ${palName()} ${+r.l || 0}` : g.sub;
+  return r.best ? (g.k === 'copy' ? `Best: round ${r.best}` : `Best ${r.best}`) : g.sub;
+};
+function arcLobbyV() {
+  const A = S.arc, C = A.chal, goal = chalGoal(C.c);
+  return `<button class="arc-chal${C.done ? ' done' : ''}" id="arc-chal" data-a="chal"><span><small>Today\u2019s challenge</small>${esc(chalText(C.c))}</span><b>${C.done ? 'Done' : goal > 1 ? `${Math.min(C.n, goal)} of ${goal}` : '+5'}</b></button>`
+    + `<div class="arc-tiles">${ARCADE.map(g => {
+      const open = arcOpenAt(g.k), pk = open && A.pick.k === g.k;
+      return `<button class="arc-tile t-${g.k}${open ? '' : ' shut'}${pk ? ' apick' : ''}" data-a="play,${g.k}"><span class="arc-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${AICO[g.k]}</svg></span><b>${g.name}</b><small>${open ? esc(arcRec(g)) : 'Opens with heart ' + ((g.heart || 0) + 1)}</small>${pk ? `<em>${esc(palName())}\u2019s pick</em>` : ''}</button>`;
+    }).join('')}</div>`;
+}
+function arcHowV() {
+  const g = ARC1(ASEL);
+  return `<div class="arc-how"><span class="arc-ico big t-${g.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${AICO[g.k]}</svg></span><h3>${g.name}</h3><ul>${g.how.map(l => `<li>${l}</li>`).join('')}</ul>`
+    + (g.k === 'ttt' ? `<div class="arc-seg" role="group" aria-label="How clever your friend plays">${['Easy', 'Normal', 'Clever'].map((n, i) => `<button data-a="lvl,${i}" aria-pressed="${(S.arc.ttt | 0) === i}">${n}</button>`).join('')}</div>` : '')
+    + '<div class="arc-acts"><button class="abtn go" data-a="start">Start</button><button class="abtn" data-a="lobby">Back</button></div></div>';
+}
+function arcGameV() {
+  const g = AGM, m = ARC1(g.k), r = S.games[g.k] || {};
+  return `<div class="ag-head"><div class="ag-top"><button class="arc-key sm" data-a="pause" aria-label="Pause">${akey('pause')}</button><b id="arc-name">${m.name}</b><span id="arc-time" class="ag-time"></span></div>`
+    + `<div class="ag-score"><span class="ag-you"><small>You</small><b id="arc-you">0</b></span>${m.vs ? `<span class="ag-them"><b id="arc-them">0</b><small>${esc(palName())}</small></span>` : `<span class="ag-best"><small>Best</small><b id="arc-best">${r.best || 0}</b></span>`}</div></div>`
+    + `<div id="arc-field" class="f-${g.k}">${AG[g.k].view(g)}</div><div id="arc-over"></div>`;
+}
+function arcHallV() {
+  const A = S.arc, nm = esc(palName()), top = ARCADE.map(g => [g.name, +(S.games[g.k] || {}).n || 0]).sort((p, q) => q[1] - p[1])[0], mins = Math.round((+A.secs || 0) / 60);
+  const day = n => new Date(n * 864e5).toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'short', day: 'numeric' }), row = (a, b) => `<div class="arc-row"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="arc-hall"><h3>Birdhouse Hall of Fame</h3><p class="arc-sub">${nm} is ${palNature()}.</p>`
+    + `<div class="arc-tros">${TROS.map(t => `<button class="tro${A.tro[t[0]] ? ' got' : ''}" data-a="tro,${t[0]}">${TROSVG}<b>${t[1]}</b><small>${A.tro[t[0]] ? day(A.tro[t[0]]) : t[2]}</small></button>`).join('')}</div>`
+    + `<div class="arc-stats">${row('Level', arcLevel())}${row('Games played', A.n)}${row('You won', A.w)}${row(nm + ' won', A.l)}${row('Drawn', A.d)}${row('Longest winning run', A.best)}${row('Favourite game', top[1] ? top[0] : 'Not yet')}${row('Time playing', mins < 1 ? 'Under a minute' : plural(mins, 'minute'))}${row('Coins earned in all', +A.xp || 0)}</div>`
+    + `<h4>Game by game</h4><div class="arc-stats">${ARCADE.map(g => { const r = S.games[g.k] || {}, n = +r.n || 0; return row(g.name, !n ? 'Not played yet' : g.vs ? `You ${+r.w || 0} \u00B7 ${nm} ${+r.l || 0}${r.d ? ' \u00B7 drawn ' + r.d : ''}` : r.best ? (g.k === 'copy' ? 'Best: round ' + r.best : 'Best ' + r.best) + ` \u00B7 played ${n}` : `Played ${n}`); }).join('')}</div>`
+    + '<div class="arc-acts"><button class="abtn" data-a="lobby">Back to the games</button></div></div>';
+}
+const PRIZES = [['cab0', 'Classic cabinet', 0, 'cab'], ['cab1', 'Cherry cabinet', 12, 'cab'], ['cab2', 'Mint cabinet', 12, 'cab'], ['cab3', 'Midnight cabinet', 20, 'cab'], ['cab4', 'Golden cabinet', 45, 'cab'], ['lit0', 'Warm lights', 0, 'lit'], ['lit1', 'Party lights', 10, 'lit'], ['lit2', 'Frosty lights', 10, 'lit']];
+function arcPrizeV() {
+  const A = S.arc;
+  return `<div class="arc-prizes"><h3>Prizes</h3><p class="arc-sub">Coins come from playing. They buy new looks for the arcade.</p><div class="arc-plist">${PRIZES.map(([id, n, c, kind]) => {
+    const own = A.own.includes(id), on = A[kind] === id;
+    return `<button class="arc-prize${on ? ' on' : ''}" data-a="${own ? 'use' : 'buy'},${id}"><span class="asw asw-${id}"></span><b>${n}</b><small>${on ? 'In use' : own ? 'Yours. Tap to use' : plural(c, 'coin')}</small></button>`;
+  }).join('')}</div><div class="arc-acts"><button class="abtn" data-a="lobby">Back to the games</button></div></div>`;
+}
+
+// ---- a game in play. Game time moves in steps of 50 ms and stops while paused; everything a game wants
+// done later goes through agAt, so a pause holds all of it.
+const agAt = (g, ms, fn) => agOn(g, g.t + ms, fn);
+function agOn(g, at, fn) { const e = { at, fn }; let i = g.ev.findIndex(q => q.at > at); if (i < 0) i = g.ev.length; g.ev.splice(i, 0, e); return e; }
+function agStart(k) {
+  agStop(); const m = ARC1(k); S.arc.seen[k] = 1;
+  const g = AGM = { k, t: m.len ? -1800 : 0, len: m.len || 0, you: 0, pal: 0, over: '', ev: [], n: 0, paused: false, skill: palSkill(k), vs: !!m.vs, cn: -1 };
+  if (AG[k].init) AG[k].init(g);
+  AV = 'game'; arcView(); AG[k].start(g); agHud(g); apose('idle'); asay(pick(ASAY.go), 1800);
+  ATICK = setInterval(agTick, 50);
+}
+function agStop() { clearInterval(ATICK); ATICK = 0; const g = AGM; if (g && AG[g.k].stop) try { AG[g.k].stop(g); } catch (e) { } }
+function agTick() {
+  const g = AGM; if (!g || g.paused || g.over) return;
+  g.t += 50; if (g.t > 0) S.arc.secs = (+S.arc.secs || 0) + .05;
+  while (g.ev.length && g.ev[0].at <= g.t) { const e = g.ev.shift(); try { e.fn(); } catch (err) { console.error(err); } if (AGM !== g || g.over) return; }
+  agHud(g);
+  if (g.len && g.t >= g.len * 1000) agEnd(g, AG[g.k].end(g));
+}
+function agHud(g) {
+  const y = $('arc-you'), th = $('arc-them'), tm = $('arc-time'), ov = $('arc-over');
+  if (y) y.textContent = g.you; if (th) th.textContent = g.pal;
+  if (tm) { const t = AG[g.k].clock ? AG[g.k].clock(g) : g.len ? mss(Math.max(0, Math.ceil((g.len * 1000 - Math.max(0, g.t)) / 1000))) : ''; tm.textContent = t; tm.classList.toggle('num', /^[\d:]+$/.test(t)); }
+  if (!ov || g.paused || g.over) return;
+  if (g.t < 0) { const n = Math.ceil(-g.t / 600); if (g.cn !== n) { g.cn = n; ov.innerHTML = `<div class="ag-count">${n}</div>`; asnd('tick'); } }
+  else if (g.cn > 0) { g.cn = 0; ov.innerHTML = '<div class="ag-count go">Go!</div>'; asnd('go'); setTimeout(() => { const c = ov.querySelector('.ag-count'); if (c) c.remove(); }, 500); }
+}
+function agPause(on) {
+  const g = AGM; if (!g || g.over || AV !== 'game' || g.paused === on) return;
+  g.paused = on; const f = $('arc-field'), ov = $('arc-over'); if (f) f.classList.toggle('paused', on);
+  if (on) {
+    ov.innerHTML = `<div class="arc-pause"><h3>Paused</h3><div class="arc-acts col"><button class="abtn go" data-a="resume">Carry on</button><button class="abtn" data-a="restart">Start again</button><button class="abtn" data-a="howto">How to play</button><button class="abtn" data-a="quit">Leave the game</button></div><ul class="arc-howl" id="arc-howl" hidden>${ARC1(g.k).how.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+    asay(pick(ASAY.pause), 2600);
+  } else { ov.innerHTML = ''; g.cn = -1; agHud(g); }
+}
+function agEnd(g, res) {
+  if (g.over || AGM !== g) return; g.over = res; agStop();
+  const R = arcReward(g), m = ARC1(g.k), nm = palName(), ov = $('arc-over'), last = S.arc.last[g.k] || '';
+  const head = res === 'you' ? 'You win!' : res === 'pal' ? `${nm} wins!` : res === 'draw' ? 'A draw!' : AG[g.k].result ? AG[g.k].result(g) : plural(g.you, 'point');
+  const sub = [m.vs && g.k !== 'ttt' ? `${g.you} \u2013 ${g.pal}` : '', R.best ? 'A new best!' : !m.vs && (S.games[g.k] || {}).best ? 'Your best: ' + (g.k === 'copy' ? 'round ' : '') + S.games[g.k].best : ''].filter(Boolean).join(' \u00B7 ');
+  if (ov) ov.innerHTML = `<div class="arc-end res-${res}"><h3 id="arc-result">${esc(head)}</h3>${sub ? `<p class="arc-sub" id="arc-sub">${esc(sub)}</p>` : ''}<p class="arc-earn" id="arc-earn">${COINSVG}<b>${R.give ? '+' + R.give : 'Jar full'}</b></p>`
+    + (R.ch ? '<p class="arc-bonus" id="arc-chdone">Today\u2019s challenge: +5</p>' : '') + R.tro.map(t => `<p class="arc-bonus arc-trow">${TROSVG}Trophy: ${t[1]} +3</p>`).join('') + (R.full ? `<p class="arc-note" id="arc-full">${ASAY.jar}</p>` : '')
+    + `<div class="arc-acts"><button class="abtn go" data-a="again">${m.vs ? 'Rematch' : 'Play again'}</button><button class="abtn" data-a="lobby">Other games</button></div></div>`;
+  arcDeck(); agHud2(g);
+  const fx3 = () => { arcConfetti(); asnd('coin'); };
+  if (res === 'pal') { apose('cheer', 2600); asay(pick(/ppp$/.test(last) ? ASAY.streakPal : apool('win')), 5200); asnd('lose'); }
+  else if (res === 'you') { apose('pout', 1300); setTimeout(() => { if (AGM === g) apose('happy', 1500); }, 1350); asay(pick(/yyy$/.test(last) ? ASAY.streakYou : apool('lose')), 5200); asnd('win'); arcConfetti(); }
+  else if (res === 'draw') { apose('wave', 1600); asay(pick(ASAY.draw), 4600); asnd('draw'); }
+  else { apose(R.best ? 'cheer' : 'happy', 2000); asay(pick(R.best ? ASAY.best : AG[g.k].bye ? AG[g.k].bye(g) : ASAY.solo), 4600); asnd(R.best ? 'win' : 'draw'); if (R.best) arcConfetti(); }
+  if (R.tro.length) setTimeout(() => { if (AGM === g) { asay(pick(ASAY.trophy), 4200); fx3(); } }, 2600);
+  else if (R.ch) setTimeout(() => { if (AGM === g) { asay(pick(ASAY.chalDone), 4200); fx3(); } }, 2600);
+}
+const agHud2 = g => { const y = $('arc-you'), th = $('arc-them'), b = $('arc-best'); if (y) y.textContent = g.you; if (th) th.textContent = g.pal; if (b) b.textContent = (S.games[g.k] || {}).best || 0; };
+
+// ---- every touch in the arcade
+function arcAct(a, x, el) {
+  const A = S.arc, g = AGM;
+  if (a === 'leave') { arcClose(); if (!inBed && !busy) { pose('happy'); say(pick(ASAY.bye), 3200); setTimeout(() => { if (!busy) rest(); }, 1400); } return; }
+  if (a === 'sfx') { A.sfx = A.sfx === false; save(); const b = $('arc-sfx'); if (b) { b.setAttribute('aria-pressed', A.sfx); b.innerHTML = akey(A.sfx ? 'on' : 'off'); } asay(A.sfx ? ASAY.soundOn : ASAY.soundOff, 2200); asnd('tap'); return; }
+  if (a === 'pause') return agPause(true);
+  if (a === 'resume') return agPause(false);
+  if (a === 'howto') { const h = $('arc-howl'); if (h) h.hidden = !h.hidden; return; }
+  if (a === 'restart' || a === 'again') { if (g) agStart(g.k); return; }
+  if (a === 'quit' || a === 'lobby' || a === 'hall' || a === 'prizes') {
+    agStop(); AGM = null; AV = a === 'hall' ? 'hall' : a === 'prizes' ? 'prizes' : 'lobby'; arcView(); apose('idle');
+    if (a === 'hall') asay(pick(ASAY.hall), 4200); return;
+  }
+  if (a === 'chal') { asay(A.chal.done ? pick(ASAY.chalDone) : pick(ASAY.chalAsk), 3600); return; }
+  if (a === 'tro') { const t = TROS.find(q => q[0] === x); if (!t) return; if (A.tro[x]) { apose('happy', 1400); asay(pick(ASAY.tro), 3200); } else asay(pick(ASAY.troNot), 3200); return; }
+  if (a === 'buy' || a === 'use') {
+    const p = PRIZES.find(q => q[0] === x); if (!p) return;
+    if (!A.own.includes(x)) { if (A.coins < p[2]) { asay(pick(ASAY.poor), 3200); return; } A.coins -= p[2]; A.own.push(x); A[p[3]] = x; asnd('coin'); arcConfetti(18); apose('cheer', 1600); asay(pick(ASAY.bought), 3200); }
+    else { A[p[3]] = x; asnd('tap'); asay(pick(ASAY.used), 2200); }
+    save(); arc.className = arcCls(); arcView(); return;
+  }
+  if (a === 'lvl') { A.ttt = clamp(+x | 0, 0, 2); save(); arcView(); return; }
+  if (a === 'play') {
+    const m = ARC1(x); if (!m) return;
+    if (!arcOpenAt(x)) { apose('wave', 1200); asay(ASAYF.shut((m.heart || 0) + 1)[0], 3600); return; }
+    if (m.room) { arcClose(); playStart(x === 'catch' ? 1 : 0); return; }
+    asnd('tap'); ASEL = x; if (!A.seen[x] || x === 'ttt') { AV = 'how'; arcView(); } else agStart(x);
+    return;
+  }
+  if (a === 'start') { if (ASEL) agStart(ASEL); return; }
+  arcGameAct(a, x, el);
+}
+function arcGameAct(a, x, el) { const g = AGM; if (!g || AV !== 'game' || g.paused || g.over) return; if (AG[g.k].act) AG[g.k].act(g, a, x, el); if (AGM === g && !g.over) agHud(g); }
+arc.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-d]'); if (!b || b.disabled) return;
+  ADOWN = b; ADOWNAT = Date.now(); const [a, x] = b.dataset.d.split(','); arcGameAct(a, x, b);
+});
+arc.addEventListener('click', e => {
+  const d = e.target.closest('[data-d]');
+  if (d) { if (d.disabled) return; if (ADOWN === d && Date.now() - ADOWNAT < 900) { ADOWN = null; return; } const [a, x] = d.dataset.d.split(','); return arcGameAct(a, x, d); }   // a key press reaches here with no touch before it
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const [a, x] = b.dataset.a.split(','); arcAct(a, x, b);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && arcOn && AGM && !AGM.over) agPause(true); });      // the phone was locked or another app came to the front
+
+// ============================================================================
+// THE ARCADE'S GAMES. Each has init (its state), view (what goes on the screen), start, act (a touch), end (who
+// won) and, where there is a score to keep, score. Whatever a game wants done later goes through agAt, so a
+// pause holds it. Chance always comes from Math.random, so the tests can play a game move for move.
+// ============================================================================
+// Where across a playing field a touch is, from 0 to 1, however the picture is turned.
+function fracX(e, el) {
+  const r = el.getBoundingClientRect(), q = (S.turn | 0) & 3; if (!r.width || !r.height) return .5;
+  return q === 0 ? (e.clientX - r.left) / r.width : q === 1 ? (e.clientY - r.top) / r.height : q === 2 ? 1 - (e.clientX - r.left) / r.width : 1 - (e.clientY - r.top) / r.height;
+}
+const most = g => g.you > g.pal ? 'you' : g.pal > g.you ? 'pal' : 'draw';
+
+// ---- Whack-a-Bug: bugs pop out of nine holes for thirty seconds, and the friend pecks the ones you leave
+const BUGSVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7l4 6M28 7l-4 6" stroke="#3A2E22" stroke-width="2" stroke-linecap="round"/><ellipse cx="20" cy="25" rx="13" ry="12" fill="var(--bug,#E5533D)"/><path d="M20 13.500V37" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="14" cy="23" r="2.300" fill="rgba(0,0,0,.28)"/><circle cx="26" cy="28" r="2.300" fill="rgba(0,0,0,.28)"/><circle cx="15" cy="31" r="1.700" fill="rgba(0,0,0,.28)"/><circle cx="26" cy="21" r="1.700" fill="rgba(0,0,0,.28)"/><ellipse cx="20" cy="15" rx="8.500" ry="6.200" fill="#3A2E22"/><circle cx="16.600" cy="14" r="2.500" fill="#fff"/><circle cx="23.400" cy="14" r="2.500" fill="#fff"/><circle cx="17" cy="14.500" r="1.100" fill="#16181D"/><circle cx="23.800" cy="14.500" r="1.100" fill="#16181D"/></svg>';
+AG.bug = {
+  init(g) { g.holes = Array(9).fill(null); g.gap = 900; },
+  view: () => `<div class="bugf">${Array.from({ length: 9 }, (_, i) => `<button class="hole" data-d="hit,${i}" aria-label="Hole ${i + 1}"><span class="bugw">${BUGSVG}</span></button>`).join('')}</div>`,
+  start(g) { agOn(g, 300, () => AG.bug.spawn(g)); },
+  el: i => arc.querySelector(`.hole[data-d="hit,${i}"]`),
+  spawn(g) {
+    const free = g.holes.map((h, i) => h ? -1 : i).filter(i => i >= 0);
+    if (free.length) {
+      const i = free[Math.min(free.length - 1, Math.floor(Math.random() * free.length))], b = { id: ++g.n, gold: Math.random() < .08 }, el = AG.bug.el(i);
+      g.holes[i] = b; if (el) { el.classList.add('up'); el.classList.toggle('gold', b.gold); }
+      agAt(g, Math.max(800, 1250 - g.n * 9), () => { if (g.holes[i] === b) { g.holes[i] = null; if (el) el.classList.remove('up', 'gold'); } });
+      if (Math.random() < g.skill * .8) agAt(g, Math.round(Math.max(380, rnd(560, 980) - g.skill * 220) / 50) * 50, () => { if (g.holes[i] === b) AG.bug.take(g, i, 'pal'); });
+    }
+    g.gap = Math.max(520, g.gap - 12); agAt(g, g.gap, () => AG.bug.spawn(g));
+  },
+  take(g, i, who) {
+    const b = g.holes[i], el = AG.bug.el(i); if (!b) return;
+    g.holes[i] = null; g[who] += b.gold ? 3 : 1; asnd(who === 'you' ? 'hit' : 'peck'); if (who === 'pal') apose('peck', 420);
+    if (el) { el.classList.remove('up', 'gold'); el.classList.add(who === 'you' ? 'hit' : 'peck'); setTimeout(() => el.classList.remove('hit', 'peck'), 380); }
+  },
+  act(g, a, x) { if (a !== 'hit' || g.t < 0) return; if (g.holes[+x]) AG.bug.take(g, +x, 'you'); else asnd('miss'); },
+  end: most, score: g => g.you
+};
+
+// ---- Balloon Pop: balloons float up for twenty-five seconds; the friend takes aim at one, and pops it unless you get there first
+const BALSVG = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 43q-2.500 6 1 12" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.400" stroke-linecap="round"/><ellipse cx="20" cy="21" rx="16" ry="20" fill="var(--bal,#E7404A)"/><path d="M17 40.500h6l-3 4.500z" fill="var(--bal,#E7404A)"/><ellipse cx="13.500" cy="13" rx="4" ry="6.500" fill="rgba(255,255,255,.42)" transform="rotate(-18 13.500 13)"/></svg>';
+AG.pop = {
+  init(g) { g.bal = new Map(); g.sent = 0; },
+  view: () => '<div class="popf" id="popf"></div>',
+  fit() { const f = $('popf'); if (f) f.style.setProperty('--fh', f.clientHeight + 'px'); },
+  start(g) { AG.pop.fit(); agOn(g, 200, () => AG.pop.launch(g)); agOn(g, 1400, () => AG.pop.aim(g)); },
+  launch(g) {
+    const f = $('popf'); if (!f) return;
+    const id = ++g.sent, gold = Math.random() < .07, dur = Math.max(3000, 4300 - id * 45), x = 8 + Math.random() * 84, el = document.createElement('button');
+    el.className = 'bal ' + (gold ? 'gold' : 'c' + id % 5); el.dataset.d = 'pop,' + id; el.style.left = x.toFixed(1) + '%'; el.style.setProperty('--dur', dur + 'ms'); el.setAttribute('aria-label', gold ? 'A golden balloon' : 'A balloon'); el.innerHTML = BALSVG;
+    f.append(el); const b = { el, gold, aimed: false, born: g.t }; g.bal.set(id, b);
+    agAt(g, dur, () => { if (g.bal.get(id) === b) { g.bal.delete(id); el.remove(); } });
+    agAt(g, Math.round(rnd(560, 880) / 50) * 50, () => AG.pop.launch(g));
+  },
+  aim(g) {
+    const live = [...g.bal.entries()].filter(([, b]) => !b.aimed && g.t - b.born > 500);
+    if (live.length && Math.random() < .35 + g.skill * .6) { const [id, b] = live[0]; b.aimed = true; b.el.classList.add('aim'); agAt(g, 500, () => { if (g.bal.get(id) === b) AG.pop.burst(g, id, 'pal'); }); }
+    agAt(g, Math.round(Math.max(700, 1700 - g.skill * 700 + rnd(-200, 200)) / 50) * 50, () => AG.pop.aim(g));
+  },
+  burst(g, id, who) {
+    const b = g.bal.get(id); if (!b) return;
+    g.bal.delete(id); g[who] += b.gold ? 3 : 1; asnd('pop'); if (who === 'pal') apose('peck', 420);
+    b.el.disabled = true; b.el.classList.add('gone', who); setTimeout(() => b.el.remove(), 260);
+  },
+  act(g, a, x) { if (a === 'pop' && g.t >= 0) AG.pop.burst(g, +x, 'you'); },
+  end: most, score: g => g.you
+};
+
+// ---- Feed Frenzy: food falls for thirty seconds, and the friend runs to wherever your finger is
+const FOODSVG = {
+  seed: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.500" ry="5.800" fill="#D99A1E" transform="rotate(-18 12 12)"/><path d="M6.500 11q5.500-3.500 11-.500" fill="none" stroke="#F4CF6A" stroke-width="1.800" stroke-linecap="round"/></svg>',
+  berry: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500" fill="#C2356B"/><circle cx="9.500" cy="11" r="2" fill="rgba(255,255,255,.45)"/><path d="M12 6.500q.500-3 4-3.500" fill="none" stroke="#3F8F4A" stroke-width="2" stroke-linecap="round"/><path d="M12 6.500q-3-2-5 0 2.500 2 5 0z" fill="#4FA85A"/></svg>',
+  gold: `<svg viewBox="0 0 24 24" aria-hidden="true">${STAR(12, 12, 10.5, '#FFD84D', 'stroke="#C98F12" stroke-width="1"')}</svg>`,
+  yuck: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7q-5 6-2.500 11 2 3.500 6 2 5.500-2.500 5-11-3.500 2.500-8.500-2z" fill="#E5352B"/><path d="M12.500 8q-.500-3.500 2.500-5" fill="none" stroke="#3F8F4A" stroke-width="2.200" stroke-linecap="round"/><path d="M9.500 12q-1.500 3 0 5.500" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.400" stroke-linecap="round"/></svg>'
+};
+AG.feed = {
+  init(g) { g.x = 50; g.daze = -1; g.items = 0; },
+  view: () => `<div class="feedf" id="feedf"><div id="arc-eater" class="apal idle">${petSVG(LOOK)}</div></div>`,
+  fit(g) { const f = $('feedf'), e = $('arc-eater'); if (!f || !e) return; g.fh = f.clientHeight; g.eh = e.offsetHeight; f.style.setProperty('--fh', g.fh + 'px'); },
+  place(g) { const e = $('arc-eater'); if (e) e.style.left = g.x.toFixed(1) + '%'; },
+  start(g) {
+    const f = $('feedf'); AG.feed.fit(g); AG.feed.place(g);
+    g.move = e => { if (g.paused || g.over) return; g.x = clamp(fracX(e, f) * 100, 8, 92); AG.feed.place(g); };
+    g.key = e => { if (g.paused || g.over || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; g.x = clamp(g.x + (e.key === 'ArrowLeft' ? -7 : 7), 8, 92); AG.feed.place(g); };
+    f.addEventListener('pointermove', g.move); f.addEventListener('pointerdown', g.move); addEventListener('keydown', g.key);
+    agOn(g, 300, () => AG.feed.drop(g));
+  },
+  stop(g) { if (g.key) removeEventListener('keydown', g.key); },
+  drop(g) {
+    const f = $('feedf'); if (!f) return;
+    const n = ++g.items, r = Math.random(), kind = r < .1 ? 'yuck' : r < .16 ? 'gold' : r < .42 ? 'berry' : 'seed', x = 8 + Math.random() * 84, fall = Math.max(1500, 2500 - n * 22), el = document.createElement('i');
+    el.className = 'food ' + kind; el.style.left = x.toFixed(1) + '%'; el.style.setProperty('--dur', fall + 'ms'); el.innerHTML = FOODSVG[kind]; f.append(el);
+    const fh = g.fh || 400, at = clamp((fh * 1.1 - (g.eh || fh * .25) * .72) / (fh * 1.22), .35, .95);      // when it reaches the friend's head
+    agAt(g, Math.round(fall * at / 50) * 50, () => {
+      if (!el.isConnected || g.t < g.daze || Math.abs(x - g.x) > 11) return;
+      el.remove(); const e = $('arc-eater');
+      if (kind === 'yuck') { g.daze = g.t + 1000; asnd('yuck'); if (e) e.className = 'apal bleh'; asay(pick(ASAY.yuck), 1400); agAt(g, 1000, () => { const q = $('arc-eater'); if (q) q.className = 'apal idle'; }); }
+      else { g.you += kind === 'gold' ? 5 : kind === 'berry' ? 2 : 1; asnd('eat'); if (e) { e.classList.add('gulp'); setTimeout(() => e.classList.remove('gulp'), 220); } }
+    });
+    agAt(g, fall, () => el.remove());
+    agAt(g, Math.max(380, 820 - n * 8), () => AG.feed.drop(g));
+  },
+  end: () => 'solo', score: g => g.you, result: g => plural(g.you, 'point')
+};
+
+// ---- Copycat: the friend plays a tune on four pads, and you play it back; each round it grows by a note
+const COPYBYE = { long: ['That was a long tune. Well remembered!', 'What an ear you have.'], short: ['I mix those up too. Again?', 'A tricky tune, that one.'] };
+AG.copy = {
+  init(g) { g.seq = []; g.inp = -1; g.show = false; },
+  view: () => `<div class="copyw"><div class="copyf">${[0, 1, 2, 3].map(i => `<button class="cpad p${i}" data-d="pad,${i}" aria-label="${['Top left', 'Top right', 'Bottom left', 'Bottom right'][i]} pad"></button>`).join('')}</div><b class="copy-msg" id="copy-msg">Listen first</b></div>`,
+  start(g) { agOn(g, 700, () => AG.copy.next(g)); },
+  msg(t) { const e = $('copy-msg'); if (e) e.textContent = t; },
+  flash(p, ms) { const el = arc.querySelector('.cpad.p' + p); if (!el) return; el.classList.add('lit'); asnd('n' + p); setTimeout(() => el.classList.remove('lit'), ms); },
+  next(g) {
+    g.seq.push(Math.min(3, Math.floor(Math.random() * 4))); g.inp = -1; g.show = true; AG.copy.msg(`Round ${g.seq.length}: watch`); apose('sing');
+    const step = Math.max(350, 650 - g.seq.length * 25);
+    g.seq.forEach((p, i) => agAt(g, 450 + i * step, () => AG.copy.flash(p, step * .62)));
+    agAt(g, 450 + g.seq.length * step, () => { g.show = false; g.inp = 0; AG.copy.msg('Your turn'); apose('idle'); });
+  },
+  act(g, a, x) {
+    if (a !== 'pad' || g.show || g.inp < 0) return;
+    const p = +x; AG.copy.flash(p, 200);
+    if (p !== g.seq[g.inp]) { g.inp = -1; AG.copy.msg('Not that one'); agAt(g, 600, () => agEnd(g, 'solo')); return; }
+    if (++g.inp === g.seq.length) { g.inp = -1; g.you = g.seq.length; apose('happy', 800); asay(pick(ASAY.copyOk), 1400); AG.copy.msg('Yes!'); agAt(g, 1000, () => AG.copy.next(g)); }
+  },
+  end: () => 'solo', score: g => g.you, result: g => g.you ? `Round ${g.you}` : 'So close', bye: g => g.you >= 5 ? COPYBYE.long : COPYBYE.short
+};
+
+// ---- Tic-Tac-Toe: three levels. On Clever the friend plays the best move nearly every time.
+function tttBest(b) {
+  const win = m => TTTL.some(l => l.every(i => b[i] === m)), free = () => b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  const mm = turn => {
+    if (win('o')) return 1; if (win('x')) return -1; const f = free(); if (!f.length) return 0;
+    let best = turn === 'o' ? -2 : 2; for (const i of f) { b[i] = turn; const s = mm(turn === 'o' ? 'x' : 'o'); b[i] = ''; best = turn === 'o' ? Math.max(best, s) : Math.min(best, s); }
+    return best;
+  };
+  let bi = -1, bs = -2; for (const i of free()) { b[i] = 'o'; const s = mm('x'); b[i] = ''; if (s > bs) { bs = s; bi = i; } }
+  return bi;
+}
+AG.ttt = {
+  init(g) { g.b = Array(9).fill(''); g.wait = false; g.lvl = clamp(S.arc.ttt | 0, 0, 2); g.line = null; g.fin = ''; },
+  view: g => `<div class="tttf">${g.b.map((v, i) => `<button class="cell" data-a="cell,${i}" aria-label="Square ${i + 1}"></button>`).join('')}</div>`,
+  start() { },
+  clock: g => ['Easy', 'Normal', 'Clever'][g.lvl],
+  draw(g) {
+    arc.querySelectorAll('.cell').forEach((c, i) => { const v = g.b[i]; c.className = 'cell' + (v ? ' ' + v : '') + (g.line && g.line.includes(i) ? ' win' : ''); c.textContent = v === 'x' ? '\u2715' : v === 'o' ? '\u25EF' : ''; c.setAttribute('aria-label', `Square ${i + 1}${v ? (v === 'x' ? ', yours' : ', your friend\u2019s') : ''}`); });
+  },
+  done(g) {
+    const x = tttWin(g.b, 'x'), o = tttWin(g.b, 'o'); if (!x && !o && g.b.some(v => !v)) return false;
+    g.line = x || o; g.fin = x ? 'you' : o ? 'pal' : 'draw'; g.you = x ? 1 : 0; g.pal = o ? 1 : 0; g.wait = true; AG.ttt.draw(g); agAt(g, 900, () => agEnd(g, g.fin)); return true;
+  },
+  act(g, a, x) {
+    const i = +x; if (a !== 'cell' || g.wait || g.fin || !(i >= 0 && i < 9) || g.b[i]) return;
+    g.b[i] = 'x'; asnd('tap'); AG.ttt.draw(g); if (AG.ttt.done(g)) return;
+    g.wait = true; apose('think'); if (Math.random() < .35) asay(pick(ASAY.think), 1200);
+    agAt(g, 750, () => {
+      const free = g.b.map((v, q) => v ? -1 : q).filter(q => q >= 0), any = () => free[Math.min(free.length - 1, Math.floor(Math.random() * free.length))], w = tttNeed(g.b, 'o'), bl = tttNeed(g.b, 'x');
+      const mv = g.lvl === 2 ? (Math.random() < .88 ? tttBest(g.b.slice()) : any()) : w >= 0 && Math.random() < [.5, .8][g.lvl] ? w : bl >= 0 && Math.random() < [.4, .7][g.lvl] ? bl : any();
+      g.b[mv] = 'o'; g.wait = false; asnd('peck'); apose('idle'); AG.ttt.draw(g); AG.ttt.done(g);
+    });
+  },
+  end: g => g.fin || 'draw'
+};
+
+// ---- Rock Paper Scissors: first to three. How the friend chooses depends on what it is like.
+const RPSICO = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.500q-1-5.500 4-7.500 3-1.500 6 0 5 2 4 7.500-1 6-7 6t-7-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 10q2-1.500 4.500-.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.500" width="12" height="17" rx="1.600" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 8h6M9 11.500h6M9 15h3.500" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.500" r="2.800" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="17.500" r="2.800" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.800 15.300L16 4M15.200 15.300L8 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+];
+function rpsPick(g) {
+  const t = palTraits(), h = g.hist, any = () => Math.min(2, Math.floor(Math.random() * 3));
+  if (h.length) {
+    const [yi, pj, res] = h[h.length - 1];
+    if (t.includes('mischievous') && Math.random() < .5) return (yi + 1) % 3;                // it plays what beats your last throw
+    if (t.includes('confident') && res === 2 && Math.random() < .55) return pj;               // it sticks with what just won
+    if (t.includes('clever') && h.length >= 2 && Math.random() < .5) { const c = [0, 0, 0]; h.forEach(q => c[q[0]]++); return (c.indexOf(Math.max(...c)) + 1) % 3; }   // it plays what beats your favourite
+    if (t.includes('dreamy') && Math.random() < .3) return pj;                                // it throws the same again without thinking
+  }
+  return any();
+}
+AG.rps = {
+  init(g) { g.hist = []; g.lock = false; },
+  view: () => `<div class="rpsf"><div class="rps-hands"><div class="hand you" id="rps-you"></div><b class="rps-msg" id="rps-msg">First to three</b><div class="hand pal" id="rps-pal"></div></div><div class="rps-btns">${RPS.map((n, i) => `<button class="abtn big" data-a="throw,${i}">${RPSICO[i]}<span>${n}</span></button>`).join('')}</div></div>`,
+  start() { },
+  msg(t) { const e = $('rps-msg'); if (e) e.textContent = t; },
+  act(g, a, x) {
+    const i = +x; if (a !== 'throw' || g.lock || !(i >= 0 && i < 3)) return;
+    g.lock = true; const j = rpsPick(g), r = (i - j + 3) % 3, y = $('rps-you'), p = $('rps-pal');      // r: 0 the same, 1 yours, 2 your friend's
+    if (y) y.innerHTML = ''; if (p) p.innerHTML = '';
+    ['Rock\u2026', 'Paper\u2026', 'Scissors\u2026'].forEach((w, q) => agAt(g, q * 250, () => { AG.rps.msg(w); asnd('tick'); }));
+    agAt(g, 800, () => {
+      if (y) y.innerHTML = RPSICO[i]; if (p) p.innerHTML = RPSICO[j]; g.hist.push([i, j, r]);
+      if (r === 1) g.you++; else if (r === 2) g.pal++;
+      AG.rps.msg(r === 0 ? 'The same! Again.' : RPSWHY[r === 1 ? i : j] + '.'); asnd(r === 1 ? 'hit' : r === 2 ? 'peck' : 'tap'); if (r === 2) apose('happy', 700); else if (r === 1) apose('pout', 600);
+      if (g.you === 3 || g.pal === 3) agAt(g, 1000, () => agEnd(g, most(g))); else agAt(g, 650, () => { g.lock = false; });
+    });
+  },
+  end: most
+};
+
+// ---- Memory Match: six pairs of the keepsakes, turn and turn about. The friend remembers some of what it has seen.
+AG.match = {
+  init(g) {
+    const sh = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.min(i, Math.floor(Math.random() * (i + 1))); [a[i], a[j]] = [a[j], a[i]]; } return a; }, ks = sh(KEEPS.map(k => k[0])).slice(0, 6);
+    g.cards = sh([...ks, ...ks].map(k => ({ k, up: false, done: '' }))); g.turn = 'you'; g.first = -1; g.lock = false; g.mem = {};
+  },
+  view: g => `<div class="matchw"><div class="matchf">${g.cards.map((c, i) => `<button class="mcard" data-a="card,${i}" aria-label="Card ${i + 1}"></button>`).join('')}</div><b class="match-turn" id="match-turn">Your turn</b></div>`,
+  start() { },
+  el: i => arc.querySelector(`.mcard[data-a="card,${i}"]`),
+  show(g, i, up) {
+    const c = g.cards[i], el = AG.match.el(i); c.up = up; if (up && !c.done && Math.random() < .3 + g.skill * .45) g.mem[i] = 1;
+    if (!el) return;
+    el.className = 'mcard' + (c.done ? ' done ' + c.done : up ? ' up' : ''); el.innerHTML = up || c.done ? `<svg viewBox="0 0 24 24" aria-hidden="true">${KEEPSVG[c.k]}</svg>` : '';
+    el.setAttribute('aria-label', `Card ${i + 1}${up || c.done ? ', ' + KEEPS.find(k => k[0] === c.k)[1].toLowerCase() : ''}`);
+  },
+  turn(g, who) { g.turn = who; const e = $('match-turn'); if (e) e.textContent = who === 'you' ? 'Your turn' : `${palName()}\u2019s turn`; apose(who === 'pal' ? 'think' : 'idle'); },
+  settle(g, i, j, who) {
+    const a = g.cards[i], b = g.cards[j];
+    if (a.k === b.k) {
+      a.done = b.done = who; g[who]++; delete g.mem[i]; delete g.mem[j]; AG.match.show(g, i, false); AG.match.show(g, j, false); asnd('pair'); if (who === 'pal') apose('happy', 700);
+      if (g.cards.every(c => c.done)) { g.lock = true; agAt(g, 800, () => agEnd(g, most(g))); return; }
+      if (who === 'pal') agAt(g, 900, () => AG.match.palGo(g));
+      return;
+    }
+    g.lock = true;
+    agAt(g, 1000, () => { AG.match.show(g, i, false); AG.match.show(g, j, false); g.lock = false; AG.match.turn(g, who === 'you' ? 'pal' : 'you'); if (g.turn === 'pal') agAt(g, 700, () => AG.match.palGo(g)); });
+  },
+  palGo(g) {
+    AG.match.turn(g, 'pal');
+    const open = g.cards.map((c, i) => c.done ? -1 : i).filter(i => i >= 0), known = open.filter(i => g.mem[i]), any = l => l[Math.min(l.length - 1, Math.floor(Math.random() * l.length))];
+    let i = -1, j = -1;
+    for (const p of known) { const q = known.find(z => z !== p && g.cards[z].k === g.cards[p].k); if (q !== undefined) { i = p; j = q; break; } }
+    if (i < 0) { const fresh = open.filter(z => !g.mem[z]); i = any(fresh.length ? fresh : open); const twin = known.find(z => z !== i && g.cards[z].k === g.cards[i].k); j = twin !== undefined ? twin : any(open.filter(z => z !== i)); }
+    AG.match.show(g, i, true); asnd('tap');
+    agAt(g, 750, () => { AG.match.show(g, j, true); asnd('tap'); agAt(g, 550, () => AG.match.settle(g, i, j, 'pal')); });
+  },
+  act(g, a, x) {
+    const i = +x, c = g.cards[i]; if (a !== 'card' || g.turn !== 'you' || g.lock || !c || c.up || c.done) return;
+    AG.match.show(g, i, true); asnd('tap');
+    if (g.first < 0) { g.first = i; return; }
+    const f = g.first; g.first = -1; AG.match.settle(g, f, i, 'you');
+  },
+  end: most
+};
+
+// ---- Quick Tap: wait for the green, then tap before the friend does. First to three rounds.
+AG.quick = {
+  init(g) { g.r = 0; g.phase = 'ready'; g.bestMs = 0; g.tk = 0; g.goAt = 0; },
+  view: () => '<div class="quickf"><button class="qpad ready" id="qpad" data-d="qtap">Get ready</button><b class="quick-msg" id="quick-msg">First to three</b></div>',
+  start(g) { agOn(g, 900, () => AG.quick.round(g)); },
+  pad(cls, t) { const e = $('qpad'); if (e) { e.className = 'qpad ' + cls; e.textContent = t; } },
+  round(g) {
+    g.r++; g.phase = 'wait'; const tk = ++g.tk; AG.quick.pad('wait', 'Wait\u2026');
+    agAt(g, Math.round((1200 + Math.random() * 2300) / 50) * 50, () => {
+      if (g.tk !== tk || g.phase !== 'wait') return;
+      g.phase = 'go'; g.goAt = Date.now(); AG.quick.pad('go', 'Tap!'); asnd('go');
+      const slow = palTraits().includes('dreamy') && Math.random() < .15; if (slow) { apose('think', 900); asay(pick(ASAY.dreamy), 1500); }
+      agAt(g, Math.round(clamp(rnd(330, 640) - g.skill * 140 + (slow ? 400 : 0), 240, 1100) / 50) * 50, () => { if (g.tk === tk && g.phase === 'go') AG.quick.point(g, 'pal', 'Mine!'); });
+    });
+  },
+  point(g, who, text) {
+    g.phase = 'shown'; g.tk++; g[who]++; AG.quick.pad(who === 'you' ? 'won' : 'lost', text); asnd(who === 'you' ? 'hit' : 'peck'); if (who === 'pal') apose('happy', 600);
+    const e = $('quick-msg'); if (e) e.textContent = `Round ${g.r}`;
+    if (g.you === 3 || g.pal === 3) agAt(g, 1000, () => agEnd(g, most(g))); else agAt(g, 1200, () => AG.quick.round(g));
+  },
+  act(g, a) {
+    if (a !== 'qtap') return;
+    if (g.phase === 'wait') { asay(pick(ASAY.early), 1800); AG.quick.point(g, 'pal', 'Too soon'); }
+    else if (g.phase === 'go') { const ms = Math.max(1, Date.now() - g.goAt); g.bestMs = g.bestMs ? Math.min(g.bestMs, ms) : ms; AG.quick.point(g, 'you', ms + ' ms'); }
+  },
+  end: most, score: g => g.bestMs, lower: true
+};
 
 // ============================================================================
 // SHEET: alarms, and everything that can be changed.
@@ -3320,7 +4125,8 @@ async function fitFetch(force) {
   })());
   const e = F.ev, k = F.cal.join('\n');
   if (F.cal.length && (force || !(e && e.k === k && e.d === fitDate() && Math.abs(t - e.t) < 36e5) && Math.abs(t - F.evTry) > 3e5)) jobs.push((async () => {
-    F.evTry = t; let r; try { r = await fetch('api/calendar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ links: F.cal, tz: TZ || 'America/Toronto', from: fitDate(), days: 2 }), cache: 'no-store' }); } catch (x) { FT().evBad = 'No answer just now. It tries again by itself.'; return; }
+    F.evTry = t; if (location.protocol === 'file:') { F.evBad = 'Calendars work only on the clock\u2019s own website.'; any = true; return; }      // the Windows and Mac programs are a file, with no reader beside them: say so at once, and ask nobody
+    let r; try { r = await fetch('api/calendar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ links: F.cal, tz: TZ || 'America/Toronto', from: fitDate(), days: 2 }), cache: 'no-store' }); } catch (x) { FT().evBad = 'No answer just now. It tries again by itself.'; return; }
     const N = FT(); if (N.cal.join('\n') !== k) return; any = true;
     if (!r.ok) { N.evBad = r.status === 400 ? 'That isn\u2019t a calendar link this can read.' : r.status === 502 ? 'The calendar didn\u2019t open. Check that the link is complete and still shared.' : r.status === 404 || r.status === 405 ? 'Calendars work only on the clock\u2019s own website.' : 'No answer just now. It tries again by itself.'; return; }
     const j = await r.json(); N.ev = { k, t, d: fitDate(), days: j.days || {} }; N.evBad = '';
@@ -3454,7 +4260,7 @@ function fitWipe() { S.fit = JSON.parse(JSON.stringify(FITDEF)); for (const k in
 // After a morning alarm is stopped, once your friend has said good morning. If nobody touches it, the clock comes back.
 function fitMorning(due) {
   clearTimeout(fitT); const h = new Date(due).getHours(); if (h < 3 || h >= 12 || !fitReady()) return; fitFetch(); if (!FT().morn) return;
-  fitT = setTimeout(() => { if (ringing || sheetOpen || gone || PG || S.focus) return; const was = own; openSheet('fit'); own = was; fitOpened = awake = Date.now(); const at = fitOpened; fitT = setTimeout(() => { if (sheetOpen && tab === 'fit' && awake <= at) closeSheet(); }, 12e5); }, 2600);
+  fitT = setTimeout(() => { if (ringing || sheetOpen || gone || arcOn || S.focus) return; const was = own; openSheet('fit'); own = was; fitOpened = awake = Date.now(); const at = fitOpened; fitT = setTimeout(() => { if (sheetOpen && tab === 'fit' && awake <= at) closeSheet(); }, 12e5); }, 2600);
 }
 DRAW.fit = tabFit;
 
@@ -3489,11 +4295,11 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; sheetOpen = true; hush();
+  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
-function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
+function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
 
 // ---- what the buttons do ------------------------------------------------------------
 function action(a) {
@@ -3546,7 +4352,7 @@ function action(a) {
     setTimeout(() => { if (sheetOpen) drawSheet(); }, 500); return false;
   }
   else if (name === 'egg' || name === 'wrap') {
-    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') fitWipe(); Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
+    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') fitWipe(); Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
       if (S.post.wait) S.post.seal.unshift(S.post.wait); Object.assign(S.post, { wait: null, day: 0, kept: [] }); noteHide(); mailShow(); save(); closeSheet(); showEgg(); }); return false;
   }
   else if (name === 'reset') {
@@ -3557,7 +4363,7 @@ sheet.addEventListener('click', e => {
   if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
