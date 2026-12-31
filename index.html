@@ -441,6 +441,25 @@ html.app body{touch-action:pan-x pan-y}
 /* a gentle morning: for a while before an alarm the dark lifts off the room, slowly. A touch lifts the rest at once. */
 #app.dawn #dim{opacity:calc((1 - var(--dawn,0))*.92);pointer-events:auto;transition:opacity 2s linear}
 
+/* ---- outfit ---- */
+.fboard{position:relative;aspect-ratio:4/5;width:min(100%,calc(var(--u)*96));margin:0 auto calc(var(--u)*3);border-radius:calc(var(--u)*4);background:#E6E1D6;overflow:hidden}
+.fboard img{position:absolute;transform:translate(-50%,-50%);height:auto;display:block}.fboard img.ph{aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--u)*2)}
+.fboard.demo{width:calc(var(--u)*62);margin:0 auto;border-radius:0}.fintro{background:linear-gradient(#E6E1D6,#E6E1D6) top/100% calc(var(--u)*77.5) no-repeat,var(--card)}
+.ftitle{font-size:calc(var(--u)*5.4);line-height:1.15;letter-spacing:-.02em}.fday .row small{margin-top:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*24),1fr));gap:calc(var(--u)*2.4);padding:calc(var(--u)*3) calc(var(--u)*3.2)}
+.fgrid .pick{width:auto}.fgrid .pick i{width:100%;height:calc(var(--u)*24);background:#E6E1D6}
+.fgrid .fart{position:relative;display:block}.fgrid .fart img{position:absolute;left:11%;top:7%;width:78%;height:86%;object-fit:contain}.fgrid .fart img.ph{left:0;top:0;width:100%;height:100%;object-fit:cover}.faway{opacity:.45}
+.fone{display:grid;place-items:center;height:calc(var(--u)*56);background:#E6E1D6}.fone img{max-width:80%;max-height:calc(var(--u)*50);height:calc(var(--u)*50);object-fit:contain}
+.fcol{color:var(--mute);text-align:right}.row>b:first-child{flex:1}
+.fchip[aria-pressed=true]{background:var(--text);color:var(--card)}
+.fev{display:block;line-height:1.45}.fev b{font-variant-numeric:tabular-nums;margin-right:.4em}
+.fmini{display:flex;gap:calc(var(--u)*.8);flex:none}.fmini img{width:calc(var(--u)*7);height:calc(var(--u)*9);object-fit:contain}.fmini img.ph{object-fit:cover;border-radius:calc(var(--u)*1)}
+.fpick{position:relative;display:inline-flex;align-items:center;overflow:hidden}.fpick input{position:absolute;inset:0;opacity:0;font-size:60px}
+.fhow{margin:0;padding:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*9);line-height:1.4}.fhow li+li{margin-top:calc(var(--u)*1.4)}.fhow a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+.fsmall{margin:0;padding:0 calc(var(--u)*4) calc(var(--u)*3);color:var(--mute);font-size:calc(var(--u)*3.3)}
+.ftop{margin-top:0}.btn:disabled{opacity:.6}
+@media (min-aspect-ratio:13/10){.fday{display:grid;grid-template-columns:minmax(0,calc(var(--u)*62)) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start}}
+
 </style></head><body>
 <i id="probe"></i>
 <main id="app">
@@ -914,8 +933,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 14;
-const BUILT = 1798729064918;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 15;
+const BUILT = 1798731476858;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -1779,7 +1798,7 @@ function quiet(snooze, auto) {
   else if (!auto) S.missed = null;                                             // someone is here and has seen any older note
   S.snz = snooze ? { id: a.id, at: t + S.snooze * 6e4, due: d, n: n + (auto ? 1 : 0) } : null;
   if (!snooze && !a.days.length) a.on = false;
-  if (!snooze && !auto) riseFor(t);                                            // someone has got up: the day starts here
+  if (!snooze && !auto) { riseFor(t); fitMorning(d); }                                            // someone has got up: the day starts here
   ringing = null; if (dawning) dawnEnd(); sessionType('auto'); buzz(0); app.classList.remove('ringing'); $('ring').hidden = true; mailShow(); $('flash').classList.remove('on'); save(); drawTop(now());
   if (!auto) say(snooze ? `${S.snooze} more minutes.` : pick(['Good morning!', 'Up we get.', 'Hello, you.']), 4000);
 }
@@ -2176,7 +2195,7 @@ function tabToday() {
   if (TV === 'write') return writePage();
   if (TV === 'kept' && S.post.kept.length) return keptPage();
   const w = S.post.wait;
-  return todayTop() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
+  return todayTop() + fitCard() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
 }
 async function giftShare() {
   const n = draftNotes().length; if (!n) return toast('Write a note or two first.');
@@ -2825,14 +2844,14 @@ function gameAct(x, y) {
 // SHEET: alarms, and everything that can be changed.
 // ============================================================================
 const sheet = $('sheet');
-const TABS = [['today', 'Today'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
+const TABS = [['today', 'Today'], ['fit', 'Outfit'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
 let tab = 'pet', own = 'pet', ED = null, CLK = '', volT = 0;
 // The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
 // last used there: a visit to Today or Alarms in between does not move it.
-const keep = k => { if (k !== 'today' && k !== 'alarms') own = k; return k; };
+const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit') own = k; return k; };
 
 // ---- the parts every tab is built from -----------------------------------------
 const getp = k => k.split('.').reduce((o, p) => o[p], S);
@@ -2986,9 +3005,462 @@ function tabMore() {
 }
 const DRAW = { today: tabToday, alarms: tabAlarms, love: tabLove, play: tabPlay, pet: tabPet, wear: tabWear, room: tabRoom, clock: tabClock, sound: tabSound, night: tabNight, more: tabMore };
 
+// The matching rules, colours and drawings below come from Essembl, the wardrobe app by the same maker.
+const FIT = (() => {
+let state = { items: [], wears: [], profile: {} }, NO = new Set(), DRAWN;
+const parseDay = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const combo = ids => [...ids].sort().join('|'), affinity = () => ({ warm: 0, formal: 0, score: () => 0 }), rejected = () => NO, usable = () => state.items.filter(i => !i.away);
+function wearStats() { const m = {}; for (const w of state.wears) for (const id of w.items) { const s = (m[id] ||= { count: 0, last: '' }); s.count++; if (w.date > s.last) s.last = w.date; } return m; }
+// Shared vocabulary: every service and screen uses these lists, so a category
+// or style means the same thing to the scanner, the outfit engine and search.
+const CATEGORIES = [
+  // slot: where it sits in an outfit. warmth: default 1 (summer) to 5 (deep winter).
+  { id: 'Shirts', one: 'Shirt', slot: 'top', warmth: 2 },
+  { id: 'T-shirts', one: 'T-shirt', slot: 'top', warmth: 1 },
+  { id: 'Sweaters', one: 'Sweater', slot: 'mid', warmth: 4 },
+  { id: 'Hoodies', one: 'Hoodie', slot: 'mid', warmth: 3 },
+  { id: 'Jackets', one: 'Jacket', slot: 'outer', warmth: 3 },
+  { id: 'Coats', one: 'Coat', slot: 'outer', warmth: 5 },
+  { id: 'Pants', one: 'Pants', slot: 'bottom', warmth: 3 },
+  { id: 'Jeans', one: 'Jeans', slot: 'bottom', warmth: 3 },
+  { id: 'Shorts', one: 'Shorts', slot: 'bottom', warmth: 1 },
+  { id: 'Shoes', one: 'Shoes', slot: 'shoes', warmth: 2 },
+  { id: 'Boots', one: 'Boots', slot: 'shoes', warmth: 4 },
+  { id: 'Accessories', one: 'Accessory', slot: 'accessory', warmth: 2 },
+  { id: 'Hats', one: 'Hat', slot: 'hat', warmth: 2 },
+  { id: 'Watches', one: 'Watch', slot: 'watch', warmth: 1 },
+  { id: 'Other', one: 'Item', slot: 'other', warmth: 2 },
+];
+const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+const FORMALITY = ['Lounge', 'Casual', 'Smart casual', 'Business', 'Formal'];
+// name, hex, family. Families drive search ("blue" finds navy and denim) and harmony rules.
+const COLOURS = [
+  ['Black', '#141414', 'black'], ['Charcoal', '#3b3c3f', 'grey'], ['Grey', '#85868a', 'grey'], ['Light grey', '#c3c4c6', 'grey'],
+  ['White', '#fafafa', 'white'], ['Off-white', '#efe9dc', 'white'], ['Cream', '#e8dcbf', 'beige'], ['Beige', '#cdb793', 'beige'],
+  ['Tan', '#b98d5b', 'brown'], ['Camel', '#ad7f45', 'brown'], ['Brown', '#6b4528', 'brown'], ['Dark brown', '#3a271b', 'brown'], ['Taupe', '#8d7f71', 'beige'],
+  ['Navy', '#1c2744', 'blue'], ['Blue', '#2f5fae', 'blue'], ['Denim blue', '#4d6a8c', 'blue'], ['Light blue', '#a5c3e0', 'blue'], ['Teal', '#1f6b6e', 'green'],
+  ['Olive', '#5d5a34', 'green'], ['Khaki', '#a39a72', 'green'], ['Forest green', '#24432f', 'green'], ['Green', '#3f8a4c', 'green'], ['Sage', '#a3b195', 'green'],
+  ['Burgundy', '#5e1f2c', 'red'], ['Red', '#c0282d', 'red'], ['Rust', '#a34a26', 'orange'], ['Orange', '#e07a28', 'orange'],
+  ['Mustard', '#c99a2e', 'yellow'], ['Yellow', '#eed24b', 'yellow'], ['Pink', '#e7a8b6', 'pink'], ['Magenta', '#b83a78', 'pink'], ['Purple', '#5f3f82', 'purple'], ['Lavender', '#b9a9d6', 'purple'],
+].map(([name, hex, family]) => ({ name, hex, family }));
+const COLOUR = Object.fromEntries(COLOURS.map(c => [c.name, c]));
+const NEUTRAL = new Set(['black', 'grey', 'white', 'beige', 'brown']);
+const isNeutral = n => { const c = COLOUR[n]; return !!c && (NEUTRAL.has(c.family) || n === 'Navy' || n === 'Denim blue'); };
+// Where a piece sits in an outfit. The category decides, except for a few things filed under Other.
+const slotOf = i => { const s = CAT[i?.category]?.slot || 'other'; if (s !== 'other') return s; const n = (i?.name || '').toLowerCase(); return /dress|jumpsuit|romper|overalls|dungaree|\bsuit\b/.test(n) ? 'full' : /skirt|legging|tights/.test(n) ? 'bottom' : 'other'; };
+const OCCASIONS = [
+  { id: 'Everyday', f: [2, 3] }, { id: 'Work', f: [3, 4] }, { id: 'Date', f: [3, 4] }, { id: 'Dinner', f: [2, 4] }, { id: 'Weekend', f: [1, 3] },
+  { id: 'Party', f: [3, 4] }, { id: 'Formal event', f: [4, 5] }, { id: 'Travel', f: [1, 3] }, { id: 'Active', f: [1, 1] }, { id: 'At home', f: [1, 2] },
+];
+// Colour Analysis Agent: measures colours from the garment's own pixels, on the device.
+const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+function lab(r, g, b) {
+  r = lin(r); g = lin(g); b = lin(b); const f = t => (t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const x = f((r * .4124 + g * .3576 + b * .1805) / .95047), y = f(r * .2126 + g * .7152 + b * .0722), z = f((r * .0193 + g * .1192 + b * .9505) / 1.08883);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const labOf = h => lab(...rgb(h));
+const NAMED = COLOURS.map(c => ({ ...c, lab: labOf(c.hex) }));
+// Hue matters more than lightness when a person names a colour.
+const dist = (a, b, kl = .7) => Math.hypot((a[0] - b[0]) * kl, a[1] - b[1], a[2] - b[2]);
+const nameOf = L => NAMED.reduce((m, c) => { const d = dist(L, c.lab); return d < m.d ? { d, n: c.name } : m; }, { d: 1e9 }).n;
+function measure(img, alpha) {
+  const pts = [], step = Math.max(1, Math.floor(Math.sqrt(img.width * img.height / 14000)));
+  for (let y = 0; y < img.height; y += step) for (let x = 0; x < img.width; x += step) {
+    const i = y * img.width + x; if (alpha ? alpha[i] < 235 : (x < img.width * .25 || x > img.width * .75 || y < img.height * .25 || y > img.height * .75)) continue;
+    const c = [img.data[i * 4], img.data[i * 4 + 1], img.data[i * 4 + 2]]; pts.push({ c, l: lab(...c) });
+  }
+  if (pts.length < 30) return null;
+  let ks = [pts[0].l]; // farthest-point start keeps the result repeatable
+  while (ks.length < 6) { let best = null, bd = -1; for (let i = 0; i < pts.length; i += 7) { const d = Math.min(...ks.map(k => dist(pts[i].l, k))); if (d > bd) { bd = d; best = pts[i].l; } } ks.push(best); }
+  let groups;
+  for (let it = 0; it < 9; it++) {
+    groups = ks.map(() => ({ n: 0, l: [0, 0, 0], c: [0, 0, 0] }));
+    for (const p of pts) { let b = 0, bd = 1e9; ks.forEach((k, i) => { const d = dist(p.l, k); if (d < bd) { bd = d; b = i; } }); const g = groups[b]; g.n++; for (let j = 0; j < 3; j++) { g.l[j] += p.l[j]; g.c[j] += p.c[j]; } }
+    ks = groups.map((g, i) => (g.n ? g.l.map(v => v / g.n) : ks[i]));
+  }
+  const by = {}; let light = 0;
+  groups.forEach((g, i) => { if (!g.n) return; light += ks[i][0] * g.n; const name = nameOf(ks[i]), s = (by[name] ||= { name, n: 0, c: [0, 0, 0] }); s.n += g.n; for (let j = 0; j < 3; j++) s.c[j] += g.c[j]; });
+  const list = Object.values(by).map(s => ({ name: s.name, share: s.n / pts.length, hex: hex(s.c.map(v => v / s.n)) })).sort((a, b) => b.share - a.share);
+  // Folds and shadows read as a darker cousin of the main colour, so leave those out.
+  const main = list[0], fam = COLOUR[main.name].family;
+  const rest = list.slice(1).filter(s => s.share > .1 && !(COLOUR[s.name].family === fam || (s.share < .3 && isNeutral(s.name) && isNeutral(main.name) && Math.abs(labOf(s.hex)[0] - labOf(main.hex)[0]) < 28)));
+  return { colour: main.name, colours2: rest.slice(0, 3).map(s => s.name), swatches: [main, ...rest].slice(0, 4).map(({ hex, share }) => ({ hex, share: +share.toFixed(2) })), light: Math.round(light / pts.length) };
+}
+// How well do two named colours sit together? 0 to 1, with a reason in plain words.
+const hue = n => { const l = labOf(COLOUR[n].hex); return (Math.atan2(l[2], l[1]) * 180 / Math.PI + 360) % 360; };
+function pairScore(a, b) {
+  if (!COLOUR[a] || !COLOUR[b]) return { s: .6, why: '' };
+  const na = isNeutral(a), nb = isNeutral(b), la = labOf(COLOUR[a].hex)[0], lb = labOf(COLOUR[b].hex)[0], gap = Math.abs(la - lb), low = s => s.toLowerCase();
+  if (a === b) return na ? { s: .78, why: `${low(a)} on ${low(b)} makes one clean line` } : { s: .5, why: `matching ${low(a)} pieces can look like a uniform` };
+  if (na && nb) { if ((a === 'Black' && b === 'Navy') || (a === 'Navy' && b === 'Black')) return { s: .62, why: 'black and navy are close, so keep the textures different' };
+    return gap > 28 ? { s: .95, why: `${low(a)} and ${low(b)} give a clear light and dark contrast` } : { s: .8, why: `${low(a)} and ${low(b)} stay quietly tonal` }; }
+  if (na || nb) { const c = na ? b : a, n = na ? a : b; return { s: gap > 18 ? .92 : .8, why: `${low(n)} lets the ${low(c)} stand out` }; }
+  let d = Math.abs(hue(a) - hue(b)); if (d > 180) d = 360 - d;
+  if (COLOUR[a].family === COLOUR[b].family) return { s: .82, why: `${low(a)} and ${low(b)} are shades of the same colour` };
+  if (d < 45) return { s: .74, why: `${low(a)} and ${low(b)} are neighbours on the colour wheel` };
+  if (d > 140) return { s: .7, why: `${low(a)} and ${low(b)} are opposites, so they add energy` };
+  return { s: .42, why: `${low(a)} and ${low(b)} compete for attention` };
+}
+{
+// Simple drawings of clothes in their real colour. They stand in for pieces the person does not own yet,
+// so a whole outfit can be shown before anything is bought. They are drawings of a kind of piece, never of a product.
+const L = '#0003', LL = '#0005', line = (d, w = 1.6, c = L) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, both = s => s + `<g transform="scale(-1 1)">${s}</g>`;
+const NECK = 'M0 20Q14 19 20 4', SLEEVE = 'L46 12Q62 18 68 44L87 150 66 156 51 80', LONG = `${NECK}${SLEEVE}`, cuffs = both(line('M83 139 63 144.500')), crew = line('M-20 4Q-13 25 0 25T20 4', 1.6), hem = y => line(`M-51 ${y}Q0 ${y + 4} 51 ${y}`), buttons = (a, b, n, x = 0) => Array.from({ length: n }, (_, i) => `<circle cx="${x}" cy="${a + (b - a) * i / (n - 1)}" r="2" fill="${LL}"/>`).join('');
+// half: the right half of the outline. box: x, y, width, height. top: details drawn over the colour. under: drawn behind, such as a lining.
+const top = [-90, 0, 180, 184], legs = [-50, -3, 100, 240], shoe = [-4, 0, 178, 104];
+const collar = both(`<path d="M0 24 20 3 27 8 15 34Z" fill="#fff3" stroke="${LL}" stroke-width="1.300"/>`), lapels = both(`<path d="M0 98 17 4 27 9 34 38 26 42 30 48Z" fill="#fff2" stroke="${LL}" stroke-width="1.400" stroke-linejoin="round"/>`), lining = `<path d="M0 98-20 3H20Z" fill="#0006"/>`;
+const K = {
+  tee: { half: `${NECK}L47 13 86 54 65 75 51 62 52 176Q26 180 0 180Z`, box: top, top: crew + both(line('M81 50 61 71')) + hem(170) },
+  polo: { half: `${NECK}L47 13 84 58 64 76 51 64 52 176Q26 180 0 180Z`, box: top, top: collar + line('M0 26V66') + buttons(36, 60, 3) + both(line('M80 54 61 71')) },
+  shirt: { half: `${LONG}L52 172Q26 184 0 180Z`, box: top, top: line('M0 26V180') + collar + buttons(44, 166, 6) + cuffs + `<path d="M17 62h22v22q-11 6-22 0Z" fill="none" stroke="${L}" stroke-width="1.500"/>` },
+  blouse: { half: `M0 40Q12 26 19 4L45 12Q66 22 74 60 82 108 88 142L64 150Q54 116 50 86L54 172Q26 180 0 178Z`, box: top, top: line('M-19 4Q-12 26 0 40 12 26 19 4', 1.8) + line('M0 40V176') + both(line('M85 133 66 139') + line('M38 60Q42 110 40 168')) },
+  tank: { half: `M0 40Q18 38 20 4L33 4Q34 50 52 62V176Q26 180 0 180Z`, box: [-56, 0, 112, 184], top: hem(170) },
+  sweater: { half: `${LONG}L50 176Q26 180 0 180Z`, box: top, top: crew + line('M-25 6Q-15 32 0 32T25 6') + cuffs + hem(166) + both(line('M50 78 40 40')) },
+  roll: { half: `M0-14H15L20 6${SLEEVE}L50 176Q26 180 0 180Z`, box: [-90, -16, 180, 200], top: line('M-18 0Q0 5 18 0') + line('M-20 8Q0 14 20 8') + cuffs + hem(166) },
+  cardigan: { half: `M0 84 20 4${SLEEVE}L50 176H0Z`, box: top, under: `<path d="M0 84-20 4H20Z" fill="#0006"/>`, top: both(line('M4 86 25 8')) + line('M0 84V176') + buttons(94, 166, 5) + cuffs + hem(166) },
+  hoodie: { half: `M0 32Q18 30 24 12 26 2 40 10L48 13Q62 20 68 46L87 150 66 156 51 80V176Q26 180 0 180Z`, box: [-90, -16, 180, 200], under: `<path d="M-28 12Q-26-14 0-14T28 12Q20 38 0 40-20 38-28 12Z" fill="@" stroke="#0005" stroke-width="3"/>`, top: `<path d="M-28 12Q-26-14 0-14T28 12Q20 38 0 40-20 38-28 12Z" fill="#fff2" stroke="${LL}" stroke-width="1.500"/><path d="M-17 11Q-14-4 0-4T17 11Q10 30 0 31-10 30-17 11Z" fill="#0005"/>` + both(line('M7 32 9 66', 2)) + `<path d="M-30 156-22 114H22L30 156Z" fill="none" stroke="${L}" stroke-width="1.600"/>` + cuffs + hem(166) },
+  jacket: { half: `${LONG}L50 162Q26 168 0 168Z`, box: [-90, 0, 180, 172], top: line('M0 20V168', 2.2, LL) + both(`<path d="M0 26Q14 24 21 3L27 8Q20 32 0 36Z" fill="#fff2" stroke="${LL}" stroke-width="1.300"/>` + line('M18 104 34 126', 2.4)) + cuffs + hem(152) },
+  trucker: { half: `${LONG}L48 158Q26 162 0 162Z`, box: [-90, 0, 180, 166], top: collar + line('M0 26V162', 2) + buttons(44, 154, 6) + both(line('M4 66H50') + `<path d="M14 66h24v16l-12 7-12-7Z" fill="none" stroke="${LL}" stroke-width="1.500"/>` + line('M18 88 10 150M34 88 26 150')) + cuffs + line('M-48 150Q0 154 48 150') },
+  blazer: { half: `M0 98 18 3 47 12Q62 18 68 44L85 152 65 157 52 82 55 178Q34 188 8 184L0 176Z`, box: [-90, 0, 180, 190], under: lining, top: lapels + line('M0 98V176', 1.8, LL) + buttons(108, 128, 2, 5) + both(line('M22 132H44', 2.2) + line('M50 82 46 128')) },
+  coat: { half: `M0 92 18 3 47 12Q62 18 68 44L86 160 66 165 52 84 58 262Q30 270 0 268Z`, box: [-90, 0, 180, 272], under: lining, top: lapels + line('M0 92V268', 1.8, LL) + buttons(106, 160, 3, 6) + both(line('M22 150 44 146', 2.4)) },
+  trench: { half: `M0 80 20 3 47 12Q62 18 68 44L86 160 66 165 52 84 48 142 60 262Q30 270 0 268Z`, box: [-90, 0, 180, 272], under: lining, top: both(`<path d="M0 80 20 3 32 12 36 40 14 62Z" fill="#fff2" stroke="${LL}" stroke-width="1.400"/>`) + `<path d="M-49 134H49V148H-49Z" fill="#0002" stroke="${LL}" stroke-width="1.300"/><rect x="-8" y="132" width="16" height="18" rx="2" fill="none" stroke="#0008" stroke-width="2"/>` + line('M8 80V268', 1.8, LL) + buttons(100, 124, 2, -14) + buttons(100, 124, 2, 18) + both(line('M78 128 58 132')) },
+  puffer: { half: `M0 6H20L48 14Q68 24 74 52L90 152 66 158 53 84 54 176Q26 182 0 182Z`, box: [-92, -4, 184, 190], under: `<path d="M-22-2H22L26 22H-26Z" fill="@" stroke="#0005" stroke-width="3"/>`, top: `<path d="M-22-2H22L26 22Q0 30-26 22Z" fill="#fff2" stroke="${LL}" stroke-width="1.400"/>` + line('M0 24V182', 2.2, LL) + both([46, 74, 102, 130, 156].map(y => line(`M0 ${y}Q26 ${y + 7} 52 ${y - 1}`)).join('') + [58, 86, 114, 138].map((y, i) => line(`M${57 + i * 3} ${y + 5}Q${68 + i * 3} ${y + 5} ${76 + i * 4} ${y - 2}`)).join('')) },
+  vest: { half: `M0 6H20L40 10Q34 50 54 64V172Q26 178 0 178Z`, box: [-58, -4, 116, 186], under: `<path d="M-22-2H22L26 22H-26Z" fill="@" stroke="#0005" stroke-width="3"/>`, top: `<path d="M-22-2H22L26 20Q0 28-26 20Z" fill="#fff2" stroke="${LL}" stroke-width="1.400"/>` + line('M0 22V178', 2.2, LL) + both([46, 74, 102, 130, 156].map(y => line(`M0 ${y}Q26 ${y + 6} 50 ${y - 1}`)).join('')) },
+  pants: { half: 'M0 0H34L45 112 41 232H15L3 66 0 62Z', box: legs, top: line('M-35 11H35') + line('M0 11V50') + both(line('M33 14 23 34') + line('M22 60 28 228', 1.2)) },
+  jeans: { half: 'M0 0H35L46 112 40 232H14L3 66 0 62Z', box: legs, top: line('M-36 11H36', 1.8, LL) + line('M0 11V60M0 48Q12 44 12 12', 1.6, '#d9a45a99') + both(line('M34 14Q30 30 16 12', 1.6, '#d9a45a99') + line('M15 226H40', 1.6, '#d9a45a99') + line('M41 40 42 222', 1.2)) },
+  wide: { half: 'M0 0H32L45 70 56 232H8L2 66 0 62Z', box: [-60, -3, 120, 240], top: line('M-33 11H33') + line('M0 11V50') + both(line('M16 14 28 230', 1.4) + line('M31 14 24 36')) },
+  joggers: { half: 'M0 0H34L45 104 36 218 35 232H17L16 218 3 66 0 62Z', box: legs, top: line('M-35 10H35', 2) + both(line('M4 10 7 36', 1.8, LL) + line('M34 16 26 44') + line('M16 218H36')) },
+  leggings: { half: 'M0 0H31Q40 40 37 100L25 232H12L2 66 0 62Z', box: [-44, -3, 88, 240], top: line('M-32 18H32') },
+  shorts: { half: 'M0 0H35L50 104 8 108 2 62 0 60Z', box: [-54, -3, 108, 116], top: line('M-36 11H36') + line('M0 11V50') + both(line('M34 14 25 36') + line('M8 99 48 95')) },
+  skirt: { half: 'M0 0H31L46 106Q22 112 0 112Z', box: [-50, -3, 100, 120], top: line('M-32 11H32') + both(line('M10 14 15 108')) },
+  midi: { half: 'M0 0H30L62 186Q30 196 0 196Z', box: [-66, -3, 132, 204], top: line('M-31 11H31') + both(line('M8 14 16 192') + line('M20 14 40 190')) },
+  dress: { half: 'M0 34Q16 28 18 4L36 6Q37 44 47 58L36 104 66 252Q32 262 0 262Z', box: [-70, 0, 140, 266], top: line('M-36 104Q0 110 36 104', 1.8, LL) + both(line('M10 112 20 256') + line('M24 110 44 250')) },
+  knitdress: { half: `${NECK}${SLEEVE}L46 120 54 248Q26 254 0 254Z`, box: [-90, 0, 180, 258], top: crew + cuffs + line('M-54 238Q0 246 54 238') },
+};
+// Shoes are drawn from the side, one behind the other. sole: its own colour.
+const SH = {
+  sneaker: { up: 'M8 22Q20 30 40 20L46 14 78 40Q92 50 118 54 132 58 132 74H8Q2 48 8 22Z', sole: 'M5 72H134Q138 88 126 90H12Q2 90 5 72Z', c: '#f4f1ea', more: line('M52 26 64 18M62 34 74 26M72 42 84 36', 2.4, '#fffb') + line('M96 72Q98 54 116 54') + line('M10 40Q30 46 44 70') },
+  runner: { up: 'M8 20Q20 30 40 18L46 12 78 40Q92 50 120 54 134 60 134 72H8Q2 48 8 20Z', sole: 'M3 68 60 72 136 68Q142 88 126 92H16Q0 92 3 68Z', c: '#e9e6df', more: line('M50 26 62 18M60 34 72 26M70 42 82 35', 2.4, '#fffb') + line('M34 70 60 40M48 70 72 46', 3, '#fff8') },
+  loafer: { up: 'M8 34Q30 44 56 34L70 44Q96 48 120 58 134 64 134 78H8Q4 52 8 34Z', sole: 'M7 77H135V86H46V84H30V90H7Z', c: '#2a1f18', more: line('M62 40Q58 58 74 76') + `<path d="M56 46 88 48 92 60 58 58Z" fill="#0002" stroke="${LL}" stroke-width="1.300"/>` + line('M88 48Q118 54 124 76') },
+  derby: { up: 'M8 30Q26 38 46 28L82 46Q106 52 122 60 134 66 134 78H8Q4 50 8 30Z', sole: 'M7 77H135V86H46V84H30V90H7Z', c: '#2a1f18', more: line('M54 34 62 28M64 40 72 34M74 45 82 40', 2.2, '#0007') + line('M98 77Q94 60 104 52') + line('M40 77Q46 52 58 48L88 50') },
+  boot: { up: 'M16-22H62Q60 14 72 34 96 42 120 52 134 58 134 76H12Q8 60 14 40 20 10 16-22Z', sole: 'M10 75H135V86H48V83H32V90H10Z', c: '#241b15', more: `<path d="M30-22H48L46 22H34Z" fill="#0004"/>` + line('M16-14H62') + line('M72 34Q60 46 62 74') },
+  lace: { up: 'M14-22H58L74 34Q98 42 120 52 134 58 134 74H12Q8 60 14 40 18 10 14-22Z', sole: 'M8 73H136V88H8Z', c: '#3a2c20', more: [-12, 0, 12, 24].map(y => line(`M${46 + (y + 12) * .3} ${y}l12-3`, 2.4, '#fff9')).join('') + line('M100 73Q98 54 108 47') + line('M42-20 60 40Q50 56 52 73') },
+  heel: { up: 'M12 8Q22 20 36 24 60 52 96 66 120 72 134 86H88Q50 72 30 46L22 90H15L10 40Q8 20 12 8Z', sole: 'M88 84H136V89H92Z', c: '#241b15', more: '' },
+  flat: { up: 'M8 48Q24 58 44 58 70 62 88 58 118 58 134 80H8Q4 62 8 48Z', sole: 'M7 79H135V85H7Z', c: '#2a1f18', more: line('M10 50Q28 62 88 60', 1.8, '#0006') },
+  sandal: { up: 'M20 78Q14 50 22 30L32 32Q28 54 40 76ZM72 78Q74 52 98 48 118 50 124 78H110Q104 62 96 62 86 62 86 78Z', sole: 'M7 76H135V87H7Z', c: '#8a6440', more: line('M24 40Q46 34 52 76', 4, '#0006') },
+};
+const pair = (s, c) => { const one = `<g><path d="${s.up}" fill="${c}" stroke="#0004" stroke-width="1.500" stroke-linejoin="round"/>${s.more}<path d="${s.sole}" fill="${s.c}" stroke="#0004" stroke-width="1.200"/></g>`; return `<g transform="translate(34 0)" opacity=".93">${one}<path d="${s.up}" fill="#0002"/></g><g transform="translate(0 9)">${one}</g>`; };
+const X = { // small things: a full drawing each
+  scarf: [[-46, -4, 92, 190], c => `<path d="M-30 10Q0-8 30 10 38 34 22 48L30 178H4L2 60-6 60-10 150H-34L-24 48Q-38 34-30 10Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M-20 16Q0 40 20 16Q0 6-20 16Z" fill="#0004"/>` + line('M-24 48Q0 56 22 48') + line('M7 170V182M13 170V182M19 170V182M25 170V182M-30 142V154M-23 142V154M-16 142V154', 2, LL)],
+  belt: [[-62, -40, 124, 80], c => `<ellipse rx="54" ry="30" fill="none" stroke="#0004" stroke-width="16"/><ellipse rx="54" ry="30" fill="none" stroke="${c}" stroke-width="13"/><rect x="-14" y="19" width="26" height="21" rx="4" fill="none" stroke="#b9b2a4" stroke-width="4.500"/><path d="M-2 30H12" stroke="#b9b2a4" stroke-width="3"/>`],
+  bag: [[-62, -44, 124, 134], c => `<path d="M-30 8Q-28-38 0-38T30 8" fill="none" stroke="${c}" stroke-width="7"/><path d="M-30 8Q-28-38 0-38T30 8" fill="none" stroke="#0003" stroke-width="1.500"/><path d="M-50 6H50L57 82Q0 90-57 82Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M-50 6H50L42 42Q0 52-42 42Z" fill="#fff2" stroke="${LL}" stroke-width="1.400"/><rect x="-6" y="40" width="12" height="12" rx="2" fill="#c9b27c"/>`],
+  backpack: [[-50, -22, 100, 134], c => `<path d="M-12-4Q-12-18 0-18T12-4" fill="none" stroke="${c}" stroke-width="5"/><path d="M-40 24Q-40-6-14-6H14Q40-6 40 24V98Q40 108 28 108H-28Q-40 108-40 98Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M-28 56H28V92Q28 98 20 98H-20Q-28 98-28 92Z" fill="#fff2" stroke="${LL}" stroke-width="1.400"/>` + line('M-32 34Q0 44 32 34', 2, LL)],
+  tie: [[-22, -2, 44, 170], c => `<path d="M-12 0H12L7 20H-7ZM-7 20H7L17 144 0 164-17 144Z" fill="${c}" stroke="#0005" stroke-width="1.400"/>` + line('M-14 110 12 86M-10 74 9 56M-15 138 15 112', 2.5, '#fff5')],
+  glasses: [[-60, -20, 120, 44], c => `<g fill="${c}" fill-opacity=".85" stroke="${c}" stroke-width="5"><path d="M-52-12H-10Q-8 18-30 18T-52-12Z"/><path d="M52-12H10Q8 18 30 18T52-12Z"/></g><path d="M-10-8Q0-14 10-8" fill="none" stroke="${c}" stroke-width="5"/>`],
+  gloves: [[-52, -4, 104, 110], c => both(`<path d="M8 100V58L4 40Q8 32 14 42L16 10Q20 2 24 10L25 34 27 4Q31-3 35 5V34L38 10Q43 4 45 12L44 62 42 100Z" fill="${c}" stroke="#0004" stroke-width="1.500"/>` + line('M8 84H43'))],
+  necklace: [[-40, -4, 80, 100], c => `<path d="M-32 0Q-30 60 0 76 30 60 32 0" fill="none" stroke="#c9a961" stroke-width="3"/><circle cy="82" r="9" fill="#c9a961" stroke="#0003"/>`],
+  cap: [[-64, -44, 134, 84], c => `<path d="M-52 22Q-54-36 0-38 46-36 44 18 20 10-52 22Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M4 12Q46 6 66 26 40 32-6 26Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M4 12Q46 6 66 26 40 32-6 26Z" fill="#0002"/><circle cy="-38" r="3.500" fill="${LL}"/>` + line('M0-36Q-10-10-6 16M0-36Q24-14 26 12')],
+  beanie: [[-50, -52, 100, 100], c => `<path d="M-42 22Q-46-46 0-48T42 22Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><rect x="-46" y="14" width="92" height="28" rx="8" fill="${c}" stroke="#0004" stroke-width="1.500"/><rect x="-46" y="14" width="92" height="28" rx="8" fill="#fff2"/>` + line([-34, -22, -10, 2, 14, 26, 38].map(x => `M${x} 18V38`).join('')) ],
+  brim: [[-74, -44, 148, 76], c => `<path d="M-70 16Q0 44 70 16 40 4 0 4T-70 16Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M-36 14Q-36-34-16-36 0-28 16-36 36-34 36 14 0 26-36 14Z" fill="${c}" stroke="#0004" stroke-width="1.500"/><path d="M-36 2Q0 14 36 2V14Q0 26-36 14Z" fill="#0006"/>`],
+  watch: [[-30, -76, 60, 152], c => `<path d="M-13-72H13L15-22H-15ZM-13 72H13L15 22H-15Z" fill="${c}" stroke="#0004" stroke-width="1.400"/><circle r="26" fill="#cfcac0" stroke="#0005" stroke-width="1.500"/><circle r="20" fill="#fbfaf6"/><path d="M0 0V-13M0 0 9 5" stroke="#222" stroke-width="2.200" stroke-linecap="round"/><rect x="26" y="-3" width="4" height="6" fill="#aaa59b"/>`],
+};
+// The drawing that fits a piece, judged from its name first and its category second.
+const RULES = [[/roll neck|turtle|mock neck/, 'roll'], [/cardigan/, 'cardigan'], [/hoodie|hooded/, 'hoodie'], [/sweater dress|knit dress/, 'knitdress'], [/dress shirt/, 'shirt'], [/dress(?! (shoe|pant|trouser))|jumpsuit/, 'dress'], [/polo/, 'polo'], [/blouse|camisole|satin top/, 'blouse'], [/tank|vest top/, 'tank'], [/trench|raincoat/, 'trench'], [/puffer|parka|down jacket|insulated/, 'puffer'], [/gilet|puffer vest|fleece vest|quilted vest/, 'vest'], [/blazer|sport coat|suit jacket|tuxedo/, 'blazer'], [/denim jacket|trucker|chore|overshirt|shacket|work jacket/, 'trucker'], [/midi|maxi|slip skirt|pleated skirt/, 'midi'], [/skirt/, 'skirt'], [/legging|tights/, 'leggings'], [/jogger|sweatpant|track pant/, 'joggers'], [/wide.leg|palazzo|baggy|loose/, 'wide']], SHOES = [[/chelsea|ankle boot|knee boot/, 'boot'], [/boot/, 'lace'], [/loafer|driving/, 'loafer'], [/heel|pump/, 'heel'], [/flat|ballet/, 'flat'], [/sandal|slide/, 'sandal'], [/running|trail|runner|training/, 'runner'], [/derby|oxford|brogue|monk|dress shoe/, 'derby'], [/./, 'sneaker']], SMALL = [[/scarf/, 'scarf'], [/belt/, 'belt'], [/backpack/, 'backpack'], [/bag|tote|clutch/, 'bag'], [/tie\b/, 'tie'], [/glasses/, 'glasses'], [/glove/, 'gloves'], [/necklace|jewel|earring/, 'necklace'], [/./, 'bag']], HATS = [[/beanie|toque/, 'beanie'], [/fedora|brim|straw|sun hat|bucket/, 'brim'], [/./, 'cap']];
+const BASE = { Shirts: 'shirt', 'T-shirts': 'tee', Sweaters: 'sweater', Hoodies: 'sweater', Jackets: 'jacket', Coats: 'coat', Pants: 'pants', Jeans: 'jeans', Shorts: 'shorts', Other: 'dress' }, find = (r, n) => r.find(([re]) => re.test(n))?.[1];
+function kindOf(i) { const n = (i.name || '').toLowerCase(), s = CAT[i.category]?.slot; return s === 'shoes' ? (i.category === 'Boots' ? find(SHOES.slice(0, 2), n) || 'boot' : find(SHOES, n)) : s === 'accessory' ? find(SMALL, n) : s === 'hat' ? find(HATS, n) : s === 'watch' ? 'watch' : i.category === 'Shorts' ? 'shorts' : find(RULES, n) || BASE[i.category] || 'tee'; }
+const PAT = { Striped: '<path d="M-100 0H100M-100 13H100M-100 26H100M-100 39H100M-100 52H100M-100 65H100M-100 78H100M-100 91H100M-100 104H100M-100 117H100M-100 130H100M-100 143H100M-100 156H100M-100 169H100M-100 182H100M-100 195H100M-100 208H100M-100 221H100M-100 234H100M-100 247H100" stroke="S" stroke-width="4"/>', Checked: Array.from({ length: 13 }, (_, i) => `<path d="M-100 ${i * 21}H100M${i * 21 - 126} -20V280" stroke="S" stroke-width="6" stroke-opacity=".5"/>`).join(''), Floral: Array.from({ length: 48 }, (_, i) => { const x = (i % 6) * 32 - 88 + (i >> 2) % 3 * 9, y = Math.floor(i / 6) * 35 + 12 + (i * 7) % 15; return `<circle cx="${x}" cy="${y}" r="5" fill="S"/><circle cx="${x}" cy="${y}" r="1.800" fill="#0006"/>`; }).join('') };
+const cache = new Map();
+DRAWN = function (i) {
+  const kind = kindOf(i), hex = COLOUR[i.colour]?.hex || '#8d867b', key = [kind, hex, i.pattern].join(); if (cache.has(key)) return cache.get(key); const n = parseInt(hex.slice(1), 16), lum = ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 2.55; let box, body;
+  // Very dark cloth is lifted a touch, so seams and folds can still be read.
+  const c = lum < 14 ? '#26262a' : hex;
+  if (K[kind]) { const k = K[kind], h = `<path d="${k.half}"/>`, p = PAT[i.pattern]; box = k.box; body = `${(k.under || '').replaceAll('@', c)}<g stroke="${lum < 30 ? '#0008' : '#0005'}" stroke-width="3" stroke-linejoin="round">${both(h)}</g><g fill="${c}">${both(h)}</g>${p ? `<clipPath id="c">${h}<path d="${k.half}" transform="scale(-1 1)"/></clipPath><g clip-path="url(#c)">${p.replaceAll('S"', lum > 60 ? '#27304a"' : '#f3efe6"')}</g>` : ''}<g ${lum < 30 ? 'filter="invert(1)" opacity=".6"' : ''}>${k.top}</g>`; }
+  else if (SH[kind]) { const boot = kind === 'boot' || kind === 'lace'; box = boot ? [-2, -26, 176, 132] : [-2, kind === 'heel' ? 2 : 8, 176, kind === 'heel' ? 100 : 96]; body = pair({ ...SH[kind], c: /white/i.test(i.name || '') && kind === 'sneaker' ? '#fffdf8' : SH[kind].c }, c); }
+  else { const [b, f] = X[kind]; box = b; body = f(c); }
+  const [x, y, w, h] = box, src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`), out = { cutout: src, thumb: src, ratio: w / h, light: lum, drawn: true }; cache.set(key, out); return out;
+};
+}
+// Outfit Generation Agent. The engine below builds and scores real combinations on the device.
+// Claude then chooses among them, may adjust them with owned pieces, and explains why.
+// If the AI is unavailable the engine's own picks are used and labelled as such.
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), DEF = { Shirts: 3, 'T-shirts': 2, Sweaters: 3, Hoodies: 1, Jackets: 3, Coats: 3, Pants: 3, Jeans: 2, Shorts: 1, Shoes: 2, Boots: 3 };
+const warm = i => i.warmth || CAT[i.category]?.warmth || 2; const form = i => i.formality || DEF[i.category] || 2;
+const ORDER = { hat: 0, outer: 1, mid: 2, top: 3, full: 3, bottom: 4, shoes: 5, accessory: 6, watch: 7, other: 8 };
+const ordered = items => [...items].sort((a, b) => ORDER[slotOf(a)] - ORDER[slotOf(b)]);
+const MAIN = new Set(['outer', 'mid', 'top', 'full', 'bottom', 'shoes']), wt = i => (slotOf(i) === 'shoes' ? .8 : MAIN.has(slotOf(i)) ? 1 : .4);
+const complete = items => { const s = new Set(items.map(slotOf)); return s.has('full') || (s.has('bottom') && (s.has('top') || s.has('mid'))); };
+const pairMemo = new Map(); const pair = (a, b) => { const k = a + '|' + b; let r = pairMemo.get(k); if (!r) pairMemo.set(k, r = pairScore(a, b)); return r; };
+const upperNeed = (w, feels) => clamp((24 - (w.feels + affinity().warm + ({ cold: -4, warm: 4 }[feels] || 0))) / 3.2 + 1, 1, 11);
+function colourRead(items) {
+  const m = items.filter(i => i.colour); let t = 0, n = 0, low = 1, best = null, worst = null;
+  for (let a = 0; a < m.length; a++) for (let b = a + 1; b < m.length; b++) { const p = pair(m[a].colour, m[b].colour), w = wt(m[a]) * wt(m[b]), rank = p.s * w; t += p.s * w; n += w; if (w > .5) low = Math.min(low, p.s); if (p.why && (!best || rank > best.rank)) best = { ...p, rank }; if (p.why && (!worst || p.s < worst.s)) worst = p; }
+  let s = n ? .6 * t / n + .4 * low : .7; const pat = m.filter(i => MAIN.has(slotOf(i)) && i.pattern && !['Plain', 'Textured'].includes(i.pattern)).length; if (pat > 1) s *= pat > 2 ? .6 : .78;
+  const loud = new Set(m.filter(i => !isNeutral(i.colour)).map(i => COLOUR[i.colour]?.family)); if (loud.size > 2) s *= .8;
+  return { s, best, worst, patterns: pat, loud: loud.size };
+}
+const day = 864e5;
+function score(items, c, stats = wearStats(), opt = {}) {
+  const p = state.profile, col = colourRead(items), main = items.filter(i => MAIN.has(slotOf(i))), by = k => items.filter(i => slotOf(i) === k), notes = [];
+  let colour = col.s; for (const i of items) { if (p.avoidColours?.includes(i.colour)) colour -= .3; if (p.favColours?.includes(i.colour)) colour += .04; }
+  const [lo, hi] = c.range, fs = main.map(form), off = main.map(i => { const f = form(i), d = f < lo ? lo - f : f > hi ? f - hi : 0; return slotOf(i) === 'outer' ? Math.max(0, d - 1) : d; }); let occasion = 1 - (off.length ? off.reduce((a, b) => a + b, 0) / off.length * .5 + Math.max(...off) * .12 : 0); if (fs.length) occasion -= Math.max(0, Math.max(...fs) - Math.min(...fs) - 1) * .13;
+  let weather = .75; const w = c.weather, upper = [...by('top'), ...by('mid'), ...by('outer'), ...by('full')].reduce((a, i) => a + warm(i), 0);
+  if (w) {
+    const need = upperNeed(w, p.feels), gap = upper - need; weather = 1 - clamp(Math.abs(gap) / (gap < 0 ? 5 : 6)); if (gap < -2.5) notes.push('cold'); if (gap > 3) notes.push('hot');
+    for (const b of by('bottom')) { if (b.category === 'Shorts' && w.feels < 18) weather -= .45; else if (warm(b) >= 3 && w.feels > 24) weather -= .2; }
+    for (const s of by('shoes')) { const t = `${s.name} ${s.material || ''}`.toLowerCase(); if (/sandal|slide|flip/.test(t) && (w.feels < 18 || w.wet)) weather -= .5; if (w.wet && /suede|canvas|satin/.test(t)) { weather -= .25; notes.push('wetshoe'); } if (w.wet && s.category === 'Boots') weather += .1; if (w.feels > 26 && s.category === 'Boots') weather -= .15; }
+    if (w.wet && !by('outer').length && w.feels < 22) weather -= .2;
+  } else { const k = main.filter(i => i.seasons?.length); weather = k.length ? .35 + .6 * k.filter(i => i.seasons.includes(c.season)).length / k.length : .7; }
+  const want = p.styles || [], sm = want.length ? main.filter(i => i.styles?.some(s => want.includes(s))).length / Math.max(1, main.length) : .6, fit = p.fits?.length ? main.filter(i => !i.fit || p.fits.includes(i.fit)).length / Math.max(1, main.length) : .7, style = sm * .7 + fit * .3;
+  let fresh = .7; const ref = parseDay(c.date).getTime(); for (const i of main) { const l = stats[i.id]?.last; if (!l) { fresh += .04; continue; } const d = Math.abs(ref - parseDay(l).getTime()) / day, k = ['top', 'mid', 'full'].includes(slotOf(i)) ? 1 : .35; if (d < 3) fresh -= .4 * k; else if (d < 7) fresh -= .18 * k; else if (d > 30) fresh += .05; }
+  if (opt.worn?.has(combo(main.map(i => i.id)))) fresh -= .5;
+  const taste = affinity().score(main), fav = items.filter(i => i.favourite).length * .012;
+  const s = .3 * clamp(colour) + .25 * clamp(occasion) + .25 * clamp(weather) + .1 * style + .1 * clamp(fresh) + .14 * taste + fav;
+  return { s, colour: clamp(colour), occasion: clamp(occasion), weather: clamp(weather), style, fresh: clamp(fresh), taste, notes, upper, col };
+}
+const comboWorn = (c, days = 21) => { const by = Object.fromEntries(state.items.map(i => [i.id, i])), at = parseDay(c.date).getTime(); return new Set(state.wears.filter(w => Math.abs(at - parseDay(w.date).getTime()) < days * day).map(w => combo(w.items.filter(i => by[i] && MAIN.has(slotOf(by[i])))))); };
+const mainKey = items => combo(items.filter(i => MAIN.has(slotOf(i))).map(i => i.id));
+// Builds the strongest different combinations. lock: pieces that must be used.
+function build(c, n = 12, items = usable()) {
+  const stats = wearStats(), lock = c.lock.map(id => state.items.find(i => i.id === id)).filter(Boolean), has = k => lock.filter(i => slotOf(i) === k), w = c.weather, worn = comboWorn(c), no = new Set([...rejected(), ...c.avoid]);
+  const solo = i => score([i], c, stats).s + Math.random() * .03, best = (k, m) => (has(k).length ? has(k).slice(0, 1) : lock.some(i => slotOf(i) === 'full') && ['top', 'bottom'].includes(k) ? [] : items.filter(i => slotOf(i) === k).map(i => [solo(i), i]).sort((a, b) => b[0] - a[0]).slice(0, m).map(x => x[1]));
+  const tops = best('top', 10), mids = best('mid', 8), bottoms = best('bottom', 9), shoes = best('shoes', 7), outers = best('outer', 6), fulls = has('top').length || has('bottom').length ? [] : best('full', 6), need = w ? upperNeed(w, state.profile.feels) : { Winter: 9, Autumn: 6, Spring: 5, Summer: 1.5 }[c.season];
+  let ups = []; if (!has('mid').length) ups.push(...tops.map(t => [t])); if (!has('top').length) ups.push(...mids.filter(m => !/cardigan|vest/i.test(m.name)).map(m => [m])); if (need > 3.4 || has('mid').length) for (const t of tops) for (const m of mids) ups.push([t, m]);
+  const bodies = []; for (const u of ups) for (const b of bottoms) bodies.push([...u, b]); for (const f of fulls) { bodies.push([f]); if (need > 4) for (const m of mids.slice(0, 4)) bodies.push([f, m]); }
+  const feet = shoes.length ? shoes.map(s => [s]) : [[]]; let pool = [];
+  const rate = l => ({ items: l, r: score(l, c, stats, { worn }) });
+  const pre = bodies.map(rate).sort((a, b) => b.r.s - a.r.s).slice(0, 90); for (const b of pre) for (const f of feet) pool.push([...b.items, ...f]);
+  const must = has('outer').length, layers = outers.length && (must || need > 3.2) ? outers : [], out = []; for (const b of pool) { if (!must) out.push(rate(b)); for (const o of layers) out.push(rate([...b, o])); }
+  out.sort((a, b) => b.r.s - a.r.s);
+  const picked = [], seen = {}; for (const pass of [2, 3, 9]) for (const o of out) { if (picked.length >= n) break; const k = mainKey(o.items); if (no.has(k) || picked.some(p => p.key === k)) continue; const free = o.items.filter(i => !lock.includes(i)); if (picked.some(p => p.items.filter(i => free.includes(i)).length > (pass === 2 ? 1 : pass === 3 ? 2 : 9)) || free.some(i => (seen[i.id] || 0) >= pass * 2)) continue; o.items.forEach(i => (seen[i.id] = (seen[i.id] || 0) + 1)); picked.push({ ...o, key: k }); }
+  // Finish with owned accessories that suit the day.
+  const extra = items.filter(i => ['accessory', 'hat', 'watch'].includes(slotOf(i)) && !lock.includes(i));
+  for (const o of picked) { o.items.push(...lock.filter(i => !o.items.includes(i))); const used = new Set(o.items.map(slotOf)); for (const k of ['watch', 'accessory', 'hat']) { if (used.has(k)) continue; const c2 = extra.filter(i => slotOf(i) === k && (!w || (warm(i) >= 4 ? w.feels < 8 : k !== 'hat' || w.feels > 14 || warm(i) >= 3)) && Math.abs(form(i) - form(o.items[0])) <= 1.5 && !(/glove|scarf|beanie|toque/i.test(i.name) && (!w ? c.season !== 'Winter' : w.feels > 8)) && !(k === 'hat' && warm(i) >= 4 && c.range[0] >= 3) && !(/belt/i.test(i.name) && o.items.some(b => b.category === 'Shorts' || /jogger|sweatpant|legging|dress/i.test(b.name))) && !(/\btie\b/i.test(i.name) && c.range[0] < 4) && !(/sunglass/i.test(i.name) && (c.time === 'Evening' || w?.wet))).map(i => [colourRead([...o.items, i]).s, i]).sort((a, b) => b[0] - a[0])[0]; if (c2 && c2[0] > .68) o.items.push(c2[1]); } o.items = ordered(o.items); }
+  return picked.sort((a, b) => b.r.s - a.r.s);
+}
+// Which main parts are missing before an outfit can be built?
+function missing(items = usable()) { const h = k => items.some(i => slotOf(i) === k); return h('full') ? [] : [!(h('top') || h('mid')) && 'a top', !h('bottom') && 'pants, jeans or shorts'].filter(Boolean); }
+const cap = s => s.replace(/^./, x => x.toUpperCase()), nm = i => i.name.toLowerCase();
+function explain(items, c, r = score(items, c)) {
+  const levels = items.filter(i => MAIN.has(slotOf(i)) && slotOf(i) !== 'outer').map(form), avg = Math.round(levels.reduce((a, b) => a + b, 0) / levels.length), w = c.weather, layers = items.filter(i => ['top', 'mid', 'outer', 'full'].includes(slotOf(i)));
+  const why = r.col.best ? cap(r.col.best.why) + '.' : 'A simple base with nothing competing.', fav = items.find(i => i.favourite), tip = [];
+  if (r.col.patterns > 1) tip.push('Two patterns are in play. Keep everything else plain.'); if (r.notes.includes('cold')) tip.push('This may not be warm enough on its own. Add a layer.'); if (r.notes.includes('hot')) tip.push('This could get warm indoors, so choose a layer you can take off.'); if (r.notes.includes('wetshoe')) tip.push('Those shoes will not like the wet. Protect them or swap them.');
+  if (layers.length > 1) tip.push(`Let a little of the ${nm(layers[layers.length - 1])} show under the ${nm(layers[0])}.`);
+  return { why: why + (r.fresh > .72 && state.wears.length > 5 ? ' You have not worn these together lately.' : '') + (fav ? ` It is built around your ${nm(fav)}, a favourite.` : ''), occasionNote: `${FORMALITY[avg - 1]} overall. ${r.occasion > .8 ? `A good match for ${c.occasion.toLowerCase()}.` : levels.length && avg < c.range[0] ? `A little relaxed for ${c.occasion.toLowerCase()}.` : `Not a perfect match for ${c.occasion.toLowerCase()}.`}`, weatherNote: w ? `${cap(w.text)}. ${r.weather > .7 ? `${layers.length > 1 ? `${layers.length} layers suit that` : 'One layer is enough'}.` : 'It is the closest your wardrobe gets.'}` : 'No weather yet, so this goes by the season.', tips: tip.slice(0, 2) };
+}
+const titleOf = (items, c) => { const t = items.find(i => ['mid', 'top', 'full'].includes(slotOf(i))), b = items.find(i => slotOf(i) === 'bottom'); return cap([t?.colour, b && b.colour !== t?.colour && b.colour].filter(Boolean).join(' and ').toLowerCase() || c.occasion.toLowerCase()) + (c.occasion === 'Everyday' ? '' : ` for ${{ Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Weekend: 'the weekend', 'At home': 'home', Active: 'moving' }[c.occasion] || c.occasion.toLowerCase()}`); };
+function arrange(items, ratio) {
+  const RATIO = 4 / 5, fitIn = (i, x, y, w, h) => ({ id: i.id, x, y, w: Math.min(w, h * ratio(i) / RATIO) });
+  const by = k => items.filter(i => k.includes(slotOf(i))), up = [...by(['outer']), ...by(['mid']), ...by(['top'])], full = by(['full']), low = by(['bottom']), feet = by(['shoes']), small = by(['hat', 'accessory', 'watch', 'other']), out = [];
+  if (full.length) { out.push(fitIn(full[0], up.length ? 33 : 40, 47, 56, 84)); up.forEach((i, n) => out.push(fitIn(i, 76, 25 + n * 22, 40, 38))); full.slice(1).forEach((i, n) => out.push(fitIn(i, 60 + n * 8, 50, 40, 60))); }
+  else { const P = { 1: [[39, 27, 62, 47]], 2: [[30, 27, 54, 46], [73, 25, 46, 38]], 3: [[26, 27, 48, 45], [58, 25, 42, 38], [83, 27, 32, 32]] }[Math.min(3, up.length)] || []; up.forEach((i, n) => out.push(fitIn(i, ...(P[n] || [82, 40 + n * 4, 28, 26])))); }
+  low.forEach((i, n) => out.push(fitIn(i, full.length ? 72 : 33 + n * 26, i.category === 'Shorts' ? 66 : 73, 44, i.category === 'Shorts' ? 34 : 49)));
+  feet.forEach((i, n) => out.push(fitIn(i, 75, 84 - n * 20, 38, 24)));
+  const S = small.length > 2 ? [[63, 57], [84, 57], [84, 69], [62, 69], [90, 47]] : [[66, 60], [87, 60]]; small.forEach((i, n) => { const [x, y] = S[n] || [50 + n * 6, 50]; out.push(fitIn(i, x, y, 18, 15)); });
+  const z = { outer: 3, mid: 2, top: 1 }; return out.sort((a, b) => (z[slotOf(items.find(i => i.id === a.id))] || 0) - (z[slotOf(items.find(i => i.id === b.id))] || 0));
+}
+const context = o => { state = { items: o.items, wears: o.wears, profile: { feels: o.cold } }; NO = new Set(o.no); return { date: o.date, time: o.time, occasion: o.occasion, range: OCCASIONS.find(x => x.id === o.occasion)?.f || [2, 3], weather: o.weather, season: ['Winter', 'Winter', 'Spring', 'Spring', 'Spring', 'Summer', 'Summer', 'Summer', 'Autumn', 'Autumn', 'Autumn', 'Winter'][o.month], lock: [], avoid: [] }; };
+const pick3 = (c, n, avoid) => build({ ...c, avoid }, n).map(o => ({ key: mainKey(o.items), items: o.items.map(i => i.id), name: titleOf(o.items, c), ...explain(o.items, c, o.r) }));
+return { COLOURS, draw: i => DRAWN(i), measure, arrange, missing: l => missing(l.filter(i => !i.away)), context, local: pick3 };
+})();
+// ============================================================================
+// OUTFIT: your own clothes, and what to wear today for the weather and what is on. It is worked out here, on this device,
+// from colour, warmth and how dressy the day is. No AI is used. Clothes and photos stay on this device.
+// ============================================================================
+const PIECES = [
+  ['Tops', [['T-shirt', 'T-shirts', 1, 2], ['Shirt', 'Shirts', 2, 3], ['Dress shirt', 'Shirts', 2, 4], ['Polo', 'Shirts', 2, 3], ['Blouse', 'Shirts', 2, 4], ['Tank top', 'T-shirts', 1, 1]]],
+  ['Knits and hoodies', [['Sweater', 'Sweaters', 4, 3], ['Roll neck', 'Sweaters', 4, 3], ['Cardigan', 'Sweaters', 3, 3], ['Hoodie', 'Hoodies', 3, 1]]],
+  ['Bottoms', [['Jeans', 'Jeans', 3, 2], ['Pants', 'Pants', 3, 3], ['Dress pants', 'Pants', 3, 4], ['Wide-leg pants', 'Pants', 3, 3], ['Joggers', 'Pants', 3, 1], ['Leggings', 'Pants', 2, 1], ['Shorts', 'Shorts', 1, 2], ['Skirt', 'Pants', 2, 3], ['Midi skirt', 'Pants', 2, 4]]],
+  ['Dresses', [['Dress', 'Other', 2, 4], ['Knit dress', 'Other', 5, 3]]],
+  ['Coats and jackets', [['Puffer coat', 'Coats', 5, 2], ['Wool coat', 'Coats', 5, 4], ['Raincoat', 'Jackets', 3, 3], ['Denim jacket', 'Jackets', 3, 2], ['Jacket', 'Jackets', 3, 2], ['Blazer', 'Jackets', 3, 4], ['Puffer vest', 'Jackets', 2, 2]]],
+  ['Shoes', [['Sneakers', 'Shoes', 2, 2], ['Running shoes', 'Shoes', 2, 1], ['Loafers', 'Shoes', 2, 3], ['Dress shoes', 'Shoes', 2, 5], ['Boots', 'Boots', 4, 2], ['Chelsea boots', 'Boots', 4, 3], ['Heels', 'Shoes', 1, 5], ['Flats', 'Shoes', 1, 3], ['Sandals', 'Shoes', 1, 2]]],
+  ['Extras', [['Toque', 'Hats', 4, 2], ['Cap', 'Hats', 2, 1], ['Scarf', 'Accessories', 4, 3], ['Gloves', 'Accessories', 4, 3], ['Bag', 'Accessories', 2, 3], ['Belt', 'Accessories', 2, 3], ['Tie', 'Accessories', 2, 5], ['Watch', 'Watches', 1, 3]]]
+];
+const PIECE = {}; for (const [, l] of PIECES) for (const [n, c, w, f] of l) PIECE[n] = { name: n, category: c, warmth: w, formality: f };
+const OCCS = [['Everyday', 'Everyday'], ['Work', 'Work'], ['Dinner', 'Dinner'], ['Date', 'Date'], ['Party', 'Party'], ['Formal event', 'Formal'], ['Travel', 'Travel'], ['Active', 'Active'], ['Weekend', 'Weekend'], ['At home', 'At home']];
+const FITDEF = { items: [], wears: [], no: [], day: null, occ: null, week: 'Everyday', wx: null, wxTry: 0, at: null, cal: [], ev: null, evTry: 0, evBad: '', morn: true, cold: 'normal' };
+const FT = () => { if (!S.fit || typeof S.fit !== 'object') S.fit = JSON.parse(JSON.stringify(FITDEF)); for (const k in FITDEF) if (S.fit[k] === undefined || Array.isArray(FITDEF[k]) && !Array.isArray(S.fit[k])) S.fit[k] = JSON.parse(JSON.stringify(FITDEF[k])); return S.fit; };
+let FV = null, FE = null, fitT = 0, fitOpened = 0;      // which page of Outfit is showing, the piece being edited, and the morning timer
+
+// ---- photos: kept beside the settings, in this browser's own store, because they are too big for them ----
+let picDB = null; const PIC = {};
+const picOpen = () => picDB || (picDB = new Promise((ok, no) => { const r = indexedDB.open('birdhouse-outfit', 1); r.onupgradeneeded = () => r.result.createObjectStore('pics'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }).catch(e => { picDB = null; throw e; }));
+const picDo = (mode, f) => picOpen().then(d => new Promise((ok, no) => { const t = d.transaction('pics', mode), q = f(t.objectStore('pics')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }));
+const picURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ok(''); r.readAsDataURL(b); });
+let picsRead = false;
+async function picsLoad() {
+  if (picsRead) return; picsRead = true; let any = false;
+  for (const i of FT().items) if (i.pic && !PIC[i.id]) try { const b = await picDo('readonly', s => s.get(i.id)); if (b) { PIC[i.id] = await picURL(new Blob([b.d], { type: b.t })); any = true; } } catch (e) { }
+  if (any && sheetOpen && (tab === 'fit' || tab === 'today')) drawSheet();
+}
+async function picTake(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = u; await im.decode(); const k = Math.min(1, 560 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    const m = FIT.measure(g.getImageData(0, 0, c.width, c.height)); return { url: c.toDataURL('image/jpeg', .82), colour: m ? m.colour : '' };
+  } finally { URL.revokeObjectURL(u); }
+}
+const picBytes = url => { const s = atob(url.split(',')[1]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return { d: a.buffer, t: 'image/jpeg' }; };
+
+// ---- where, the weather there, and the calendar --------------------------------
+const fitDate = (d = now()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const fitPlace = () => { const a = FT().at, p = place(); return a ? ['Where you are', a[0], a[1]] : p[0] ? p : null; };
+const fitWx = () => { const w = FT().wx, p = fitPlace(); return w && p && w.k === p[1] + ',' + p[2] && w.d === fitDate() ? w : null; };
+let fitBusy = false;
+// Both are asked for at most about once an hour, and only once there are clothes to choose from or the page is open.
+async function fitFetch(force) {
+  const F = FT(), t = Date.now(); if (fitBusy || typeof fetch !== 'function') return; fitBusy = true; let any = false;
+  const jobs = [], p = fitPlace(), w = fitWx();
+  if (p && (force || !(w && Math.abs(t - w.t) < 36e5) && Math.abs(t - F.wxTry) > 3e5)) jobs.push((async () => {
+    F.wxTry = t; const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+p[1]).toFixed(2)}&longitude=${(+p[2]).toFixed(2)}&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=auto&forecast_days=1`, { cache: 'no-store' });
+    if (!r.ok) return; const j = await r.json(), c = j.current, d = j.daily, v = k => d && d[k] && d[k][0]; if (!c || typeof v('apparent_temperature_max') !== 'number') return;
+    FT().wx = { k: p[1] + ',' + p[2], t, d: fitDate(), now: Math.round(c.temperature_2m), nowFeels: Math.round(c.apparent_temperature), code: c.weather_code, hi: Math.round(v('temperature_2m_max')), lo: Math.round(v('temperature_2m_min')), fhi: v('apparent_temperature_max'), flo: v('apparent_temperature_min'), wet: v('precipitation_probability_max') || 0, snow: v('snowfall_sum') || 0, wind: v('wind_speed_10m_max') || 0 }; any = true;
+  })());
+  const e = F.ev, k = F.cal.join('\n');
+  if (F.cal.length && (force || !(e && e.k === k && e.d === fitDate() && Math.abs(t - e.t) < 36e5) && Math.abs(t - F.evTry) > 3e5)) jobs.push((async () => {
+    F.evTry = t; let r; try { r = await fetch('api/calendar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ links: F.cal, tz: TZ || 'America/Toronto', from: fitDate(), days: 2 }), cache: 'no-store' }); } catch (x) { FT().evBad = 'No answer just now. It tries again by itself.'; return; }
+    const N = FT(); if (N.cal.join('\n') !== k) return; any = true;
+    if (!r.ok) { N.evBad = r.status === 400 ? 'That isn\u2019t a calendar link this can read.' : r.status === 502 ? 'The calendar didn\u2019t open. Check that the link is complete and still shared.' : r.status === 404 || r.status === 405 ? 'Calendars work only on the clock\u2019s own website.' : 'No answer just now. It tries again by itself.'; return; }
+    const j = await r.json(); N.ev = { k, t, d: fitDate(), days: j.days || {} }; N.evBad = '';
+  })());
+  await Promise.all(jobs.map(j => j.catch(() => { }))); fitBusy = false;
+  if (any) { save(); fitDay(); if (sheetOpen && (tab === 'fit' && !FV || tab === 'today' && !CD && !TV)) drawSheet(); else if (sheetOpen && tab === 'fit' && FV === 'cal' && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) drawSheet(); }
+}
+const fitEvents = () => { const F = FT(), e = F.ev; return F.cal.length && e && e.k === F.cal.join('\n') && e.days[fitDate()] || []; };
+const KINDS = [['Formal event', /wedding|gala|black tie|ceremony|funeral|graduation|moot/i], ['Date', /date night|anniversary|\bdate with\b/i], ['Active', /gym|workout|yoga|pilates|\brun\b|hockey|soccer|tennis|golf|swim|hike|training session/i], ['Travel', /flight|airport|train to|road trip|\btrip\b/i], ['Party', /party|birthday|drinks|club|concert/i], ['Dinner', /dinner|supper|restaurant|brunch|lunch with/i], ['Work', /interview|meeting|client|presentation|stand-?up|office|\bwork\b|\bshift\b|review|conference|1:1|workshop|call with/i]];
+// What today is for. Something in the evening does not decide what to wear at breakfast.
+function fitOcc() {
+  const F = FT(), d = now(), h = d.getHours(); if (F.occ && F.occ.d === fitDate()) return F.occ.id;
+  const l = fitEvents().filter(e => h >= 15 ? e.at < 0 || e.at > h * 60 - 90 : e.at < 17 * 60); for (const [k, re] of KINDS) if (l.some(e => re.test(e.title))) return k;
+  return [0, 6].includes(d.getDay()) ? 'Weekend' : F.week;
+}
+
+// ---- today's outfit -----------------------------------------------------------
+const fitReady = () => !FIT.missing(FT().items).length;
+function fitCtx(occ) {
+  const F = FT(), w = fitWx(), d = now(); let wx = null;
+  if (w) { const feels = Math.round((w.fhi * 2 + w.flo) / 3), wet = w.snow > .5 ? 'snow' : w.wet >= 40 ? 'rain' : ''; wx = { feels, wet, wind: w.wind, text: `feels like about ${feels}\u00B0${wet ? `, ${wet} likely` : ''}${w.wind >= 35 ? ', windy' : ''}` }; }
+  return FIT.context({ date: fitDate(), occasion: occ, time: d.getHours() < 11 ? 'Morning' : d.getHours() < 17 ? 'Afternoon' : 'Evening', weather: wx, month: (d.getMonth() + (place()[1] < 0 ? 6 : 0)) % 12, items: F.items, wears: F.wears, no: F.no, cold: F.cold });
+}
+// The day's choices are made once and kept, so the outfit does not change each time you look. They are made again only if the
+// day turns out to be for something else, the weather first arrives, or the clothes change.
+function fitDay(again) {
+  const F = FT(); if (!fitReady()) { F.day = null; return null; }
+  const occ = fitOcc(), sig = [fitDate(), occ, fitWx() ? 1 : 0, F.cold, F.items.map(i => [i.id, i.colour, i.away ? 1 : 0].join('.')).join()].join('|');
+  if (F.day && F.day.sig === sig && !again) return F.day; if (F.day && F.day.worn && F.day.d === fitDate() && !again) return F.day;
+  const avoid = again && F.day ? F.day.list.map(o => o.key) : []; let l = FIT.local(fitCtx(occ), 4, avoid); if (!l.length && avoid.length) l = FIT.local(fitCtx(occ), 4, []);
+  F.day = { sig, d: fitDate(), occ, at: 0, list: l.map(o => ({ items: o.items, key: o.key, name: o.name, why: o.why, wx: o.weatherNote, occ: o.occasionNote, tips: o.tips })), worn: false }; return F.day;
+}
+const fitItem = id => FT().items.find(i => i.id === id);
+const fitArt = i => PIC[i.id] || FIT.draw(i).thumb;
+function fitBoard(ids) {
+  const l = ids.map(fitItem).filter(Boolean), r = i => PIC[i.id] ? .8 : FIT.draw(i).ratio;
+  return `<div class="fboard" role="img" aria-label="${esc(l.map(i => i.colour + ' ' + i.name.toLowerCase()).join(', '))}">${FIT.arrange(l, r).map(p => { const i = l.find(q => q.id === p.id); return `<img class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}" alt="" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;width:${p.w.toFixed(1)}%">`; }).join('')}</div>`;
+}
+const fitTime = m => m < 0 ? 'All day' : fmt(m / 60 | 0, m % 60);
+function fitFacts() {
+  const F = FT(), w = fitWx(), p = fitPlace(), ev = fitEvents();
+  return `<div class="card">` + (w ? `<div class="row"><span>${w.now}\u00B0 and ${WXNOW[wxKind(w.code)]}<small>${esc(p[0])}. High ${w.hi}\u00B0, low ${w.lo}\u00B0${w.snow > .5 ? ', snow expected' : w.wet >= 30 ? `, ${Math.round(w.wet)}% chance of rain` : ''}.</small></span><button class="btn soft" data-act="fit,go,wx">Change</button></div>`
+      : `<div class="row"><span>Weather<small>${p ? 'Not in yet. Until it is, this goes by the season.' : 'Choose where you are to dress for the weather.'}</small></span><button class="btn soft" data-act="fit,go,wx">${p ? 'Check' : 'Choose'}</button></div>`)
+    + (F.cal.length ? `<div class="row"><span>${ev.length ? ev.slice(0, 5).map(e => `<span class="fev"><b>${esc(fitTime(e.at))}</b> ${esc(e.title)}</span>`).join('') : F.evBad ? `Calendar<small>${esc(F.evBad)}</small>` : F.ev ? 'Nothing on your calendar today' : 'Reading your calendar\u2026'}</span><button class="btn soft" data-act="fit,go,cal">Change</button></div>`
+      : `<div class="row"><span>Calendar<small>Dress for what is on today.</small></span><button class="btn go" data-act="fit,go,cal">Add</button></div>`) + '</div>';
+}
+function tabFit() {
+  const F = FT(); picsLoad();
+  if (FV === 'add') return fitAdd(); if (FV === 'piece' && FE) return fitEdit(); if (FV === 'mine') return fitMine(); if (FV === 'cal') return fitCal(); if (FV === 'wx') return fitWhere();
+  setTimeout(fitFetch, 0); const miss = FIT.missing(F.items);
+  if (miss.length) return `<div class="card fintro">${fitBoardDemo()}<div class="row col"><b>${F.items.length ? `Add ${miss.join(' and ')}` : 'What should I wear today?'}</b><small>${F.items.length ? 'Then your outfits can start.' : 'Add a few of your clothes. Each morning this picks an outfit from them, for the weather and for what is on your calendar.'}</small></div></div><div class="acts"><button class="btn go" data-act="fit,go,add">Add clothes</button>${F.items.length ? `<button class="btn" data-act="fit,go,mine">Your clothes (${F.items.length})</button>` : ''}</div>` + fitFacts() + fitNote();
+  const D = fitDay(), o = D && D.list[D.at % Math.max(1, D.list.length)]; if (!o) return `<div class="card"><div class="row"><span>No outfit fits today<small>Put some clothes back in, or add a few more.</small></span></div></div><div class="acts"><button class="btn go" data-act="fit,go,add">Add clothes</button><button class="btn" data-act="fit,go,mine">Your clothes (${F.items.length})</button></div>`;
+  return `<div class="fday"><div>${fitBoard(o.items)}</div><div><div class="card"><div class="row col"><b class="ftitle">${esc(o.name)}</b><small>${esc(o.why)} ${esc(o.wx)} ${esc(o.occ)}</small>${o.tips.map(t => `<small>${esc(t)}</small>`).join('')}</div></div>`
+    + `<div class="acts"><button class="btn go" data-act="fit,wear"${D.worn ? ' disabled' : ''}>${D.worn ? 'Wearing this today' : 'Wear this'}</button>${D.worn ? '<button class="btn" data-act="fit,unwear">Undo</button>' : `<button class="btn" data-act="fit,next">Another</button><button class="btn" data-act="fit,no">Not for me</button>`}</div></div></div>`
+    + fitFacts()
+    + group('Today is for', `<div class="strip">${OCCS.map(([id, n]) => `<button class="btn soft fchip" data-act="fit,occ,${id}" aria-pressed="${D.occ === id}">${n}</button>`).join('')}</div>`, F.occ && F.occ.d === fitDate() ? 'You chose this for today.' : fitEvents().length ? 'Chosen from your calendar. Tap to change it for today.' : 'Tap to change it for today.')
+    + `<div class="acts"><button class="btn" data-act="fit,go,add">Add clothes</button><button class="btn" data-act="fit,go,mine">Your clothes (${F.items.length})</button></div>`
+    + group('How it works', sw('fit.morn', 'Show it after my alarm', 'When you stop an alarm before noon.') + segRow('Weekdays are mostly', 'fit.week', [['Everyday', 'Everyday'], ['Work', 'Work']]) + segRow('You feel the cold', 'fit.cold', [['cold', 'Easily'], ['normal', 'Average'], ['warm', 'Rarely']])) + fitNote();
+}
+const fitNote = () => '<p class="hint">Worked out on this device from colour, warmth and how dressy the day is. No AI is used. Your clothes and photos stay here.</p>';
+const fitBoardDemo = () => { const L = [['Wool coat', 'Camel'], ['Sweater', 'Navy'], ['Jeans', 'Denim blue'], ['Chelsea boots', 'Dark brown']].map(([n, c], k) => ({ ...PIECE[n], id: 'x' + k, colour: c })); return `<div class="fboard demo" aria-hidden="true">${FIT.arrange(L, i => FIT.draw(i).ratio).map(p => `<img src="${esc(FIT.draw(L.find(q => q.id === p.id)).thumb)}" alt="" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;width:${p.w.toFixed(1)}%">`).join('')}</div>`; };
+const fitBack = (to = '') => `<div class="acts"><button class="btn" data-act="fit,go,${to}">Back</button></div>`;
+function fitAdd() {
+  return '<p class="hint ftop">Pick what it is, then its colour.</p>' + PIECES.map(([h, l]) => `<div class="h">${h}</div><div class="card"><div class="fgrid">${l.map(([n]) => `<button class="pick" data-act="fit,new,${n}"><i class="fart"><img alt="" src="${esc(FIT.draw({ ...PIECE[n], colour: 'Taupe' }).thumb)}"></i>${n}</button>`).join('')}</div></div>`).join('') + fitBack();
+}
+function fitEdit() {
+  const e = FE, C = FIT.COLOURS;
+  return `<div class="card"><div class="fone"><img alt="" src="${esc(e.url || FIT.draw(e).thumb)}" class="${e.url ? 'ph' : ''}"></div><div class="row"><b>${esc(e.name)}</b><span class="fcol">${esc(e.colour)}</span></div></div>`
+    + `<div class="h">Colour</div><div class="card"><div class="dots">${C.map(c => `<button class="dot" style="--c:${c.hex}" data-act="fit,col,${c.name}" aria-pressed="${c.name === e.colour}" aria-label="${c.name}"></button>`).join('')}</div></div>`
+    + `<div class="card"><div class="row col"><span>Pattern</span><div class="seg">${['Plain', 'Striped', 'Checked', 'Floral'].map(p => `<button data-act="fit,pat,${p}" aria-pressed="${(e.pattern || 'Plain') === p}">${p}</button>`).join('')}</div></div>`
+    + `<div class="row"><span>Photo<small>${e.url ? 'Kept on this device.' : 'If you like. Its colour is read from the middle of the picture.'}</small></span>${e.url ? '<button class="btn soft" data-act="fit,nopic">Remove</button>' : '<label class="btn soft fpick">Add<input type="file" id="fit-pic" accept="image/*"></label>'}</div>`
+    + (e.id ? `<div class="row"><span>In the wash<small>Left out until you turn this off.</small></span><button class="sw" role="switch" aria-checked="${!!e.away}" data-act="fit,away" aria-label="In the wash"></button></div>` : '') + '</div>'
+    + `<div class="acts"><button class="btn go" data-act="fit,save">${e.id ? 'Save' : 'Add it'}</button>${e.id ? '<button class="btn bad" data-act="fit,del">Delete</button>' : ''}<button class="btn" data-act="fit,go,${e.id ? 'mine' : 'add'}">Cancel</button></div>`;
+}
+function fitMine() {
+  const l = FT().items; return `<div class="card">${l.length ? `<div class="fgrid">${l.map(i => `<button class="pick${i.away ? ' faway' : ''}" data-act="fit,edit,${i.id}"><i class="fart"><img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}"></i>${esc(i.colour)} ${esc(i.name.toLowerCase())}${i.away ? ' (wash)' : ''}</button>`).join('')}</div>` : '<div class="row"><span>Nothing here yet</span></div>'}</div><div class="acts"><button class="btn go" data-act="fit,go,add">Add clothes</button><button class="btn" data-act="fit,go,">Back</button></div>`;
+}
+function fitCal() {
+  const F = FT(), n = F.cal.length, ev = fitEvents();
+  return (n ? `<div class="card"><div class="row"><span>${F.evBad ? 'Not working yet' : F.ev && F.ev.k === F.cal.join('\n') ? 'Calendar added' : 'Reading your calendar\u2026'}<small>${esc(F.evBad || (ev.length ? `${plural(ev.length, 'thing')} on today.` : F.ev ? 'Nothing on today.' : ''))}</small></span><button class="btn soft" data-act="fit,recal">Check again</button><button class="btn bad" data-act="fit,uncal">Remove</button></div></div>` : '')
+    + `<div class="card"><div class="row col"><label for="fit-cal">${n ? 'Use a different link' : 'Your calendar\u2019s link'}</label><textarea id="fit-cal" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here"></textarea><div class="acts in"><button class="btn go" data-act="fit,cal">${n ? 'Replace' : 'Add calendar'}</button></div></div></div>`
+    + '<div class="h">Google Calendar</div><div class="card"><ol class="fhow"><li>Open <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener">Google Calendar settings</a> on a computer. On a phone, ask the browser for the desktop website.</li><li>On the left, choose your calendar\u2019s name.</li><li>Scroll to \u201CSecret address in iCal format\u201D and copy it.</li><li>Paste it above.</li></ol></div>'
+    + '<div class="h">iPhone or iCloud calendar</div><div class="card"><ol class="fhow"><li>In the Calendar app, tap Calendars, then \u24D8 beside your calendar.</li><li>Turn on Public Calendar, then tap Share Link and copy it.</li><li>Paste it above.</li></ol><p class="fsmall">Anyone who has that link can see that calendar.</p></div>'
+    + '<p class="hint">The link is kept on this device. To read it, the clock sends it to its own website, which opens the calendar and sends back today\u2019s titles and times, and keeps nothing. It is only read, never changed. Paste more than one link to use more than one calendar.</p>' + fitBack();
+}
+function fitWhere() {
+  const F = FT(), c = place()[0], w = fitWx();
+  return `<div class="card">${F.at ? '<div class="row"><span>Using where you are</span><button class="btn soft" data-act="fit,unhere">Use a city</button></div>' : stp('City', esc(c || 'None'), 'data-act="fit,city,-1"', 'data-act="fit,city,1"')}<div class="row"><span>${w ? `${w.now}\u00B0, feels like ${w.nowFeels}\u00B0` : 'No weather yet'}<small>${w ? `High ${w.hi}\u00B0, low ${w.lo}\u00B0` : 'It needs a signal.'}</small></span><button class="btn soft" data-act="fit,rewx">Check again</button></div></div><div class="acts">${F.at || !navigator.geolocation ? '' : '<button class="btn go" data-act="fit,here">Use where I am</button>'}<button class="btn" data-act="fit,go,">Back</button></div><p class="hint">The clock asks open-meteo.com for the weather near there. Where you are is rounded to about a kilometre, and nothing else is sent. The city is also the one the window\u2019s sky follows.</p>`;
+}
+// The small card on Today, once there is an outfit to show.
+function fitCard() {
+  if (!fitReady()) return ''; const D = fitDay(), o = D && D.list[D.at % Math.max(1, D.list.length)]; if (!o) return ''; picsLoad(); setTimeout(fitFetch, 0);
+  return `<div class="card"><div class="row"><span>Today\u2019s outfit<small>${esc(o.name)}</small></span><span class="fmini">${o.items.map(fitItem).filter(Boolean).slice(0, 4).map(i => `<img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}">`).join('')}</span><button class="btn go" data-act="fit,see">See it</button></div></div>`;
+}
+// What the Outfit buttons do. False leaves the sheet as it is; null is somebody else's button.
+function fitAct(name, x, y) {
+  if (name !== 'fit') return null; const F = FT(), D = F.day;
+  if (x === 'go') { FV = y || null; FE = null; if (!FV) setTimeout(fitFetch, 0); }
+  else if (x === 'see') { tab = 'fit'; FV = null; }
+  else if (x === 'new') { $('toast').hidden = true; FE = { ...PIECE[y], id: 0, colour: /Jeans|Denim/.test(y) ? 'Denim blue' : 'Black', pattern: 'Plain' }; FV = 'piece'; }
+  else if (x === 'edit') { const i = fitItem(y); if (!i) return false; FE = { ...i, url: PIC[i.id] || '' }; FV = 'piece'; }
+  else if (x === 'col' && FE) FE.colour = y;
+  else if (x === 'pat' && FE) FE.pattern = y;
+  else if (x === 'away' && FE) FE.away = !FE.away;
+  else if (x === 'nopic' && FE) { FE.url = ''; FE.fresh = false; }
+  else if (x === 'save' && FE) {
+    const { url, fresh, ...i } = FE, add = !i.id; if (add) i.id = 'c' + Date.now().toString(36); const had = i.pic; i.pic = !!url;
+    if (url) { PIC[i.id] = url; if (fresh) picDo('readwrite', s => s.put(picBytes(url), i.id)).catch(() => toast('The photo couldn\u2019t be kept on this device.')); } else { delete PIC[i.id]; if (had) picDo('readwrite', s => s.delete(i.id)).catch(() => { }); }
+    if (add) F.items.push(i); else F.items = F.items.map(q => q.id === i.id ? i : q);
+    const m = FIT.missing(F.items); toast(`${i.colour} ${i.name.toLowerCase()} ${add ? 'added' : 'saved'}.${add && m.length ? ` Next, add ${m[0]}.` : ''}`); FE = null; FV = add ? 'add' : 'mine';
+  }
+  else if (x === 'del' && FE) { const id = FE.id, it = fitItem(id), url = PIC[id]; F.items = F.items.filter(q => q.id !== id); FE = null; FV = 'mine'; toast('Deleted.', 'Undo', () => { FT().items.push(it); save(); if (sheetOpen && tab === 'fit') drawSheet(); if (url) picDo('readwrite', s => s.put(picBytes(url), id)).catch(() => { }); }); if (url) picDo('readwrite', s => s.delete(id)).catch(() => { }); }
+  else if (x === 'next' && D) { if (D.at + 1 < D.list.length) D.at++; else fitDay(true); }
+  else if (x === 'no' && D) { const o = D.list[D.at]; if (o) { F.no = [...F.no, o.key].slice(-120); D.list.splice(D.at, 1); if (D.at >= D.list.length) D.at = 0; if (!D.list.length) fitDay(true); toast('You won\u2019t see that one again.', 'Undo', () => { const G = FT(); G.no = G.no.filter(k => k !== o.key); if (G.day) { G.day.list.unshift(o); G.day.at = 0; } save(); if (sheetOpen && tab === 'fit') drawSheet(); }); } }
+  else if (x === 'wear' && D) { const o = D.list[D.at]; if (o) { F.wears = [...F.wears.filter(w => w.date !== fitDate()), { date: fitDate(), items: o.items }].slice(-120); D.worn = true; } }
+  else if (x === 'unwear' && D) { F.wears = F.wears.filter(w => w.date !== fitDate()); D.worn = false; }
+  else if (x === 'occ') { F.occ = { d: fitDate(), id: y }; if (D) D.worn = false; }
+  else if (x === 'city') { action(['city', y]); F.wxTry = 0; setTimeout(fitFetch, 600); }
+  else if (x === 'rewx' || x === 'recal') { fitFetch(true); return false; }
+  else if (x === 'unhere') { F.at = null; F.wxTry = 0; setTimeout(fitFetch, 0); }
+  else if (x === 'here') { navigator.geolocation.getCurrentPosition(p => { const G = FT(); G.at = [+p.coords.latitude.toFixed(2), +p.coords.longitude.toFixed(2)]; G.wxTry = 0; save(); fitFetch(true); if (sheetOpen && tab === 'fit') drawSheet(); }, () => toast('This device didn\u2019t say where it is. Choose a city instead.'), { maximumAge: 36e5, timeout: 15000 }); return false; }
+  else if (x === 'cal') { const el = $('fit-cal'), l = (el ? el.value : '').split(/\s+/).filter(Boolean).slice(0, 5); if (!l.length || !l.every(u => /^(https|webcals?):\/\/\S+/i.test(u))) { toast('Paste the whole link. It starts with https or webcal.'); return false; } F.cal = l; F.ev = null; F.evBad = ''; F.evTry = 0; if (el) el.blur(); setTimeout(() => fitFetch(true), 0); }
+  else if (x === 'uncal') { F.cal = []; F.ev = null; F.evBad = ''; }
+}
+sheet.addEventListener('change', async e => {
+  if (e.target.id !== 'fit-pic' || !e.target.files[0] || !FE) return; const me = FE;
+  try { const p = await picTake(e.target.files[0]); if (FE !== me) return; me.url = p.url; me.fresh = true; if (p.colour) me.colour = p.colour; drawSheet(); } catch (x) { toast('That picture couldn\u2019t be opened. Try another.'); }
+});
+// Clothes, calendar and photos go when the clock is wiped or wrapped for someone else.
+function fitWipe() { S.fit = JSON.parse(JSON.stringify(FITDEF)); for (const k in PIC) delete PIC[k]; picDo('readwrite', s => s.clear()).catch(() => { }); }
+// After a morning alarm is stopped, once your friend has said good morning. If nobody touches it, the clock comes back.
+function fitMorning(due) {
+  clearTimeout(fitT); const h = new Date(due).getHours(); if (h < 3 || h >= 12 || !fitReady()) return; fitFetch(); if (!FT().morn) return;
+  fitT = setTimeout(() => { if (ringing || sheetOpen || gone || PG || S.focus) return; const was = own; openSheet('fit'); own = was; fitOpened = awake = Date.now(); const at = fitOpened; fitT = setTimeout(() => { if (sheetOpen && tab === 'fit' && awake <= at) closeSheet(); }, 12e5); }, 2600);
+}
+DRAW.fit = tabFit;
+
 // ---- drawing and opening ----------------------------------------------------------
 function drawSheet() {
-  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV, same = body.dataset.tab === key;
+  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : ''), same = body.dataset.tab === key;
   const keep = same ? [body.scrollTop, [...body.querySelectorAll('.strip')].map(s => s.scrollLeft)] : null;
   sheet.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   body.dataset.tab = key; body.innerHTML = DRAW[tab]();
@@ -3017,16 +3489,17 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; PG = null; GSAY = ''; sheetOpen = true; hush();
+  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
-function closeSheet() { if (!sheetOpen) return; sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; PG = null; GSAY = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
+function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
 
 // ---- what the buttons do ------------------------------------------------------------
 function action(a) {
   const [name, x, y] = a, t = Date.now(), al = S.alarms.find(q => q.id === +x);
   const td = todayAct(name, x, y); if (td !== null) return td;
+  const fa = fitAct(name, x, y); if (fa !== null) return fa;
   if (sleepAct(name, x, y)) return;
   if (name === 'new') ED = { id: 0, h: 7, m: 30, days: [], label: 'Good morning', sound: 'sunrise', on: true };
   else if (name === 'edit') { if (al) ED = { ...al, days: [...al.days] }; }
@@ -3073,18 +3546,18 @@ function action(a) {
     setTimeout(() => { if (sheetOpen) drawSheet(); }, 500); return false;
   }
   else if (name === 'egg' || name === 'wrap') {
-    toast(name === 'egg' ? 'Start again with a surprise egg?' : 'Put your friend back in its egg?', 'Yes', () => { Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
+    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') fitWipe(); Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
       if (S.post.wait) S.post.seal.unshift(S.post.wait); Object.assign(S.post, { wait: null, day: 0, kept: [] }); noteHide(); mailShow(); save(); closeSheet(); showEgg(); }); return false;
   }
   else if (name === 'reset') {
-    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
+    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); fitWipe(); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
   }
 }
 sheet.addEventListener('click', e => {
   if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; PG = null; GSAY = ''; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; PG = null; GSAY = ''; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
