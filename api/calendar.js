@@ -1,4 +1,4 @@
-// Birdhouse Clock: reads one day or a few of a calendar, for the Outfit page.
+// Birdhouse Clock: reads a day, a week or the six weeks of a month's page from a calendar, for the Outfit and Calendar pages.
 // A web page may not read Google's or Apple's calendar files itself, so the clock hands this the calendar's private link and
 // gets back only titles and times. Nothing is kept or written down here. Only calendar files at the services below are opened.
 const OK = [
@@ -91,10 +91,10 @@ function* repeats(s, r, until) {
 // What happens on each of a few days, as seen in the person's own time zone.
 function agenda(text, tz, from, days) {
   tz = zone(tz, zone('UTC')); const f = when(from.replace(/-/g, ''), {}, tz); if (!f) return {};
-  const lo = f.w, hi = lo + days * DAY, out = {}, evs = read(text, tz), moved = new Set(evs.filter(e => e.rid && Math.abs(e.rid.w - lo) < 40 * DAY).map(e => e.uid + '|' + abs(e.rid)));
+  const lo = f.w, hi = lo + days * DAY, out = {}, evs = read(text, tz), moved = new Set(evs.filter(e => e.rid && Math.abs(e.rid.w - lo) < (days + 40) * DAY).map(e => e.uid + '|' + abs(e.rid)));
   const put = (e, w) => {
     const s = { ...e.start, w }, len = e.end ? Math.max(0, abs(e.end) - abs(e.start)) : e.dur || (s.all ? DAY : 0), a = s.all ? w : wall(real(w, s.z), tz), b = s.all ? w + Math.max(DAY, len) : a + len;
-    for (let d = lo; d < hi; d += DAY) if (a < d + DAY && (b > d || a >= d)) (out[new Date(d).toISOString().slice(0, 10)] ||= []).push({ title: (e.title || 'Busy').slice(0, 80), at: s.all || a < d ? -1 : Math.round((a - d) / 6e4) });        // minutes after midnight; -1 for all day
+    for (let d = lo; d < hi; d += DAY) if (a < d + DAY && (b > d || a >= d) && !(!s.all && a < d && b <= d + 6 * 36e5)) (out[new Date(d).toISOString().slice(0, 10)] ||= []).push({ title: (e.title || 'Busy').slice(0, 80), at: s.all || a < d ? -1 : Math.round((a - d) / 6e4) });        // minutes after midnight; -1 for all day. An evening that ends by six the next morning belongs to the day it began on, and is not listed again.
   };
   for (const e of evs) {
     if (e.off) continue;
@@ -114,12 +114,12 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return no(405, 'post');
   if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return no(403, 'origin');
   let b = null; try { b = req.body; if (typeof b === 'string') b = JSON.parse(b); } catch (e) { } if (!b || typeof b !== 'object') return no(400, 'body');
-  const links = Array.isArray(b.links) ? b.links.slice(0, 5).map(allowed) : [], days = Math.min(7, Math.max(1, b.days | 0));
+  const links = Array.isArray(b.links) ? b.links.slice(0, 5).map(allowed) : [], days = Math.min(45, Math.max(1, b.days | 0));      // the Outfit page asks for two days, the Calendar page for the six weeks of a month
   if (!links.length || links.includes(null)) return no(400, 'link'); if (!/^\d{4}-\d\d-\d\d$/.test(b.from) || typeof b.tz !== 'string') return no(400, 'body');
   try {
     const all = await Promise.all(links.map(async u => agenda(await get(u), b.tz, b.from, days))), sum = {};
     for (const a of all) for (const k in a) sum[k] = (sum[k] || []).concat(a[k]).sort((x, y) => x.at - y.at).slice(0, 20);
-    res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ days: sum }));
+    res.statusCode = 200; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ days: sum, n: days }));      // n: how many days this answer covers, so the page knows which days have been read
   } catch (e) { no(502, 'read'); }
 };
 module.exports.agenda = agenda; module.exports.allowed = allowed;

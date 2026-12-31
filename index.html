@@ -658,6 +658,58 @@ html.app body{touch-action:pan-x pan-y}
 #arc.near .arc-chal{padding:calc(var(--u)*1.5) calc(var(--u)*2.4);margin-bottom:calc(var(--u)*1.6)}
 #arc.near .arc-key{width:calc(var(--u)*8.8);height:calc(var(--u)*8.8)}#arc.near .arc-deck{gap:calc(var(--u)*1.3)}#arc.near .arc-lv{display:none}#arc.near .arc-coin{margin-right:auto}
 #arc.near .arc-tros{grid-template-columns:repeat(3,minmax(0,1fr))}#arc.near .arc-plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---- Calendar: a month, a week or a list of what is coming ---- */
+.chead{display:flex;align-items:center;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*2.4)}
+.ctitle{flex:1;min-width:0;margin:0;padding-left:calc(var(--u)*1.2);font-family:Fraunces,Georgia,serif;font-size:calc(var(--u)*6.6);font-weight:600;letter-spacing:-.01em;line-height:1.1;text-align:center}
+.chead .btn{min-height:calc(var(--u)*10.4)}.chead .btn.sq{width:calc(var(--u)*10.4)}.chead .ctoday{padding:0 calc(var(--u)*3.2)}
+.cseg{margin-bottom:calc(var(--u)*3)}
+.cmon{padding:calc(var(--u)*2.6) calc(var(--u)*1.4) calc(var(--u)*1.6)}
+.cwd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:calc(var(--u)*2.9);font-weight:600;color:var(--mute);margin-bottom:calc(var(--u)*1)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:calc(var(--u)*.5)}
+.cd{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.9);height:calc(var(--u)*12.2);padding-top:calc(var(--u)*1.1);border-radius:calc(var(--u)*3.2)}
+.cd b,.cs b,.cwday b{display:grid;place-items:center;width:calc(var(--u)*7.6);height:calc(var(--u)*7.6);border-radius:50%;font-size:calc(var(--u)*4.1);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.cd.out b{color:var(--mute);font-weight:500;opacity:.6}
+.cd.sel{background:var(--well)}
+.cd.sel b{box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--text)}
+.cd.today b,.cs.today b,.cwrow.today .cwday b{background:var(--fav);color:#fff;opacity:1;box-shadow:none}
+.cd.today.sel b{box-shadow:0 0 0 calc(var(--u)*.5) var(--well),0 0 0 calc(var(--u)*1) var(--fav)}
+.cbars{display:flex;justify-content:center;gap:calc(var(--u)*.6);height:calc(var(--u)*1)}
+.cbars s{width:calc(var(--u)*2.3);height:calc(var(--u)*1);border-radius:99px;background:var(--c)}
+.cheart{fill:#F0567A;flex:none;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6)}
+.cd .cheart,.cs .cheart{position:absolute;top:calc(var(--u)*.4);right:calc(var(--u)*.7);width:calc(var(--u)*2.7);height:calc(var(--u)*2.7)}
+.cdot{flex:none;align-self:center;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:var(--c)}
+.cdot.cbig{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6)}
+/* a week, day by day */
+.cwrow{display:flex;align-items:flex-start;gap:calc(var(--u)*3);width:100%;text-align:left;padding:calc(var(--u)*2) calc(var(--u)*3);border-top:1px solid var(--line)}
+.cwrow:first-child{border-top:0}.cwrow.sel{background:var(--well)}
+.cwday{flex:none;display:grid;justify-items:center;gap:calc(var(--u)*.3);width:calc(var(--u)*9)}
+.cwday small,.cs small{margin:0;font-size:calc(var(--u)*2.9);font-weight:600;color:var(--mute);line-height:1.2}
+.cwrow.sel:not(.today) .cwday b{box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--text)}
+.cwev{flex:1;min-width:0;display:grid;gap:calc(var(--u)*.9);padding-top:calc(var(--u)*1)}
+.cev{display:flex;align-items:baseline;gap:calc(var(--u)*1.5);min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.cev b{flex:none;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cev .cdot{align-self:center}.cev .cheart{align-self:center}
+.cev.cnone,.cev.cmore{color:var(--mute)}
+/* the day that is picked */
+.cday .row:first-child b{font-size:calc(var(--u)*4.9);font-weight:700;letter-spacing:-.015em;flex:1}
+.caway{flex:none;color:var(--mute);font-size:calc(var(--u)*3.3);font-weight:600}
+.h .caway{font-weight:500;margin-left:.5em}
+.crow>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ctime{flex:none;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfit{flex-wrap:wrap}.cfit>span:first-child{flex:1 1 calc(var(--u)*30)}.cfit .fmini{flex:none}
+.csrc{display:inline-flex;align-items:center;gap:calc(var(--u)*1.3);margin-right:calc(var(--u)*2.8);font-weight:600}
+/* the week ahead, on Today */
+.cstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:calc(var(--u)*1.6) calc(var(--u)*1.2) calc(var(--u)*1.2)}
+.cs{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*.8) 0 calc(var(--u)*1.2);border-radius:calc(var(--u)*3.2)}
+/* a screen that is not tall: the days are a size smaller, so the month and the day picked can be seen together */
+@media (min-aspect-ratio:3/4){.cd{height:calc(var(--u)*9.6);gap:calc(var(--u)*.6);padding-top:calc(var(--u)*.7)}.cd b{width:calc(var(--u)*6.6);height:calc(var(--u)*6.6);font-size:calc(var(--u)*3.8)}}
+/* a wide screen: the month on the left, the day on the right. (A square one is too narrow for two: its letters are large.) */
+@media (min-aspect-ratio:13/10){
+.cal-month,.cal-week{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:calc(var(--u)*3);align-items:start}
+.cal-month>.chead,.cal-month>.cseg,.cal-month>.cmain,.cal-week>.chead,.cal-week>.cseg,.cal-week>.cmain{grid-column:1}
+.cal-month>.cside,.cal-week>.cside{grid-column:2;grid-row:1/4}
+.cd{height:calc(var(--u)*8.3)}.cd b{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);font-size:calc(var(--u)*3.5)}.ctitle{font-size:calc(var(--u)*5.6)}
+}
 
 </style></head><body>
 <i id="probe"></i>
@@ -1133,8 +1185,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 16;
-const BUILT = 1798740458493;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 17;
+const BUILT = 1798757554500;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -1183,7 +1235,7 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, games: {}, hearts: true, rest: 0,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, games: {}, hearts: true, rest: 0,
   arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
   grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, jar: { day: 0, n: 2 },      // its life: days together, what was done, a keepsake per heart, firsts, today's wish, today's treats
  
@@ -1947,7 +1999,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, tip14: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -2331,7 +2383,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2402,7 +2454,7 @@ function tabToday() {
   if (TV === 'write') return writePage();
   if (TV === 'kept' && S.post.kept.length) return keptPage();
   const w = S.post.wait;
-  return todayTop() + fitCard() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
+  return todayTop() + calStrip() + fitCard() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
 }
 async function giftShare() {
   const n = draftNotes().length; if (!n) return toast('Write a note or two first.');
@@ -3649,14 +3701,14 @@ AG.quick = {
 // SHEET: alarms, and everything that can be changed.
 // ============================================================================
 const sheet = $('sheet');
-const TABS = [['today', 'Today'], ['fit', 'Outfit'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
+const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['fit', 'Outfit'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
 let tab = 'pet', own = 'pet', ED = null, CLK = '', volT = 0;
 // The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
 // last used there: a visit to Today or Alarms in between does not move it.
-const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit') own = k; return k; };
+const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit' && k !== 'cal') own = k; return k; };
 
 // ---- the parts every tab is built from -----------------------------------------
 const getp = k => k.split('.').reduce((o, p) => o[p], S);
@@ -4263,10 +4315,225 @@ function fitMorning(due) {
   fitT = setTimeout(() => { if (ringing || sheetOpen || gone || arcOn || S.focus) return; const was = own; openSheet('fit'); own = was; fitOpened = awake = Date.now(); const at = fitOpened; fitT = setTimeout(() => { if (sheetOpen && tab === 'fit' && awake <= at) closeSheet(); }, 12e5); }, 2600);
 }
 DRAW.fit = tabFit;
+// ============================================================================
+// CALENDAR: a month, a week, or a list of what is coming. It shows the calendars she already keeps (Google, iCloud or
+// Outlook, by the same private links the Outfit page uses), her days to look forward to, and, for the day she picks,
+// an outfit from her own clothes for what that day holds. It only reads: nothing here can change a calendar.
+// What it has read is kept on the device, so the page still shows it with no signal.
+// ============================================================================
+const CALDEF = { v: 'month', names: {}, ev: null, bad: {} };
+const CALKEY = /^\d{4}-\d\d-\d\d$/;
+const calEvOk = e => !!e && typeof e === 'object' && typeof e.k === 'string' && CALKEY.test(e.lo) && CALKEY.test(e.hi) && Array.isArray(e.by) && e.by.every(o => o && typeof o === 'object' && !Array.isArray(o));
+const CT = () => {
+  if (!S.cal || typeof S.cal !== 'object' || Array.isArray(S.cal)) S.cal = JSON.parse(JSON.stringify(CALDEF)); const C = S.cal;
+  if (!['month', 'week', 'list'].includes(C.v)) C.v = 'month'; for (const k of ['names', 'bad']) if (!C[k] || typeof C[k] !== 'object' || Array.isArray(C[k])) C[k] = {};
+  if (!calEvOk(C.ev)) C.ev = null; return C;
+};
+let CV = '', CSEL = '', CM = null, CSVC = 'google', calBusy = false, calAsk = 0, calAskLo = '';      // the page of Calendar showing, the day picked, the month on the page, and whose steps show when adding
 
+// ---- days -------------------------------------------------------------------
+const CWD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], CWDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const CMON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const cKey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const cOf = k => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(k || ''); if (!m) return null; const d = new Date(+m[1], m[2] - 1, +m[3]); return cKey(d) === k ? d : null; };
+const cAdd = (k, n) => { const d = cOf(k); return cKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); };
+const cGap = (a, b) => Math.round((Date.UTC(cOf(b).getFullYear(), cOf(b).getMonth(), cOf(b).getDate()) - Date.UTC(cOf(a).getFullYear(), cOf(a).getMonth(), cOf(a).getDate())) / 864e5);      // whole days from a to b
+const calMonthOf = k => { const d = cOf(k); return [d.getFullYear(), d.getMonth()]; };
+// The six weeks a month's page can show, from the Sunday on or before the first.
+const calGrid = ([y, m]) => { const f = new Date(y, m, 1); return Array.from({ length: 42 }, (_, i) => cKey(new Date(y, m, 1 - f.getDay() + i))); };
+const calWeek = k => { const d = cOf(k); return Array.from({ length: 7 }, (_, i) => cKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay() + i))); };
+const calSel = () => CSEL && cOf(CSEL) ? CSEL : fitDate();
+const calLong = k => { const d = cOf(k); return `${CWDL[d.getDay()]}, ${CMON[d.getMonth()]} ${d.getDate()}`; };
+const calAway = k => { const n = cGap(fitDate(), k); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n > 0 ? `In ${n} days` : `${-n} days ago`; };
+
+// ---- her calendars -----------------------------------------------------------
+const CALCOL = ['#2D6CDF', '#12A594', '#F2792A', '#8B5CF6', '#EC5E95'];
+const CALSVC = [['google', 'Google', /^calendar\.google\.com$/i], ['apple', 'iCloud', /\.icloud\.com(\.cn)?$/i], ['outlook', 'Outlook', /^outlook\.(live|office|office365)\.com$/i]];
+// The same three services, and the same shapes of link, as the reader on the website (api/calendar.js) will open.
+const CALOK = [[/^calendar\.google\.com$/, /^\/calendar\/ical\/.+\.ics$/], [/^p\d+-(caldav|calendars|calendarws)\.icloud\.com(\.cn)?$/, /^\/(published|ca\/subscribe)\//], [/^outlook\.(live|office|office365)\.com$/, /^\/owa\/calendar\/.+\.ics$/]];
+const calURL = s => { try { return new URL(String(s).trim().replace(/^webcals?:/i, 'https:')); } catch (e) { return null; } };
+const calAllowed = s => { const u = calURL(s); return !!u && u.protocol === 'https:' && !u.port && !u.username && CALOK.some(([h, p]) => h.test(u.hostname) && p.test(u.pathname)); };
+const calSvc = s => { const u = calURL(s); return (u && CALSVC.find(q => q[2].test(u.hostname)) || ['', 'Calendar'])[1]; };
+const calName = (u, i) => { const n = CT().names[u]; if (typeof n === 'string' && n.trim()) return n.trim().slice(0, 24); const s = calSvc(u), same = FT().cal.filter((q, j) => j < i && calSvc(q) === s && !CT().names[q]).length; return s + (same ? ' ' + (same + 1) : ''); };
+const calKept = () => { const e = CT().ev; return e && e.k === FT().cal.join('\n') ? e : null; };
+// What her calendars hold on a day: all-day things first, then by time.
+function calEvents(k) {
+  const e = calKept(), out = []; if (!e) return out;
+  e.by.forEach((o, i) => { const l = o[k]; if (Array.isArray(l)) for (const x of l) if (Array.isArray(x) && typeof x[1] === 'string') out.push({ at: +x[0] | 0, title: x[1], src: i }); });
+  return out.sort((a, b) => a.at - b.at || a.src - b.src);
+}
+const calKnown = k => { const e = calKept(); return !!e && k >= e.lo && k < e.hi; };        // has that day been read at all?
+const calSpecial = k => { const d = cOf(k); return (Array.isArray(S.days) ? S.days : []).filter(c => c && c.m === d.getMonth() + 1 && c.d === d.getDate() && (!c.y || c.y === d.getFullYear())); };
+// What a day is for, going by what is on it. Today is the Outfit page's own answer, which also knows the hour and her own choice.
+const calKind = k => { if (k === fitDate()) return fitOcc(); const l = calEvents(k); for (const [n, re] of KINDS) if (l.some(e => re.test(e.title))) return n; const d = cOf(k).getDay(); return d === 0 || d === 6 ? 'Weekend' : FT().week; };
+// An outfit from her own clothes for that day. Today's is the one the Outfit page shows; another day's is worked out
+// once for the day and what it is for, and kept while the page is open, so that it does not change as she looks around.
+const CALFIT = new Map(), CALFOR = { Everyday: 'an everyday day', Work: 'work', Dinner: 'dinner', Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Travel: 'travelling', Active: 'being active', Weekend: 'the weekend', 'At home': 'a day at home' };
+function calOutfit(k) {
+  if (!fitReady()) return null; const F = FT();
+  if (k === fitDate()) { const D = fitDay(), o = D && D.list[D.at % Math.max(1, D.list.length)]; return o ? { items: o.items, name: o.name, occ: D.occ } : null; }
+  const occ = calKind(k), sig = [k, occ, F.cold, F.items.map(i => [i.id, i.colour, i.away ? 1 : 0].join('.')).join()].join('|');
+  if (!CALFIT.has(sig)) {
+    if (CALFIT.size > 90) CALFIT.clear(); const d = cOf(k);
+    const o = FIT.local(FIT.context({ date: k, occasion: occ, time: 'Morning', weather: null, month: (d.getMonth() + (place()[1] < 0 ? 6 : 0)) % 12, items: F.items, wears: F.wears, no: F.no, cold: F.cold }), 1, [])[0];
+    CALFIT.set(sig, o ? { items: o.items, name: o.name, occ } : null);
+  }
+  return CALFIT.get(sig);
+}
+
+// ---- reading them ------------------------------------------------------------
+const CALNOWEB = 'Calendars work only on the clock\u2019s own website.', CALLATER = 'No answer just now. It tries again by itself.';
+const calRedraw = () => { if (!sheetOpen) return; if (tab === 'cal' && CV !== 'add' || tab === 'today' && !CD && !TV) drawSheet(); };      // the page where a link is being pasted is left as it is
+// Six weeks are read at a time: the weeks of the month on the page, or the six weeks from today. Each calendar is asked for by itself, so that what it
+// holds can be shown in its own colour. The same weeks are not asked for again within ten minutes unless she asks.
+async function calFetch(force) {
+  const F = FT(), C = CT(), links = F.cal.slice(0, 5), k = F.cal.join('\n'), t = Date.now(); if (!links.length || calBusy || typeof fetch !== 'function') return;
+  const lo = tab !== 'cal' || C.v === 'list' ? fitDate() : calGrid(CM || calMonthOf(fitDate()))[0], hi = cAdd(lo, 42), e = calKept();      // a month's page is read from its first Sunday; the list, and the week ahead on Today, from today
+  if (!force && (e && lo >= e.lo && hi <= e.hi && Math.abs(t - e.at) < 6e5 || calAskLo === lo && Math.abs(t - calAsk) < 6e4)) return;
+  if (location.protocol === 'file:') { const was = JSON.stringify(C.bad); C.bad = Object.fromEntries(links.map(u => [u, CALNOWEB])); if (JSON.stringify(C.bad) !== was) { save(); calRedraw(); } return; }      // the Windows and Mac programs are a file, with no reader beside them: say so once, and ask nobody
+  calBusy = true; calAsk = t; calAskLo = lo;
+  const got = await Promise.all(links.map(async u => {
+    try {
+      const r = await fetch('api/calendar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ links: [u], tz: TZ || 'America/Toronto', from: lo, days: 42 }), cache: 'no-store' });
+      if (!r.ok) return { bad: r.status === 400 ? 'That isn\u2019t a calendar link this can read.' : r.status === 502 ? 'The calendar didn\u2019t open. Check that the link is complete and still shared.' : r.status === 404 || r.status === 405 ? CALNOWEB : CALLATER };
+      const j = await r.json(); return { days: j && j.days && typeof j.days === 'object' ? j.days : {}, n: clamp(Math.round(+(j && j.n)) || 7, 1, 42) };      // a reader from before Edition 17 answers for a week and does not say so
+    } catch (x) { return { bad: CALLATER }; }
+  }));
+  calBusy = false; const D = CT(); if (FT().cal.join('\n') !== k) return;
+  D.bad = {}; got.forEach((g, i) => { if (g.bad) D.bad[links[i]] = g.bad; });
+  const fine = got.filter(g => !g.bad);
+  if (fine.length) {
+    const n = Math.min(...fine.map(g => g.n)), whi = cAdd(lo, n), old = calKept(), join = !!old && lo <= old.hi && whi >= old.lo && cGap(old.lo < lo ? old.lo : lo, old.hi > whi ? old.hi : whi) <= 130;      // the new weeks touch the ones already kept
+    const by = links.map((u, i) => {
+      const o = join && old.by[i] ? { ...old.by[i] } : {}; if (got[i].bad) return o;
+      for (let q = lo; q < whi; q = cAdd(q, 1)) delete o[q];
+      for (const q in got[i].days) if (q >= lo && q < whi && Array.isArray(got[i].days[q])) o[q] = got[i].days[q].slice(0, 20).map(x => [x && typeof x.at === 'number' ? Math.round(x.at) : -1, String(x && x.title || 'Busy').slice(0, 80)]);
+      return o;
+    });
+    D.ev = { k, at: t, lo: join && old.lo < lo ? old.lo : lo, hi: join && old.hi > whi ? old.hi : whi, by };
+  }
+  save(); calRedraw();
+}
+
+// ---- the page ------------------------------------------------------------------
+const calBars = k => { const s = [...new Set(calEvents(k).map(e => e.src))].slice(0, 3); return `<i class="cbars">${s.map(i => `<s style="--c:${CALCOL[i % CALCOL.length]}"></s>`).join('')}</i>`; };
+const calHeart = '<svg class="cheart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-4 10 5 0 12 7c7-7 16 3 0 14z"/></svg>';
+const calCount = k => calEvents(k).length + calSpecial(k).length;
+function calCell(k, month, cls = '') {
+  const d = cOf(k), n = calCount(k), t = fitDate();
+  return `<button class="cd${cls}${d.getMonth() !== month ? ' out' : ''}${k === t ? ' today' : ''}${k === calSel() ? ' sel' : ''}" data-act="cal,day,${k}" aria-pressed="${k === calSel()}" aria-label="${calLong(k)}${n ? ', ' + plural(n, 'thing') : ''}"><b>${d.getDate()}</b>${calBars(k)}${calSpecial(k).length ? calHeart : ''}</button>`;
+}
+function calMonth() {
+  const m = CM || calMonthOf(calSel()), g = calGrid(m), rows = [0, 1, 2, 3, 4, 5].filter(r => r < 4 || cOf(g[r * 7]).getMonth() === m[1]);
+  return `<div class="card cmon"><div class="cwd" aria-hidden="true">${CWD.map(w => `<span>${w}</span>`).join('')}</div><div class="cgrid" role="group" aria-label="${CMON[m[1]]} ${m[0]}">${rows.map(r => g.slice(r * 7, r * 7 + 7).map(k => calCell(k, m[1])).join('')).join('')}</div></div>`;
+}
+const calLine = e => `<span class="cev"><i class="cdot" style="--c:${CALCOL[e.src % CALCOL.length]}"></i><b>${esc(fitTime(e.at))}</b> ${esc(e.title)}</span>`;
+function calWeekList() {
+  const t = fitDate();
+  return `<div class="card cwk">${calWeek(calSel()).map(k => {
+    const d = cOf(k), ev = calEvents(k), sp = calSpecial(k);
+    return `<button class="cwrow${k === t ? ' today' : ''}${k === calSel() ? ' sel' : ''}" data-act="cal,day,${k}" aria-pressed="${k === calSel()}"><span class="cwday"><small>${CWD[d.getDay()]}</small><b>${d.getDate()}</b></span><span class="cwev">${sp.map(c => `<span class="cev">${calHeart}${esc(c.label)}</span>`).join('')}${ev.slice(0, 4).map(calLine).join('')}${ev.length > 4 ? `<span class="cev cmore">and ${ev.length - 4} more</span>` : ''}${ev.length + sp.length ? '' : '<span class="cev cnone">Nothing on</span>'}</span></button>`;
+  }).join('')}</div>`;
+}
+function calList() {
+  const t = fitDate(), days = Array.from({ length: 42 }, (_, i) => cAdd(t, i)).filter(k => calCount(k));
+  return days.length ? days.map(k => `<div class="h">${calLong(k)} <span class="caway">${calAway(k)}</span></div><div class="card">${calRows(k)}</div>`).join('')
+    : `<div class="card"><div class="row"><span>Nothing in the next six weeks<small>${FT().cal.length ? 'Your calendars show nothing, and no day to look forward to falls in them.' : 'Connect a calendar below, or add a day to look forward to on Today.'}</small></span></div></div>`;
+}
+const calRows = k => calSpecial(k).map(c => `<div class="row crow">${calHeart}<span>${esc(c.label)}<small>A day to look forward to${c.y ? '' : ', every year'}</small></span></div>`).join('')
+  + calEvents(k).map(e => `<div class="row crow"><i class="cdot" style="--c:${CALCOL[e.src % CALCOL.length]}"></i><span>${esc(e.title)}<small>${esc(calName(FT().cal[e.src], e.src))}</small></span><b class="ctime">${esc(fitTime(e.at))}</b></div>`).join('');
+// The day she has picked: what is on, and what to wear for it.
+function calDay(k) {
+  const F = FT(), rows = calRows(k), o = calOutfit(k), today = k === fitDate();
+  const none = rows ? '' : `<div class="row"><span>${!F.cal.length ? 'No calendar connected yet' : calKnown(k) ? 'Nothing on your calendar' : 'Not read yet'}<small>${!F.cal.length ? 'Connect the one you keep, and what is on shows here.' : calKnown(k) ? (today ? 'A day of your own.' : 'Nothing so far.') : 'It needs a signal to read these weeks.'}</small></span>${F.cal.length ? '' : '<button class="btn go" data-act="cal,page,add">Connect</button>'}</div>`;
+  const wear = o ? `<div class="row cfit"><span>What to wear<small>${esc(o.name)}${/ for /.test(o.name) ? '' : `, for ${CALFOR[o.occ] || 'the day'}`}</small></span><span class="fmini">${o.items.map(fitItem).filter(Boolean).slice(0, 4).map(i => `<img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}">`).join('')}</span>${today ? '<button class="btn soft" data-act="fit,see">See it</button>' : ''}</div>`
+    : `<div class="row"><span>What to wear<small>${F.items.length ? 'Add ' + FIT.missing(F.items).join(' and ') + ' on the Outfit page, and each day here gets an outfit.' : 'Add a few of your clothes on the Outfit page, and each day here gets an outfit.'}</small></span><button class="btn soft" data-act="fit,see">Outfit</button></div>`;
+  return `<div class="card cday" id="cal-day"><div class="row"><b>${calLong(k)}</b><span class="caway">${calAway(k)}</span></div>${rows}${none}${wear}</div>`;
+}
+function calSources() {
+  const F = FT(), C = CT(), e = calKept(), n = F.cal.length, bad = F.cal.filter(u => C.bad[u]).length;
+  const when = e ? `Read ${dayNo(new Date(e.at)) === dayNo(now()) ? 'today at ' + fmt(new Date(e.at).getHours(), new Date(e.at).getMinutes()) : calAway(cKey(new Date(e.at))).toLowerCase()}.` : '';
+  return `<div class="card"><div class="row"><span>${n ? F.cal.map((u, i) => `<span class="csrc"><i class="cdot" style="--c:${CALCOL[i % CALCOL.length]}"></i>${esc(calName(u, i))}</span>`).join('') : 'Calendars'}<small>${n ? (bad ? (bad === n ? esc(C.bad[F.cal.find(u => C.bad[u])]) : `${plural(bad, 'calendar')} could not be read just now.`) + ' ' : '') + when : 'Google, iPhone or Outlook. It is only read, never changed.'}</small></span><button class="btn ${n ? 'soft' : 'go'}" data-act="cal,page,${n ? 'src' : 'add'}">${n ? 'Change' : 'Connect'}</button></div></div>`;
+}
+function tabCal() {
+  const C = CT(); if (CV === 'src') return calManage(); if (CV === 'add') return calAddPage();
+  if (!CM) CM = calMonthOf(calSel()); setTimeout(calFetch, 0);
+  const sel = calSel(), wk = calWeek(sel), a = cOf(wk[0]), b = cOf(wk[6]), t = fitDate();
+  const title = C.v === 'month' ? `${CMON[CM[1]]} ${CM[0]}` : C.v === 'week' ? (a.getMonth() === b.getMonth() ? `${CMON[a.getMonth()]} ${a.getDate()} to ${b.getDate()}` : `${CMON[a.getMonth()].slice(0, 3)} ${a.getDate()} to ${CMON[b.getMonth()].slice(0, 3)} ${b.getDate()}`) : 'Coming up';
+  const here = C.v === 'month' ? CM[0] === cOf(t).getFullYear() && CM[1] === cOf(t).getMonth() && sel === t : C.v === 'week' ? sel === t : true;
+  const head = `<div class="chead">${C.v === 'list' ? '' : '<button class="btn sq soft" data-act="cal,go,-1" aria-label="Earlier">\u2039</button>'}<h3 class="ctitle" id="cal-title">${title}</h3>${here ? '' : '<button class="btn soft ctoday" data-act="cal,today">Today</button>'}${C.v === 'list' ? '' : '<button class="btn sq soft" data-act="cal,go,1" aria-label="Later">\u203A</button>'}</div>`
+    + `<div class="seg cseg">${[['month', 'Month'], ['week', 'Week'], ['list', 'List']].map(([v, l]) => `<button data-act="cal,v,${v}" aria-pressed="${C.v === v}">${l}</button>`).join('')}</div>`;
+  return `<div class="cal cal-${C.v}">${head}<div class="cmain">${C.v === 'month' ? calMonth() : C.v === 'week' ? calWeekList() : calList()}</div>${C.v === 'list' ? '' : `<div class="cside">${calDay(sel)}</div>`}</div>` + calSources()
+    + '<p class="hint">Read from the calendars you connect and kept on this device. No AI is used. Nothing here can change a calendar.</p>';
+}
+// The week ahead, on Today: seven days from today, each a way into the calendar.
+function calStrip() {
+  if (!FT().cal.length && !(Array.isArray(S.days) && S.days.length)) return ''; setTimeout(calFetch, 0); const t = fitDate();
+  return `<div class="card"><div class="cstrip" role="group" aria-label="The week ahead">${Array.from({ length: 7 }, (_, i) => cAdd(t, i)).map(k => { const d = cOf(k), n = calCount(k); return `<button class="cs${k === t ? ' today' : ''}" data-act="cal,open,${k}" aria-label="${calLong(k)}${n ? ', ' + plural(n, 'thing') : ''}"><small>${CWD[d.getDay()]}</small><b>${d.getDate()}</b>${calBars(k)}${calSpecial(k).length ? calHeart : ''}</button>`; }).join('')}</div></div>`;
+}
+
+// ---- connecting a calendar ------------------------------------------------------
+const CALHOW = {
+  google: ['Google Calendar', ['Open <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener">Google Calendar\u2019s settings</a> on a computer. On a phone, ask the browser for the desktop website.', 'On the left, under \u201CSettings for my calendars\u201D, choose your calendar\u2019s name.', 'Choose \u201CIntegrate calendar\u201D, find \u201CSecret address in iCal format\u201D and copy it.', 'Paste it below.'], 'Keep that address to yourself. If it ever gets out, Reset beside it in Google\u2019s settings makes a new one.'],
+  apple: ['iPhone or iCloud calendar', ['In the Calendar app, tap Calendars, then \u24D8 beside your calendar.', 'Turn on Public Calendar, then tap Share Link and copy it.', 'Paste it below.'], 'Anyone who has that link can see that calendar.'],
+  outlook: ['Outlook calendar', ['Open <a href="https://outlook.live.com/calendar/" target="_blank" rel="noopener">Outlook on the web</a>, then Settings, Calendar, Shared calendars.', 'Under \u201CPublish a calendar\u201D, choose your calendar and how much it shows, then Publish.', 'Copy the ICS link.', 'Paste it below.'], 'Anyone who has that link can see what you chose to show. A work or school account may not offer Publish; that is up to its administrator.']
+};
+function calAddPage() {
+  const F = FT(), [name, steps, note] = CALHOW[CSVC] || CALHOW.google, file = location.protocol === 'file:';
+  return (file ? `<div class="card"><div class="row"><span>This is the clock as a file on a computer<small>${CALNOWEB} A link added here is kept, and is read when the clock is opened there.</small></span></div></div>` : '')
+    + '<p class="hint ftop">Which calendar do you keep? You can connect more than one.</p>'
+    + `<div class="seg cseg">${[['google', 'Google'], ['apple', 'iPhone'], ['outlook', 'Outlook']].map(([v, l]) => `<button data-act="cal,svc,${v}" aria-pressed="${CSVC === v}">${l}</button>`).join('')}</div>`
+    + `<div class="h">${name}</div><div class="card"><ol class="fhow">${steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="fsmall">${note}</p></div>`
+    + `<div class="card"><div class="row col"><label for="cal-link">Its link</label><textarea id="cal-link" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here"></textarea></div><div class="row col"><label for="cal-name">A name for it, if you like</label><input type="text" id="cal-name" maxlength="24" autocomplete="off" placeholder="School, work, ours"></div></div>`
+    + `<div class="acts"><button class="btn go" data-act="cal,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add calendar</button><button class="btn" data-act="cal,page,${F.cal.length ? 'src' : ''}">Back</button></div>`
+    + (F.cal.length >= 5 ? '<p class="hint">Five calendars at most. Remove one to add another.</p>' : '')
+    + '<p class="hint">The link is kept on this device. To read it, the clock sends it to its own website, which opens the calendar and sends back the titles and times, and keeps nothing. It is only read, never changed.</p>';
+}
+function calManage() {
+  const F = FT(), C = CT(), e = calKept();
+  const rows = F.cal.map((u, i) => { const n = e ? Object.keys(e.by[i] || {}).reduce((s, q) => s + (Array.isArray(e.by[i][q]) ? e.by[i][q].length : 0), 0) : -1; return `<div class="row"><i class="cdot cbig" style="--c:${CALCOL[i % CALCOL.length]}"></i><span>${esc(calName(u, i))}<small>${esc(C.bad[u] || (n < 0 ? 'Reading it\u2026' : n ? `${plural(n, 'thing')} in the weeks read so far.` : 'Read. Nothing in the weeks read so far.'))}</small></span><button class="btn bad" data-act="cal,rm,${i}">Remove</button></div>`; }).join('');
+  return `<div class="card">${rows || '<div class="row"><span>No calendar connected yet</span></div>'}</div>`
+    + `<div class="acts"><button class="btn go" data-act="cal,page,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add a calendar</button>${F.cal.length ? '<button class="btn" data-act="cal,check">Check again</button>' : ''}<button class="btn" data-act="cal,page,">Back</button></div>`
+    + '<p class="hint">Each calendar has a colour of its own on the page. Removing one here only stops the clock reading it; the calendar itself is not touched. The Outfit page uses the same calendars.</p>';
+}
+// What the Calendar buttons do. False leaves the sheet as it is; null is somebody else's button.
+function calAct(name, x, y) {
+  if (name !== 'cal') return null; const F = FT(), C = CT(), t = fitDate();
+  if (x === 'open') { tab = 'cal'; CV = y === 'src' ? 'src' : ''; if (cOf(y)) { CSEL = y; CM = calMonthOf(y); } }
+  else if (x === 'v') { if (['month', 'week', 'list'].includes(y)) C.v = y; CM = calMonthOf(calSel()); }
+  else if (x === 'day') { if (cOf(y)) { CSEL = y; CM = calMonthOf(y); } }
+  else if (x === 'today') { CSEL = t; CM = calMonthOf(t); }
+  else if (x === 'go') {
+    const n = +y < 0 ? -1 : 1;
+    if (C.v === 'week') { CSEL = cAdd(calSel(), 7 * n); CM = calMonthOf(CSEL); }
+    else { const m = CM || calMonthOf(calSel()), d = new Date(m[0], m[1] + n, 1); CM = [d.getFullYear(), d.getMonth()]; CSEL = CM[0] === cOf(t).getFullYear() && CM[1] === cOf(t).getMonth() ? t : cKey(d); }
+  }
+  else if (x === 'page') CV = y === 'src' || y === 'add' ? y : '';
+  else if (x === 'svc') { if (CALHOW[y]) CSVC = y; }
+  else if (x === 'add') {
+    const el = $('cal-link'), nm = $('cal-name'), l = (el ? el.value : '').split(/\s+/).filter(Boolean);
+    if (!l.length || !l.every(u => /^(https|webcals?):\/\/\S+/i.test(u))) { toast('Paste the whole link. It starts with https or webcal.'); return false; }
+    if (!l.every(calAllowed)) { toast('That link isn\u2019t one of the three kinds this can read. Follow the steps above and copy the link they end with.'); return false; }
+    const add = l.filter(u => !F.cal.includes(u)); if (!add.length) { toast('That calendar is already connected.'); return false; }
+    if (F.cal.length + add.length > 5) { toast('Five calendars at most. Remove one to add another.'); return false; }
+    F.cal = [...F.cal, ...add]; const n = String(nm ? nm.value : '').trim().slice(0, 24); if (n && add.length === 1) C.names[add[0]] = n;
+    C.ev = null; C.bad = {}; F.ev = null; F.evBad = ''; F.evTry = 0; calAsk = 0; CV = 'src'; if (el) el.blur();
+    toast(`${add.length === 1 ? calSvc(add[0]) + ' calendar' : plural(add.length, 'calendar')} connected.`); setTimeout(() => { calFetch(true); fitFetch(true); }, 0);
+  }
+  else if (x === 'rm') {
+    const i = +y, u = F.cal[i]; if (u === undefined) return false; const nm = C.names[u];
+    F.cal = F.cal.filter((_, j) => j !== i); delete C.names[u]; C.ev = null; C.bad = {}; F.ev = null; F.evBad = ''; F.evTry = 0; calAsk = 0;
+    toast('Removed. The calendar itself is untouched.', 'Undo', () => { const G = FT(), K = CT(); if (G.cal.includes(u) || G.cal.length >= 5) return; G.cal.splice(Math.min(i, G.cal.length), 0, u); if (nm) K.names[u] = nm; K.ev = null; G.ev = null; G.evTry = 0; calAsk = 0; save(); if (sheetOpen) drawSheet(); setTimeout(() => { calFetch(true); fitFetch(true); }, 0); });
+    if (F.cal.length) setTimeout(() => { calFetch(true); fitFetch(true); }, 0);
+  }
+  else if (x === 'check') { calAsk = 0; calFetch(true); fitFetch(true); toast('Checking your calendars.'); return false; }
+}
+// What it has read goes when the clock is wiped or wrapped for someone else. (The links themselves go with the Outfit page's.)
+function calWipe() { S.cal = JSON.parse(JSON.stringify(CALDEF)); CALFIT.clear(); CV = ''; CSEL = ''; CM = null; }
+DRAW.cal = tabCal;
 // ---- drawing and opening ----------------------------------------------------------
 function drawSheet() {
-  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : ''), same = body.dataset.tab === key;
+  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : '') + (tab === 'cal' ? '+' + CV + CT().v : ''), same = body.dataset.tab === key;
   const keep = same ? [body.scrollTop, [...body.querySelectorAll('.strip')].map(s => s.scrollLeft)] : null;
   sheet.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   body.dataset.tab = key; body.innerHTML = DRAW[tab]();
@@ -4295,17 +4562,18 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; sheetOpen = true; hush();
+  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; CSEL = ''; CM = null; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
-function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
+function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
 
 // ---- what the buttons do ------------------------------------------------------------
 function action(a) {
   const [name, x, y] = a, t = Date.now(), al = S.alarms.find(q => q.id === +x);
   const td = todayAct(name, x, y); if (td !== null) return td;
   const fa = fitAct(name, x, y); if (fa !== null) return fa;
+  const ca = calAct(name, x, y); if (ca !== null) return ca;
   if (sleepAct(name, x, y)) return;
   if (name === 'new') ED = { id: 0, h: 7, m: 30, days: [], label: 'Good morning', sound: 'sunrise', on: true };
   else if (name === 'edit') { if (al) ED = { ...al, days: [...al.days] }; }
@@ -4352,18 +4620,18 @@ function action(a) {
     setTimeout(() => { if (sheetOpen) drawSheet(); }, 500); return false;
   }
   else if (name === 'egg' || name === 'wrap') {
-    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') fitWipe(); Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
+    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') { fitWipe(); calWipe(); } Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
       if (S.post.wait) S.post.seal.unshift(S.post.wait); Object.assign(S.post, { wait: null, day: 0, kept: [] }); noteHide(); mailShow(); save(); closeSheet(); showEgg(); }); return false;
   }
   else if (name === 'reset') {
-    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); fitWipe(); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
+    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); fitWipe(); calWipe(); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
   }
 }
 sheet.addEventListener('click', e => {
   if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
