@@ -236,12 +236,40 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 #app.dark #sheet{--paper:#0F1016;--card:#1B1D26;--text:#F2F3F5;--mute:#9BA1AC;--line:#2A2D38;--well:#262936;--bad:#F0666B;--ok:#4CC27F;--no:#E0A84A}
 #sheet.in{animation:rise .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{transform:translateY(8%);opacity:0}}
-.sh-top{flex:none;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*3.4) calc(var(--u)*4) calc(var(--u)*2)}
-.sh-top h2{flex:1;margin:0;font-size:calc(var(--u)*6.6);font-weight:700;letter-spacing:-.025em;line-height:1.05}
-.tabs{flex:none;display:flex;gap:calc(var(--u)*1.3);overflow-x:auto;padding:calc(var(--u)*.4) calc(var(--u)*4) calc(var(--u)*2.6);scrollbar-width:none}
-.tabs::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
-.tabs button{flex:none;padding:0 calc(var(--u)*3.6);height:calc(var(--u)*9.6);border-radius:calc(var(--u)*4.8);background:var(--card);font-weight:600}
-.tabs button[aria-selected=true]{background:var(--text);color:var(--paper)}
+/* The bar at the top: Back on the left, the page's name in the middle, Done on the right. On the Menu itself the name is large and on the left. */
+.sh-top{flex:none;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:calc(var(--u)*1.6);min-height:calc(var(--u)*15.2);padding:calc(var(--u)*2.6) calc(var(--u)*3) calc(var(--u)*2.6) calc(var(--u)*2)}
+.sh-top h2{margin:0;font-size:calc(var(--u)*4.5);font-weight:700;letter-spacing:-.01em;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-top .nav-l{display:flex;min-width:0}.sh-top .nav-r{display:flex;justify-content:flex-end}
+.sh-top .btn{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4)}
+.sh-top.root{grid-template-columns:minmax(0,1fr) auto}.sh-top.root .nav-l{display:none}
+.sh-top.root h2{text-align:left;font-size:calc(var(--u)*7.4);letter-spacing:-.03em;line-height:1.05;padding-left:calc(var(--u)*3.4)}
+.nav-back{display:flex;align-items:center;gap:calc(var(--u)*.2);min-width:0;max-width:100%;min-height:max(calc(var(--u)*10.4),40px);padding:0 calc(var(--u)*2.4) 0 calc(var(--u)*.4);border-radius:calc(var(--u)*3.2);font-weight:600}
+.nav-back svg{flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nav-back span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-back:active,.hrow:active{background:var(--well)}
+.strip::-webkit-scrollbar{display:none}
+/* The Menu: every page on it, in groups. A row is a picture, the page's name, one line that says how it stands, and an arrow. */
+.hrow{display:flex;align-items:center;gap:calc(var(--u)*3);width:100%;min-height:max(calc(var(--u)*13.6),44px);padding:calc(var(--u)*1.7) calc(var(--u)*2.4) calc(var(--u)*1.7) calc(var(--u)*3);text-align:left;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hico{flex:none;display:grid;place-items:center;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:calc(var(--u)*2.5);color:#fff;font-style:normal;overflow:hidden}
+.hico svg{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4)}
+.hico.pet{background:var(--well)}.hico.pet svg{width:122%;height:122%;margin-top:14%}
+.htxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.2)}
+.htxt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htxt small{color:var(--mute);font-size:calc(var(--u)*3.3);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{flex:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* A wide screen: the menu stays down the left, a page shows beside it. */
+#sheet.wide{display:grid;grid-template-columns:calc(var(--u)*46) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.sh-side{grid-row:1 / 3;overflow-y:auto;padding:calc(var(--u)*2.6) calc(var(--u)*2) calc(var(--u)*6 + var(--gb)) calc(var(--u)*2.4);border-right:1px solid var(--line);overscroll-behavior:contain;scrollbar-width:none}
+.sh-side::-webkit-scrollbar{display:none}
+.sh-side h2{margin:calc(var(--u)*1.2) calc(var(--u)*1.6) calc(var(--u)*2.6);font-size:calc(var(--u)*6.4);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sh-side .card{background:none;margin-bottom:calc(var(--u)*1.4);overflow:visible}
+.sh-side .h{margin-top:0;margin-bottom:calc(var(--u)*.6)}
+.sh-side .hrow{min-height:max(calc(var(--u)*10.4),40px);padding:calc(var(--u)*1.1) calc(var(--u)*1.6);gap:calc(var(--u)*2.4);border-top:0;border-radius:calc(var(--u)*2.8)}
+#sheet .sh-side .hrow small,#sheet .sh-side .chev{display:none}
+.sh-side .hico{width:calc(var(--u)*7.2);height:calc(var(--u)*7.2);border-radius:calc(var(--u)*2.1)}
+.sh-side .hico svg{width:calc(var(--u)*4.5);height:calc(var(--u)*4.5)}
+.sh-side .hrow[aria-current=page]{background:var(--card)}
 .sh-body{flex:1;overflow-y:auto;padding:0 calc(var(--u)*4) calc(var(--u)*10 + var(--gb));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sh-body>*{max-width:calc(var(--u)*150);margin-left:auto;margin-right:auto}
 .card{background:var(--card);border-radius:calc(var(--u)*4);margin-bottom:calc(var(--u)*3);overflow:hidden}
@@ -301,7 +329,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .keep.none svg{opacity:.22;filter:grayscale(1)}.keep.none b{color:var(--mute);font-weight:500}
 #top .wishdot{font-size:1.05em;line-height:1}
 .truth .sub{margin:calc(var(--u)*1) 0 0}.truth .row.col>small{color:var(--mute);font-size:calc(var(--u)*3.4);line-height:1.36}
-.acts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*3)}
+.acts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*3)}.acts .btn{max-width:100%}   /* a button is never wider than its row: its words go onto a second line first */
 .stp{display:flex;align-items:center;gap:calc(var(--u)*1.4);flex:none}.stp b{min-width:calc(var(--u)*19);text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 #sheet input[type=text],#sheet textarea{width:100%;font-size:max(16px,calc(var(--u)*4.1));border:0;background:var(--well);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2.6) calc(var(--u)*3);color:inherit;user-select:text;-webkit-user-select:text;line-height:1.35}
 #sheet textarea{display:block;resize:none}
@@ -325,9 +353,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 /* ---- added: in bed, the sheet's top bar, and the previews ---- */
 #pet.inbed{transform:translateY(calc(var(--u)*4));clip-path:inset(-40% -40% 22% -40%)}
-.sh-top{padding:calc(var(--u)*2.6) calc(var(--u)*3) calc(var(--u)*2.4) 0;gap:calc(var(--u)*1)}
-.sh-top .tabs{flex:1;padding:calc(var(--u)*.4) calc(var(--u)*2) calc(var(--u)*.4) calc(var(--u)*4)}
-.sh-top .btn{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4)}
 .sticky{position:sticky;top:0;z-index:3;background:var(--paper);padding-bottom:calc(var(--u)*3)}
 .sticky .stage{margin-bottom:0;height:calc(var(--u)*var(--sth,33))}
 .sticky .stage .petsvg{width:calc(var(--u)*var(--sth,33)*.86);height:calc(var(--u)*var(--sth,33)*.86)}
@@ -443,7 +468,8 @@ html.app body{touch-action:pan-x pan-y}
 .fhow{margin:0;padding:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*3) calc(var(--u)*9);line-height:1.4}.fhow li+li{margin-top:calc(var(--u)*1.4)}.fhow a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .fsmall{margin:0;padding:0 calc(var(--u)*4) calc(var(--u)*3);color:var(--mute);font-size:calc(var(--u)*3.3)}
 .ftop{margin-top:0}.btn:disabled{opacity:.6}
-@media (min-aspect-ratio:13/10){.fday{display:grid;grid-template-columns:minmax(0,calc(var(--u)*62)) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start}}
+/* side by side where the page has the room for it (the sheet says so: the menu down the side of a wide screen takes some) */
+#sheet.two .fday{display:grid;grid-template-columns:minmax(0,min(calc(var(--u)*62),48%)) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start}   /* beside the menu the page is narrower: the picture gives way before the words do */
 
 /* ---- Birdhouse Clock Arcade: a cabinet with a birdhouse roof in a dim room, the friend beside it ---- */
 #arc{inset:0;z-index:21;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--gt) + var(--u)*2) calc(var(--gr) + var(--u)*3.4) var(--gb) calc(var(--gl) + var(--u)*3.4);background:radial-gradient(120% 70% at 50% 0,#3B2C6E,#221A40 70%);color:#FFF6E3;font-size:calc(var(--u)*4);line-height:1.3;overflow:hidden;--cab:#B4824E;--cab2:#8C6239;--bulb:#FFD98A;--bulb2:#FFB45C;--glass:#12162E;--acard:#222949;--adim:#A9B0D6;--coin:#FFD24A;--legs:calc(var(--u)*15)}
@@ -702,6 +728,8 @@ html.app body{touch-action:pan-x pan-y}
 .crow>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .ctime{flex:none;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cfit{flex-wrap:wrap}.cfit>span:first-child{flex:1 1 calc(var(--u)*30)}.cfit .fmini{flex:none}
+/* The day's card can stand in a narrow column (beside the month on a wide screen): there a button goes under its words sooner than squeeze them into a sliver. */
+.cday .row{flex-wrap:wrap}.cday .row>span:first-child{flex:1 1 calc(var(--u)*28);min-width:min(100%,calc(var(--u)*28))}.cday .crow>span{flex:1 1 calc(var(--u)*26);min-width:min(100%,calc(var(--u)*26))}.cday .crow .ctime{margin-left:auto}
 .csrc{display:inline-flex;align-items:center;gap:calc(var(--u)*1.3);margin-right:calc(var(--u)*2.8);font-weight:600}
 /* the week ahead, on Today */
 .cstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:calc(var(--u)*1.6) calc(var(--u)*1.2) calc(var(--u)*1.2)}
@@ -709,12 +737,10 @@ html.app body{touch-action:pan-x pan-y}
 /* a screen that is not tall: the days are a size smaller, so the month and the day picked can be seen together */
 @media (min-aspect-ratio:3/4){.cd{height:calc(var(--u)*9.6);gap:calc(var(--u)*.6);padding-top:calc(var(--u)*.7)}.cd b{width:calc(var(--u)*6.6);height:calc(var(--u)*6.6);font-size:calc(var(--u)*3.8)}}
 /* a wide screen: the month on the left, the day on the right. (A square one is too narrow for two: its letters are large.) */
-@media (min-aspect-ratio:13/10){
-.cal-month,.cal-week{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:calc(var(--u)*3);align-items:start}
-.cal-month>.chead,.cal-month>.cseg,.cal-month>.cmain,.cal-week>.chead,.cal-week>.cseg,.cal-week>.cmain{grid-column:1}
-.cal-month>.cside,.cal-week>.cside{grid-column:2;grid-row:1/4}
-.cd{height:calc(var(--u)*8.3)}.cd b{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);font-size:calc(var(--u)*3.5)}.ctitle{font-size:calc(var(--u)*5.6)}
-}
+#sheet.two .cal-month,#sheet.two .cal-week{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:calc(var(--u)*3);align-items:start}
+#sheet.two .cal-month>.chead,#sheet.two .cal-month>.cseg,#sheet.two .cal-month>.cmain,#sheet.two .cal-week>.chead,#sheet.two .cal-week>.cseg,#sheet.two .cal-week>.cmain{grid-column:1}
+#sheet.two .cal-month>.cside,#sheet.two .cal-week>.cside{grid-column:2;grid-row:1/4}
+#sheet.two .cd{height:calc(var(--u)*8.3)}#sheet.two .cd b{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);font-size:calc(var(--u)*3.5)}#sheet.two .ctitle{font-size:calc(var(--u)*5.6)}
 /* ---- Meals: dinners for the week ahead, a grocery list, a good hour to go ---- */
 .mrow{gap:calc(var(--u)*2.6)}
 .row.mrow>.mday{flex:none;display:grid;justify-items:center;gap:calc(var(--u)*.3);width:calc(var(--u)*9)}
@@ -723,6 +749,7 @@ html.app body{touch-action:pan-x pan-y}
 .mrow.today .mday b{background:var(--favb);color:var(--onfav)}
 .mwhat{flex:1;min-width:0;display:grid;gap:calc(var(--u)*.2);overflow-wrap:anywhere}
 .mwhat b{font-weight:600}.mwhat small{margin:0}
+#sheet .leaf{display:inline-block;width:1em;height:1em;margin-left:.35em;vertical-align:-.14em;fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mwhat.mnone b{color:var(--mute);font-weight:500}
 .mwhat.msug b{font-style:italic}
 .macts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.4)}
@@ -773,7 +800,7 @@ html.app body{touch-action:pan-x pan-y}
 <div id="sill"></div>
 <div id="say" role="status"></div>
 <button id="bAl" class="corner glass" aria-label="Alarms"></button>
-<button id="bMore" class="corner glass" aria-label="Change how things look"></button>
+<button id="bMore" class="corner glass" aria-label="Menu"></button>
 <div id="dock" class="glass"></div>
 <div id="flash"></div>
 <div id="dim"></div>
@@ -1219,13 +1246,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 19;
-const BUILT = 1798775833872;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 20;
+const BUILT = 1798791157986;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
   alarm: ico('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.8 1.8M4 5.5L7 3M20 5.5L17 3"/>'),
   more: ico('<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>'),
+  menu: ico('<rect x="4.2" y="4.2" width="6.4" height="6.4" rx="1.7"/><rect x="13.4" y="4.2" width="6.4" height="6.4" rx="1.7"/><rect x="4.2" y="13.4" width="6.4" height="6.4" rx="1.7"/><rect x="13.4" y="13.4" width="6.4" height="6.4" rx="1.7"/>'),
   bell: ico('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20.5a2.2 2.2 0 0 0 4 0"/>'),
   mute: ico('<path d="M4 10v4h3l5 4V6L7 10ZM16 9.5l5 5M21 9.5l-5 5"/>'),
   warn: ico('<path d="M12 4L21.5 20h-19ZM12 10v4.5M12 17.4v.2"/>'),
@@ -1269,7 +1297,7 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, tip15: false, games: {}, hearts: true, rest: 0,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, tip15: false, tip16: false, games: {}, hearts: true, rest: 0,
   arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, vol: 100, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
   grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, jar: { day: 0, n: 2 },      // its life: days together, what was done, a keepsake per heart, firsts, today's wish, today's treats
  
@@ -1832,6 +1860,7 @@ async function brain() {
     if (!S.asked && meet()) continue;
     if (S.dayAt !== dayNo(now())) { await run(1.2, dailyRound); continue; }      // today's note, and any day that is close
     if (tipDue()) { await run(1.2, tip); continue; }
+    if (foodSayDue()) { await run(1.2, foodSay); continue; }      // early in the evening: what is for dinner, and a word for water
     if (wishDue()) { await wishMake(); continue; }
     const r = Math.random(), talk = S.chat && Date.now() - (S.chatAt || 0) > (S.chat > 1 ? 18 : 45) * 6e4;
     const calm = night();                       // up before the night is over, after an alarm: it potters about quietly, and saves its pastimes and chatter for the day
@@ -2061,7 +2090,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, tip14: true, tip15: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, tip14: true, tip15: true, tip16: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -2229,8 +2258,8 @@ function listen() {
   // so the time is fitted to the window again each time some arrives.
   const refit = () => { fitClock(); orbFade(); };
   if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
-  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, arc: arcPeek(), gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent, held: !!GAME.held }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
-    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...GAMELINES(), ...ARCLINES(), ...LIFESAY(), ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
+  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, page: sheetOpen ? tab : '', pageName: !sheetOpen ? '' : tab === 'menu' ? 'Menu' : TABNAME[tab], menu: MENU.flatMap(g => g[1].map(k => TABNAME[k])), foodIdeas: FOODGOOD, foodAisle, arc: arcPeek(), gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent, held: !!GAME.held }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
+    lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...GAMELINES(), ...ARCLINES(), ...LIFESAY(), ...TIPS.map(t => t[1]), ...FOODSAY.map(l => l.replace('{d}', 'Lemon chicken')), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
 }
 
 // ============================================================================
@@ -2445,7 +2474,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.'], ['tip15', 'New: Meals. Tap the clock, then Meals.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Open the menu, then Calendar.'], ['tip15', 'New: Meals. Open the menu, then Meals.'], ['tip16', 'New: everything is on one menu now. It\u2019s the button at the bottom right.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2503,11 +2532,11 @@ function writePage() {
   return `<div class="card"><div class="row col"><label for="p-from">From</label><input type="text" id="p-from" data-in="post.from" maxlength="24" autocomplete="off" placeholder="Your name, or what they call you" value="${esc(S.post.from)}"></div>`
     + `<div class="row col"><label for="p-draft">Your notes, one on each line</label><textarea id="p-draft" data-in="post.draft" rows="8" placeholder="Good luck today. You know this.">${esc(S.post.draft.join('\n'))}</textarea></div></div>`
     + '<p class="hint">Their friend delivers one each morning, in this order. Send them as a gift code: a piece of text they paste into their own clock, under Today, \u201COpen a gift\u201D. Their clock never shows what is still to come.</p>'
-    + '<div class="acts"><button class="btn go" data-act="gshare">Send as a gift code</button><button class="btn" data-act="ghere">Deliver them on this clock</button><button class="btn" data-act="tv,">Back</button></div>';
+    + '<div class="acts"><button class="btn go" data-act="gshare">Send as a gift code</button><button class="btn" data-act="ghere">Deliver them on this clock</button></div>';
 }
 function keptPage() {
   const day = n => new Date(n * 864e5).toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
-  return S.post.kept.map(([n, t, f]) => `<div class="card kept"><p>${esc(t)}</p><small>${esc(day(n))}${f ? ', from ' + esc(f) : ''}</small></div>`).join('') + '<div class="acts"><button class="btn" data-act="tv,">Back</button></div>';
+  return S.post.kept.map(([n, t, f]) => `<div class="card kept"><p>${esc(t)}</p><small>${esc(day(n))}${f ? ', from ' + esc(f) : ''}</small></div>`).join('');
 }
 // Essembl, a separate wardrobe app. Off until someone switches it on in Set-up. The clock only links to it, and passes nothing.
 const essCard = () => S.ess ? '<div class="card"><div class="row"><span>Essembl<small>Opens in its own page. Needs a signal, and an account with access.</small></span><a class="btn soft" href="https://claude.ai/artifact/DXzCinvHkHA7cYYr82Pukv" target="_blank" rel="noopener">Open</a></div></div>' : '';
@@ -3786,10 +3815,12 @@ const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['fit', 'Outfit'], ['food
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
-let tab = 'pet', own = 'pet', ED = null, CLK = '', volT = 0;
-// The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
-// last used there: a visit to Today or Alarms in between does not move it.
-const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit' && k !== 'cal' && k !== 'food') own = k; return k; };
+let tab = 'menu', own = 'today', ED = null, CLK = '', volT = 0, trail = [], menuTop = 0;
+// Every page hangs on one Menu (Edition 20; until then, on a strip of fourteen tabs that scrolled sideways). The button at the
+// bottom right opens the Menu. The time opens Today, the alarm button Alarms, the hearts Love: each with a Back to the Menu.
+// On a wide screen the menu stays down the left with a page beside it, and the button opens the page that was open last (own).
+const keep = k => { if (k !== 'menu') own = k; return k; };
+const wideNow = () => WU >= 150;
 
 // ---- the parts every tab is built from -----------------------------------------
 const getp = k => k.split('.').reduce((o, p) => o[p], S);
@@ -3836,7 +3867,7 @@ function clockGuide() {
     + '<ol class="steps"><li>Open the Shortcuts app and tap +.</li><li>Add the action \u201CCreate Alarm\u201D.</li><li>Touch and hold the time in that action, then choose \u201CShortcut Input\u201D.</li><li>Name the shortcut exactly <b>Birdhouse Alarm</b>, then tap Done.</li></ol></div></div>'
     + group('Send to the Clock', on.length ? on.map(a => `<div class="row"><span>${t12(a)}<small>${esc(dayText(a))}</small></span><a class="btn go" data-clock href="shortcuts://run-shortcut?name=Birdhouse%20Alarm&amp;input=text&amp;text=${pad2(a.h)}%3A${pad2(a.m)}">Send ${t12(a)}</a></div>`).join('') : '<div class="row"><span>No alarm is switched on.</span></div>',
       'It is added to the Clock app as a new alarm for that time. Afterwards, open the Clock app and check that it is there. An alarm changed or switched off here later stays as it was in the Clock app.')
-    + '<div class="acts"><button class="btn" data-act="guide,back">Back</button></div>';
+    ;
 }
 // The nearest thing to a lock screen that a phone allows: the phone held on the clock for the night, by its own settings.
 // The steps are the phone makers' own. How this clock behaves inside them could not be tried here, so the guide asks for one try by day.
@@ -3852,8 +3883,7 @@ function stayGuide() {
       ['Plug the phone in and open this clock.', 'Open the recent apps view, touch the clock\u2019s icon above its picture, and choose Pin.', 'Leave the screen on. The power button would put the clock to sleep.'],
       'In the morning, unpin it: swipe up and hold or, with buttons, hold Back and Overview together.'];
   return `<div class="card truth"><div class="row col"><span><b>Keep this clock open all night</b><small>${how[0]}</small></span><b class="sub">Once</b>${steps(how[1])}<b class="sub">Each night</b>${steps(how[2])}<small>${how[3]}</small></div></div>`
-    + '<p class="hint">Try it once in the daytime first, with an alarm two minutes ahead. At night the clock dims itself, and by day it can rest like a lock screen: both are chosen under Night.</p>'
-    + '<div class="acts"><button class="btn" data-act="guide,back">Back</button></div>';
+    + '<p class="hint">Try it once in the daytime first, with an alarm two minutes ahead. At night the clock dims itself, and by day it can rest like a lock screen: both are chosen under Night.</p>';
 }
 function tabAlarms() {
   if (CLK === 'clock') return clockGuide();
@@ -3941,7 +3971,57 @@ function tabMore() {
     + `<div class="acts">${!STANDALONE && document.fullscreenEnabled && document.documentElement.requestFullscreen ? `<button class="btn" data-act="full">${document.fullscreenElement ? 'Leave full screen' : 'Full screen'}</button>` : ''}<button class="btn" data-act="wrap">Wrap as a gift</button><button class="btn bad" data-act="reset">Reset everything</button></div>`
     + '<p class="hint">Wrap as a gift puts your friend back in its egg, as it is now, for someone else to hatch.</p>';
 }
-const DRAW = { today: tabToday, alarms: tabAlarms, love: tabLove, play: tabPlay, pet: tabPet, wear: tabWear, room: tabRoom, clock: tabClock, sound: tabSound, night: tabNight, more: tabMore };
+// ---- the Menu: every page, in groups, each with a picture and a line that says how it stands ---------------------------
+const TABNAME = Object.fromEntries(TABS);
+const MENU = [['Your day', ['today', 'cal', 'fit', 'food']], ['The clock', ['alarms', 'night', 'sound', 'clock']], ['Your friend', ['pet', 'love', 'play', 'wear', 'room']], ['Set-up', ['more']]];
+// A colour and a drawing for each page. White on each colour is 3 to 1 or better (t33 measures it).
+const MICO = {
+  today: ['#C77700', ico('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>')],
+  cal: ['#D8403F', ico('<rect x="4" y="5.5" width="16" height="14.5" rx="2.6"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>')],
+  fit: ['#7C54E8', ico('<path d="M12 8.2a2.1 2.1 0 1 0-2.1-2.1M12 8.2v1.6L3.8 15.6a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 9.800"/>')],
+  food: ['#2E9150', ico('<path d="M7 3.5v17M4.600 3.5v4.300a2.400 2.400 0 0 0 4.800 0V3.5M16.800 20.500v-7M16.800 13.500c-1.700 0-2.600-1.600-2.600-4.600 0-3 1.200-5.400 2.600-5.400Z"/>')],
+  alarms: ['#E06A1B', ICO.alarm], night: ['#4653C8', ICO.moon],
+  sound: ['#D9457F', ico('<path d="M4 10v4h3l5 4V6L7 10Z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.800a7.400 7.400 0 0 1 0 10.400"/>')],
+  clock: ['#2D6CDF', ico('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>')],
+  love: ['#E0484D', ico('<path d="M12 20.500C-2.500 10.500 5.500 1.500 12 7.800c6.500-6.300 14.500 2.700 0 12.700Z"/>', 'fill="currentColor"')],
+  play: ['#0E8F80', ico('<rect x="2.800" y="7.500" width="18.400" height="10.500" rx="5.200"/><path d="M7.200 12.750h3.600M9 10.950v3.600M15.300 11.400v.1M17.400 13.900v.1"/>')],
+  wear: ['#B7791F', ico('<path d="M8.500 4 4 6.600l1.800 3.600 2.200-1V20h8V9.200l2.200 1L20 6.600 15.500 4a3.500 3.500 0 0 1-7 0Z"/>')],
+  room: ['#9C6B3E', ico('<path d="M4 11.200 12 4.200l8 7M6.200 9.600V20h11.600V9.600M10 20v-5.400h4V20"/>')],
+  more: ['#5B6B82', ico('<path d="M14.800 6.200a4.200 4.200 0 0 0-5.600 5.200L3.800 16.800a1.900 1.900 0 0 0 2.700 2.700l5.400-5.400a4.200 4.200 0 0 0 5.200-5.600l-2.600 2.600-2.200-.6-.6-2.200Z"/>')] };
+// What each row says when there is nothing better to say, and what it says when there is: always one short line, from what
+// the clock already knows. If anything goes wrong in working one out, the plain line stands in.
+const MSAY = { today: 'Your day at a glance', cal: 'Your calendars', fit: 'An outfit for today', food: 'Dinners, a grocery list', alarms: 'Your alarms', night: 'Bedtime and the screen at night', sound: 'Sleep sounds, chirps, the hourly call', clock: 'The face and what it shows', pet: 'Its look, its name, its ways', love: 'How close you two are', play: 'The Arcade, tricks and a toy', wear: 'What your friend wears', room: 'Walls, floor, window, decorations', more: 'This device, sharing, starting again' };
+const MNOTE = {
+  today: () => now().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' }),
+  cal: () => { if (!FT().cal.length) return 'Connect Google, iPhone or Outlook'; const n = fitEvents().length; return n ? `${plural(n, 'thing')} on today` : 'Nothing on today'; },
+  fit: () => { const F = FT(), m = FIT.missing(F.items); if (m.length) return F.items.length ? `Add ${m.join(' and ')}` : 'Add a few of your clothes'; const D = fitDay(), o = D && D.list[D.at % Math.max(1, D.list.length)]; return o ? o.name : 'No outfit fits today'; },
+  food: () => { const F = FD(), p = F.plan[fitDate()]; return p && foodName(p.d) ? (p.d === 'out' || p.d === 'left' ? `${foodName(p.d)} tonight` : `${foodName(p.d)} tonight`) : F.dishes.length ? 'Nothing planned for tonight' : 'Add the dinners you make'; },
+  alarms: () => { const t = Date.now(), n = nextAlarm(t), a = n ? new Date(n) : null, k = S.alarms.length; return a ? `Next: ${n - t < 864e5 ? '' : DN[a.getDay()] + ' '}${fmt(a.getHours(), a.getMinutes())}` : k ? 'None switched on' : 'None yet'; },
+  night: () => S.from === S.to ? 'No bedtime set' : `Bed at ${fmt(S.from, 0)}, up at ${fmt(S.to, 0)}`,
+  sound: () => S.amb.on ? 'Sleep sounds are playing' : '',
+  clock: () => `${(FACES.find(f => f[0] === S.face) || FACES[0])[1]} face${S.secs ? ', with seconds' : ''}`,
+  pet: () => `${SP[S.sp].cols[S.col] ? SP[S.sp].cols[S.col].n : SP[S.sp].n}, ${stageWord()}`,
+  love: () => { const l = loveLevel(); return `${LOVE[l][1]}, ${l + 1} of ${LOVE.length} hearts`; },
+  play: () => `Arcade level ${arcLevel()}, ${plural(S.arc.coins, 'coin')}`,
+  wear: () => SLOTS.every(([k]) => S.look[k] === 'auto') ? 'Dresses itself' : 'Dressed the way you chose',
+  more: () => `Edition ${EDITION}${soundOn() ? '' : ', sound needs one tap'}` };
+const menuNote = k => { let t = ''; try { t = MNOTE[k] ? MNOTE[k]() : ''; } catch (e) { t = ''; } return t || MSAY[k]; };
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500-6.500 6.500"/></svg>', BACKV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.500L8.500 12l6.500 6.500"/></svg>';
+const hrow = (k, here) => `<button class="hrow" data-tab="${k}"${here ? ' aria-current="page"' : ''}>${k === 'pet' ? `<i class="hico pet">${petSVG(LOOK)}</i>` : `<i class="hico" style="background:${MICO[k][0]}">${MICO[k][1]}</i>`}<span class="htxt"><b>${esc(k === 'pet' && S.name ? S.name : TABNAME[k])}</b><small>${esc(menuNote(k))}</small></span>${CHEV}</button>`;
+const menuRows = here => MENU.map(([h, l]) => `<div class="h">${h}</div><div class="card">${l.map(k => hrow(k, k === here)).join('')}</div>`).join('');
+const tabMenu = () => `<div class="hub">${menuRows()}</div>`;
+// Where a page is inside itself: its name there, the action that leads one step up, and the name of what is up there.
+// Nothing at a page's own top. Each line follows the page's own drawing, so the bar and the page cannot disagree.
+function subNav() {
+  const P = TABNAME[tab];
+  if (tab === 'alarms') return CLK === 'clock' ? ['The iPhone\u2019s Clock', 'guide,back', P] : CLK === 'stay' ? ['Open all night', 'guide,back', P] : ED ? [ED.id ? 'Alarm' : 'New alarm', 'e,cancel', P] : null;
+  if (tab === 'today') return CD ? [CD.id ? CD.label || 'A day' : 'A new day', 'd,cancel', P] : TV === 'write' ? ['Notes for someone', 'tv,', P] : TV === 'kept' && S.post.kept.length ? ['Notes you kept', 'tv,', P] : null;
+  if (tab === 'fit') return FV === 'add' ? ['Add clothes', 'fit,go,', P] : FV === 'piece' && FE ? [FE.id ? FE.name : 'New piece', 'fit,go,' + (FE.id ? 'mine' : 'add'), FE.id ? 'Your clothes' : 'Add clothes'] : FV === 'mine' ? ['Your clothes', 'fit,go,', P] : FV === 'cal' ? ['Calendar link', 'fit,go,', P] : FV === 'wx' ? ['Weather', 'fit,go,', P] : null;
+  if (tab === 'cal') { const n = FT().cal.length; return CV === 'src' ? ['Calendars', 'cal,page,', P] : CV === 'add' ? ['Add a calendar', 'cal,page,' + (n ? 'src' : ''), n ? 'Calendars' : P] : null; }
+  if (tab === 'food') return FOV === 'dishes' ? ['Our dinners', 'food,go,', P] : FOV === 'dish' && FOE ? [FOE.id ? FOE.n || 'Dinner' : 'New dinner', 'food,go,dishes', 'Our dinners'] : FOV === 'pick' && cOf(FOD) ? ['Dinner for ' + cOf(FOD).toLocaleDateString('en-CA', { weekday: 'long' }), 'food,go,', P] : null;
+  return null;
+}
+const DRAW = { menu: tabMenu, today: tabToday, alarms: tabAlarms, love: tabLove, play: tabPlay, pet: tabPet, wear: tabWear, room: tabRoom, clock: tabClock, sound: tabSound, night: tabNight, more: tabMore };
 
 // What a day is for, in whole words, as it reads after "for": "a good match for a date", "for the weekend".
 const OCCFOR = { Everyday: 'an everyday day', Work: 'work', Dinner: 'dinner', Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Travel: 'travelling', Active: 'being active', Weekend: 'the weekend', 'At home': 'a day at home' }, occFor = o => OCCFOR[o] || String(o).toLowerCase();
@@ -4329,7 +4409,7 @@ function tabFit() {
 }
 const fitNote = () => '<p class="hint">Worked out on this device from colour, warmth and how dressy the day is. No AI is used. Your clothes and photos stay here.</p>';
 const fitBoardDemo = () => { const L = [['Wool coat', 'Camel'], ['Sweater', 'Navy'], ['Jeans', 'Denim blue'], ['Chelsea boots', 'Dark brown']].map(([n, c], k) => ({ ...PIECE[n], id: 'x' + k, colour: c })); return `<div class="fboard demo" aria-hidden="true">${FIT.arrange(L, i => FIT.draw(i).ratio).map(p => `<img src="${esc(FIT.draw(L.find(q => q.id === p.id)).thumb)}" alt="" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;width:${p.w.toFixed(1)}%">`).join('')}</div>`; };
-const fitBack = (to = '') => `<div class="acts"><button class="btn" data-act="fit,go,${to}">Back</button></div>`;
+const fitBack = () => '';      // the bar at the top of the sheet carries the one Back now (Edition 20)
 function fitAdd() {
   return '<p class="hint ftop">Pick what it is, then its colour.</p>' + PIECES.map(([h, l]) => `<div class="h">${h}</div><div class="card"><div class="fgrid">${l.map(([n]) => `<button class="pick" data-act="fit,new,${n}"><i class="fart"><img alt="" src="${esc(FIT.draw({ ...PIECE[n], colour: 'Taupe' }).thumb)}"></i>${n}</button>`).join('')}</div></div>`).join('') + fitBack();
 }
@@ -4343,7 +4423,7 @@ function fitEdit() {
     + `<div class="acts"><button class="btn go" data-act="fit,save">${e.id ? 'Save' : 'Add it'}</button>${e.id ? '<button class="btn bad" data-act="fit,del">Delete</button>' : ''}<button class="btn" data-act="fit,go,${e.id ? 'mine' : 'add'}">Cancel</button></div>`;
 }
 function fitMine() {
-  const l = FT().items; return `<div class="card">${l.length ? `<div class="fgrid">${l.map(i => `<button class="pick${i.away ? ' faway' : ''}" data-act="fit,edit,${i.id}"><i class="fart"><img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}"></i>${esc(i.colour)} ${esc(i.name.toLowerCase())}${i.away ? ' (wash)' : ''}</button>`).join('')}</div>` : '<div class="row"><span>Nothing here yet</span></div>'}</div><div class="acts"><button class="btn go" data-act="fit,go,add">Add clothes</button><button class="btn" data-act="fit,go,">Back</button></div>`;
+  const l = FT().items; return `<div class="card">${l.length ? `<div class="fgrid">${l.map(i => `<button class="pick${i.away ? ' faway' : ''}" data-act="fit,edit,${i.id}"><i class="fart"><img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}"></i>${esc(i.colour)} ${esc(i.name.toLowerCase())}${i.away ? ' (wash)' : ''}</button>`).join('')}</div>` : '<div class="row"><span>Nothing here yet</span></div>'}</div><div class="acts"><button class="btn go" data-act="fit,go,add">Add clothes</button></div>`;
 }
 function fitCal() {
   const F = FT(), n = F.cal.length, ev = fitEvents();
@@ -4355,7 +4435,7 @@ function fitCal() {
 }
 function fitWhere() {
   const F = FT(), c = place()[0], w = fitWx();
-  return `<div class="card">${F.at ? '<div class="row"><span>Using where you are</span><button class="btn soft" data-act="fit,unhere">Use a city</button></div>' : stp('City', esc(c || 'None'), 'data-act="fit,city,-1"', 'data-act="fit,city,1"')}<div class="row"><span>${w ? `${w.now}\u00B0, feels like ${w.nowFeels}\u00B0` : 'No weather yet'}<small>${w ? `High ${w.hi}\u00B0, low ${w.lo}\u00B0` : 'It needs a signal.'}</small></span><button class="btn soft" data-act="fit,rewx">Check again</button></div></div><div class="acts">${F.at || !navigator.geolocation ? '' : '<button class="btn go" data-act="fit,here">Use where I am</button>'}<button class="btn" data-act="fit,go,">Back</button></div><p class="hint">The clock asks open-meteo.com for the weather near there. Where you are is rounded to about a kilometre, and nothing else is sent. The city is also the one the window\u2019s sky follows.</p>`;
+  return `<div class="card">${F.at ? '<div class="row"><span>Using where you are</span><button class="btn soft" data-act="fit,unhere">Use a city</button></div>' : stp('City', esc(c || 'None'), 'data-act="fit,city,-1"', 'data-act="fit,city,1"')}<div class="row"><span>${w ? `${w.now}\u00B0, feels like ${w.nowFeels}\u00B0` : 'No weather yet'}<small>${w ? `High ${w.hi}\u00B0, low ${w.lo}\u00B0` : 'It needs a signal.'}</small></span><button class="btn soft" data-act="fit,rewx">Check again</button></div></div>${F.at || !navigator.geolocation ? '' : '<div class="acts"><button class="btn go" data-act="fit,here">Use where I am</button></div>'}<p class="hint">The clock asks open-meteo.com for the weather near there. Where you are is rounded to about a kilometre, and nothing else is sent. The city is also the one the window\u2019s sky follows.</p>`;
 }
 // The small card on Today, once there is an outfit to show.
 function fitCard() {
@@ -4574,7 +4654,7 @@ function calAddPage() {
     + `<div class="seg cseg">${[['google', 'Google'], ['apple', 'iPhone'], ['outlook', 'Outlook']].map(([v, l]) => `<button data-act="cal,svc,${v}" aria-pressed="${CSVC === v}">${l}</button>`).join('')}</div>`
     + `<div class="h">${name}</div><div class="card"><ol class="fhow">${steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="fsmall">${note}</p></div>`
     + `<div class="card"><div class="row col"><label for="cal-link">Its link</label><textarea id="cal-link" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here"></textarea></div><div class="row col"><label for="cal-name">A name for it, if you like</label><input type="text" id="cal-name" maxlength="24" autocomplete="off" placeholder="School, work, ours"></div></div>`
-    + `<div class="acts"><button class="btn go" data-act="cal,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add calendar</button><button class="btn" data-act="cal,page,${F.cal.length ? 'src' : ''}">Back</button></div>`
+    + `<div class="acts"><button class="btn go" data-act="cal,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add calendar</button></div>`
     + (F.cal.length >= 5 ? '<p class="hint">Five calendars at most. Remove one to add another.</p>' : '')
     + '<p class="hint">The link is kept on this device. To read it, the clock sends it to its own website, which opens the calendar and sends back the titles and times, and keeps nothing. It is only read, never changed.</p>';
 }
@@ -4582,7 +4662,7 @@ function calManage() {
   const F = FT(), C = CT(), e = calKept();
   const rows = F.cal.map((u, i) => { const n = e ? Object.keys(e.by[i] || {}).reduce((s, q) => s + (Array.isArray(e.by[i][q]) ? e.by[i][q].length : 0), 0) : -1; return `<div class="row"><i class="cdot cbig" style="--c:${CALCOL[i % CALCOL.length]}"></i><span>${esc(calName(u, i))}<small>${esc(C.bad[u] || (n < 0 ? 'Reading it\u2026' : n ? `${plural(n, 'thing')} in the weeks read so far.` : 'Read. Nothing in the weeks read so far.'))}</small></span><button class="btn bad" data-act="cal,rm,${i}">Remove</button></div>`; }).join('');
   return `<div class="card">${rows || '<div class="row"><span>No calendar connected yet</span></div>'}</div>`
-    + `<div class="acts"><button class="btn go" data-act="cal,page,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add a calendar</button>${F.cal.length ? '<button class="btn" data-act="cal,check">Check again</button>' : ''}<button class="btn" data-act="cal,page,">Back</button></div>`
+    + `<div class="acts"><button class="btn go" data-act="cal,page,add"${F.cal.length >= 5 ? ' disabled' : ''}>Add a calendar</button>${F.cal.length ? '<button class="btn" data-act="cal,check">Check again</button>' : ''}</div>`
     + '<p class="hint">Each calendar has a colour of its own on the page. Removing one here only stops the clock reading it; the calendar itself is not touched. The Outfit page uses the same calendars.</p>';
 }
 // What the Calendar buttons do. False leaves the sheet as it is; null is somebody else's button.
@@ -4626,20 +4706,20 @@ DRAW.cal = tabCal;
 // about what anyone ought to eat). The calendar decides what is suggested: nothing to cook on an evening out, something
 // quick on a busy one. A suggestion is only a suggestion until she keeps it.
 // ============================================================================
-const FOODDEF = { dishes: [], plan: {}, ask: null, extra: [], got: {}, bought: {}, have: [], run: null, day: -1 };
-let FOV = '', FOE = null, FOD = '', foodSeen = null;       // the page of Meals showing, the dinner being edited, the day a dinner is being chosen for
+const FOODDEF = { dishes: [], plan: {}, ask: null, extra: [], got: {}, bought: {}, have: [], run: null, day: -1, told: 0 };
+let FOV = '', FOE = null, FOD = '', FOI = 0, foodSeen = null;       // the page of Meals showing, the dinner being edited, the day a dinner is being chosen for
 // The saved state, made well formed once each time the clock loads it: a damaged save opens as an empty, working page.
 const FD = () => {
   const ob = v => !!v && typeof v === 'object' && !Array.isArray(v), str = (v, n) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : '';
   if (!ob(S.food)) S.food = JSON.parse(JSON.stringify(FOODDEF)); const F = S.food; if (F === foodSeen) return F; foodSeen = F;
-  F.dishes = (Array.isArray(F.dishes) ? F.dishes : []).filter(d => ob(d) && str(d.id, 20) && str(d.n, 40)).slice(0, 60).map(d => ({ id: str(d.id, 20), n: str(d.n, 40), q: !!d.q, need: foodList(Array.isArray(d.need) ? d.need.filter(x => typeof x === 'string').join('\n') : ''), fav: !!d.fav }));
+  F.dishes = (Array.isArray(F.dishes) ? F.dishes : []).filter(d => ob(d) && str(d.id, 20) && str(d.n, 40)).slice(0, 60).map(d => ({ id: str(d.id, 20), n: str(d.n, 40), q: !!d.q, need: foodList(Array.isArray(d.need) ? d.need.filter(x => typeof x === 'string').join('\n') : ''), fav: !!d.fav, good: !!d.good }));
   const ids = new Set(F.dishes.map(d => d.id)), okd = v => v === 'out' || v === 'left' || ids.has(v), old = cAdd(fitDate(), -21), plan = {};
   if (ob(F.plan)) for (const k in F.plan) if (cOf(k) && k >= old && ob(F.plan[k]) && okd(F.plan[k].d)) plan[k] = { d: F.plan[k].d };
   F.plan = plan; let ask = null; if (ob(F.ask)) for (const k in F.ask) if (cOf(k) && ob(F.ask[k]) && okd(F.ask[k].d)) (ask = ask || {})[k] = { d: F.ask[k].d, i: Math.max(0, F.ask[k].i | 0) };
   F.ask = ask; F.extra = (Array.isArray(F.extra) ? F.extra : []).filter(x => ob(x) && str(x.n, 40)).slice(0, 80).map((x, i) => ({ id: str(x.id, 20) || 'x' + i, n: str(x.n, 40), done: !!x.done }));
   const flat = (o, f) => { const r = {}; if (ob(o)) for (const k in o) if (k.length <= 40 && f(o[k])) r[k] = o[k]; return r; };
   F.got = flat(F.got, v => v === 1 || v === true); F.bought = flat(F.bought, v => !!cOf(v)); F.have = [...new Set((Array.isArray(F.have) ? F.have : []).map(x => str(x, 40).toLowerCase()).filter(x => x && !/[,\n]/.test(x)))].slice(0, 80);
-  F.run = ob(F.run) && cOf(F.run.d) && F.run.d >= fitDate() && F.run.at >= 0 && F.run.at < 1440 ? { d: F.run.d, at: F.run.at | 0 } : null; F.day = [0, 1, 2, 3, 4, 5, 6].includes(F.day) ? F.day : -1;
+  F.run = ob(F.run) && cOf(F.run.d) && F.run.d >= fitDate() && F.run.at >= 0 && F.run.at < 1440 ? { d: F.run.d, at: F.run.at | 0 } : null; F.day = [0, 1, 2, 3, 4, 5, 6].includes(F.day) ? F.day : -1; F.told = Number.isInteger(F.told) && F.told > 0 ? F.told : 0;
   return F;
 };
 // What a dinner needs, as she typed it: one thing to a line, or with commas between. Nothing is added and nothing is counted.
@@ -4662,12 +4742,12 @@ function foodEvening(k) {
   return ['free', FT().cal.length && calKnown(k) ? 'A free evening' : ''];
 }
 // The dinners that would suit a day, best first: not one already had this week, not the same as the day before or after,
-// on a free evening not one of the quick ones, favourites ahead of the rest, and beyond that an order that is the same
-// every time for the same day.
+// on a free evening not one of the quick ones, favourites ahead of the rest, then the healthy ones, and beyond that an
+// order that is the same every time for the same day.
 function foodOrder(k, kind, used, ask) {
   const F = FD(), near = new Set([-1, -2, 1].flatMap(n => [(F.plan[cAdd(k, n)] || {}).d, ((ask || {})[cAdd(k, n)] || {}).d])), day = dayNo(cOf(k));
   const quick = F.dishes.filter(d => d.q), from = kind === 'quick' && quick.length ? quick : F.dishes;
-  const rank = d => (used.has(d.id) ? 8 : 0) + (near.has(d.id) ? 4 : 0) + (kind !== 'quick' && d.q ? 2 : 0) + (d.fav ? 0 : 1) + hash(day, foodNum(d.id)) * .99;      // the quick ones are saved for the evenings that need them
+  const rank = d => (used.has(d.id) ? 32 : 0) + (near.has(d.id) ? 16 : 0) + (kind !== 'quick' && d.q ? 8 : 0) + (d.fav ? 0 : 4) + (d.good ? 0 : 2) + hash(day, foodNum(d.id)) * .99;      // the quick ones are saved for the evenings that need them
   return [...from].sort((a, b) => rank(a) - rank(b));
 }
 const foodUsed = (skip, ask) => { const F = FD(), u = new Set(); for (const k of foodWeek()) if (k !== skip) { const d = (F.plan[k] || (ask || {})[k] || {}).d; if (d) u.add(d); } return u; };
@@ -4689,13 +4769,13 @@ function foodAgain(k) {
 // ---- the grocery list ---------------------------------------------------------------
 const AISLES = ['Produce', 'Meat and fish', 'Dairy and eggs', 'Bakery', 'Pantry', 'Frozen', 'Drinks', 'Household', 'Other'];
 // Where in the shop a thing is likely to be, going by its name. Anything it cannot place goes under Other.
-const AISLERE = [['Frozen', /frozen|ice cream/], ['Pantry', /canned|tinned|\bcan of\b|sauce|soup|paste|powder|coconut milk|peanut butter|salsa/],
+const AISLERE = [['Frozen', /frozen|ice cream|edamame/], ['Pantry', /canned|tinned|\bcan of\b|sauce|soup|paste|powder|coconut milk|peanut butter|salsa/],
   ['Household', /paper towel|toilet paper|soap|detergent|shampoo|toothpaste|\bfoil\b|garbage bag|sponge|tissue|light ?bulb|batter(y|ies)/],
-  ['Produce', /apple|banana|berr(y|ies)|lemon|lime|orange|grape|tomato|potato|onion|garlic|pepper(?!oni|corn)|carrot|celery|lettuce|salad|spinach|kale|broccoli|asparagus|green bean|cucumber|zucchini|mushroom|avocado|basil|cilantro|parsley|ginger|vegetable|fruit|squash|cabbage|\bherbs?\b|\bcorn\b|\bpeas?\b/],
+  ['Produce', /apple|banana|berr(y|ies)|lemon|lime|orange|grape|tomato|potato|onion|garlic|pepper(?!oni|corn)|carrot|celery|lettuce|salad|spinach|kale|broccoli|asparagus|green bean|cucumber|zucchini|mushroom|avocado|basil|cilantro|parsley|ginger|vegetable|fruit|squash|cabbage|cauliflower|tofu|hummus|\bherbs?\b|\bcorn\b|\bpeas?\b/],
   ['Meat and fish', /chicken|beef|pork|sausage|bacon|\bham\b|turkey|lamb|steak|salmon|\bfish\b|shrimp|tuna|deli meat|pepperoni|meatball/],
-  ['Dairy and eggs', /milk|cheese|parmesan|mozzarella|butter|yogh?urt|cream|\beggs?\b/], ['Bakery', /bread|\bbuns?\b|bagel|tortilla|pita|naan|dough|croissant|muffin/],
+  ['Dairy and eggs', /milk|cheese|parmesan|mozzarella|feta|butter|yogh?urt|cream|\beggs?\b/], ['Bakery', /bread|\bbuns?\b|bagel|tortilla|\bwraps?\b|pita|naan|dough|croissant|muffin/],
   ['Drinks', /juice|coffee|\btea\b|soda|\bwater\b|wine|beer/],
-  ['Pantry', /pasta|spaghetti|noodle|\brice\b|flour|sugar|\bsalt\b|\boil\b|vinegar|bean|chickpea|lentil|curry|spice|cereal|\boats?\b|jam|honey|stock|broth|cracker|chips|\bnuts?\b/]];
+  ['Pantry', /pasta|spaghetti|noodle|\brice\b|flour|sugar|\bsalt\b|\boil\b|vinegar|bean|chickpea|lentil|curry|spice|cereal|\boats?\b|quinoa|barley|couscous|olives?|jam|honey|stock|broth|cracker|chips|\bnuts?\b/]];
 const foodAisle = n => { const s = String(n).toLowerCase(); return (AISLERE.find(r => r[1].test(s)) || ['Other'])[0]; };
 // What the dinners kept for the week ahead need, less what is always in the house and what has been bought for them already.
 function foodNeeds() {
@@ -4754,28 +4834,61 @@ function foodRunCard() {
 function tabFood() {
   const F = FD(); if (FOV === 'dishes') return foodDishes(); if (FOV === 'dish' && FOE) return foodEditor(); if (FOV === 'pick' && cOf(FOD)) return foodPick();
   setTimeout(calFetch, 0); const n = F.dishes.length, asking = !!F.ask;
-  const intro = n ? '' : '<div class="card"><div class="row col"><b class="ftitle">What\u2019s for dinner?</b><small>Add the dinners you make. Then this page can plan the week from them, going by what is on your calendar, and write the grocery list.</small></div></div><div class="acts"><button class="btn go" data-act="food,new">Add a dinner</button><button class="btn" data-act="food,starter">Add a few to begin with</button></div>';
+  const intro = n ? '' : '<div class="card"><div class="row col"><b class="ftitle">What\u2019s for dinner?</b><small>Add the dinners you make, or begin with a few healthy ideas. Then this page can plan the week from them, going by what is on your calendar, and write the grocery list.</small></div></div><div class="acts"><button class="btn go" data-act="food,new">Add a dinner</button><button class="btn" data-act="food,starter">Add a few to begin with</button></div>';
   return intro + `<div class="h">Dinners, the week ahead</div><div class="card mweek" id="food-week">${foodWeekCard()}</div>`
     + `<div class="acts">${asking ? '<button class="btn go" data-act="food,keepall">Keep all</button><button class="btn" data-act="food,drop">Clear suggestions</button>' : `<button class="btn go" data-act="food,suggest"${n ? '' : ' disabled'}>Suggest dinners</button>`}<button class="btn" data-act="food,go,dishes">Our dinners (${n})</button></div>`
-    + '<p class="hint">Suggestions go by your calendar: nothing to cook on an evening out, something quick on a busy one. Nothing is planned until you keep it.</p>'
+    + '<p class="hint">Suggestions go by your calendar: nothing to cook on an evening out, something quick on a busy one. Your favourites come first, then the healthy ones. Nothing is planned until you keep it.</p>'
+    + '<div class="card" id="food-water"><div class="row"><span>To drink<small>Canada\u2019s food guide says it in a few words: make water your drink of choice.</small></span><b>Water</b></div></div>'
     + foodListCard() + foodRunCard()
-    + '<p class="hint">Worked out on this device from your own dinners and your calendar. No AI is used, no amounts are made up, and nothing here says what anyone ought to eat.</p>';
+    + '<p class="hint">Worked out on this device from your dinners and your calendar. No AI is used and no amounts are made up. The healthy ideas are ideas, not advice about what anyone ought to eat.</p>';
 }
-const FOODSTART = [['Spaghetti with tomato sauce', 1, 'spaghetti, tomato sauce, garlic, parmesan'], ['Chicken stir-fry', 1, 'chicken, mixed vegetables, soy sauce, rice'], ['Tacos', 1, 'tortillas, ground beef, lettuce, tomatoes, cheese, salsa'],
-  ['Sausages and roast vegetables', 0, 'sausages, potatoes, peppers, onions'], ['Lemon chicken with rice', 0, 'chicken, lemons, rice, green beans'], ['Vegetable curry', 0, 'chickpeas, coconut milk, curry paste, spinach, rice'],
-  ['Salmon with potatoes', 0, 'salmon, potatoes, asparagus'], ['Chili', 0, 'ground beef, kidney beans, canned tomatoes, onions, chili powder'], ['Grilled cheese and tomato soup', 1, 'bread, cheese, tomato soup'],
-  ['Omelette and salad', 1, 'eggs, cheese, salad greens'], ['Homemade pizza', 0, 'pizza dough, tomato sauce, mozzarella, pepperoni'], ['Soup and sandwiches', 1, 'soup, bread, deli meat, cheese']];
+// Healthy ideas (Cole, 1 Jan 2027: "have super healthy recommendations"). Dinners in the pattern of Canada's food guide:
+// plenty of vegetables, whole grains, protein foods (from plants often). A name, whether it is quick, and what it needs as
+// names only. They are ideas to pick from: nothing here says what anyone ought to eat, and no amounts are made up.
+// The first twelve are what "Add a few to begin with" puts in.
+const FOODGOOD = [['Lentil and vegetable soup', 0, 'lentils, carrots, celery, onion, canned tomatoes, spinach, whole-grain bread'], ['Salmon, brown rice and broccoli', 0, 'salmon, brown rice, broccoli, lemon'],
+  ['Chickpea and spinach curry', 0, 'chickpeas, spinach, canned tomatoes, onion, curry paste, brown rice'], ['Tofu and vegetable stir-fry', 1, 'tofu, mixed vegetables, soy sauce, ginger, brown rice'],
+  ['Black bean tacos', 1, 'black beans, whole-grain tortillas, lettuce, tomatoes, avocado, salsa'], ['Whole-grain pasta with vegetables', 1, 'whole-grain pasta, canned tomatoes, zucchini, peppers, garlic'],
+  ['Sheet-pan chicken and vegetables', 0, 'chicken, sweet potatoes, broccoli, olive oil'], ['Quinoa bowl with roasted vegetables', 0, 'quinoa, sweet potatoes, chickpeas, kale, lemon'],
+  ['Turkey and bean chili', 0, 'ground turkey, kidney beans, canned tomatoes, peppers, onion'], ['Eggs in tomato sauce', 1, 'eggs, canned tomatoes, peppers, onion, whole-grain bread'],
+  ['Greek salad with chicken', 1, 'chicken, cucumber, tomatoes, olives, feta, whole-grain pita'], ['Baked fish, potatoes and green beans', 0, 'white fish, potatoes, green beans, lemon'],
+  ['Minestrone', 0, 'white beans, whole-grain pasta, carrots, celery, canned tomatoes, zucchini'], ['Vegetable omelette and salad', 1, 'eggs, spinach, mushrooms, salad greens, whole-grain bread'],
+  ['Tuna and white bean salad', 1, 'canned tuna, white beans, salad greens, tomatoes, lemon'], ['Dal with brown rice', 0, 'red lentils, onion, garlic, canned tomatoes, spinach, brown rice'],
+  ['Stuffed peppers', 0, 'peppers, brown rice, black beans, canned tomatoes, cheese'], ['Chicken, barley and vegetable soup', 0, 'chicken, barley, carrots, celery, onion'],
+  ['Burrito bowl', 1, 'brown rice, black beans, corn, tomatoes, lettuce, salsa'], ['Shrimp and vegetable stir-fry', 1, 'shrimp, mixed vegetables, garlic, soy sauce, brown rice'],
+  ['Hummus and roasted vegetable wraps', 1, 'whole-grain wraps, hummus, peppers, zucchini, spinach'], ['Sweet potato and black bean chili', 0, 'sweet potatoes, black beans, canned tomatoes, onion, peppers'],
+  ['Noodle bowl with vegetables and edamame', 1, 'whole-grain noodles, edamame, carrots, cucumber, soy sauce, sesame oil'], ['Roasted vegetables and chickpeas', 0, 'chickpeas, cauliflower, carrots, red onion, olive oil, whole-grain couscous']];
+const FOODSTART = FOODGOOD.slice(0, 12);
+const LEAF = '<svg class="leaf" viewBox="0 0 24 24" role="img" aria-label="A healthy one"><path d="M5 19.500c0-8.500 5-13.500 14.500-14.500 0 9.500-5 14.500-13.500 14.500ZM5 19.500l7.500-7.500"/></svg>';
+// The ideas that are not among her dinners yet, five at a time.
+const foodIdeasLeft = () => { const have = new Set(FD().dishes.map(d => d.n.toLowerCase())); return FOODGOOD.map((x, i) => [i, x]).filter(q => !have.has(q[1][0].toLowerCase())); };
+function foodIdeasCard() {
+  const left = foodIdeasLeft(); if (!left.length || FD().dishes.length >= 60) return '';
+  const at = FOI % left.length, show = Array.from({ length: Math.min(5, left.length) }, (_, k) => left[(at + k) % left.length]);
+  return `<div class="h">Healthy ideas</div><div class="card" id="food-ideas">${show.map(([i, x]) => `<div class="row"><span>${esc(x[0])}<small>${x[1] ? 'Quick. ' : ''}Needs ${esc(x[2])}.</small></span><button class="btn soft" data-act="food,idea,${i}" aria-label="Add ${esc(x[0])}">Add</button></div>`).join('')}</div>`
+    + (left.length > 5 ? '<div class="acts"><button class="btn" data-act="food,ideas">More ideas</button></div>' : '')
+    + '<p class="hint">In the pattern of Canada\u2019s food guide: plenty of vegetables, whole grains, and protein foods, from plants often. They are ideas to pick from, not advice.</p>';
+}
+// Once, early in the evening, when a dinner at home is planned: the friend says what it is, and puts in a word for water.
+const FOODSAY = ['Tonight it\u2019s {d}. A glass of water goes well with it.', '{d} for dinner tonight. I\u2019ll have my water too.', 'Dinner tonight is {d}. Water for both of us?'];
+function foodSayDue() {
+  if (!S.chat || S.focus || !S.hatched) return false; const d = now(), h = d.getHours() + d.getMinutes() / 60; if (h < 17 || h >= 19.5) return false;
+  const F = FD(), p = F.plan[fitDate(d)]; return !!p && p.d !== 'out' && !!foodName(p.d) && F.told !== dayNo(d);
+}
+async function foodSay() { const F = FD(), p = F.plan[fitDate()]; if (!p) return; F.told = dayNo(now()); save(); pose('wave'); say(pick(FOODSAY).replace('{d}', foodName(p.d)), 7500); await nap(2600); }
 function foodDishes() {
   const F = FD();
-  return `<div class="card">${F.dishes.length ? F.dishes.map(d => `<div class="row"><span>${esc(d.n)}<small>${d.q ? 'Quick. ' : ''}${d.need.length ? 'Needs ' + esc(d.need.join(', ')) + '.' : 'Nothing listed for it yet.'}</small></span><button class="btn soft" data-act="food,edit,${esc(d.id)}" aria-label="Edit ${esc(d.n)}">Edit</button></div>`).join('') : '<div class="row"><span>No dinners yet<small>Add the ones you make.</small></span></div>'}</div>`
-    + `<div class="acts"><button class="btn go" data-act="food,new"${F.dishes.length >= 60 ? ' disabled' : ''}>Add a dinner</button>${F.dishes.length < 3 ? '<button class="btn" data-act="food,starter">Add a few to begin with</button>' : ''}<button class="btn" data-act="food,go,">Back</button></div>`
-    + '<p class="hint">\u201CAdd a few to begin with\u201D puts in twelve everyday dinners with what they need. They are only a start: change or delete any of them.</p>';
+  return `<div class="card">${F.dishes.length ? F.dishes.map(d => `<div class="row"><span>${esc(d.n)}${d.good ? LEAF : ''}<small>${d.q ? 'Quick. ' : ''}${d.need.length ? 'Needs ' + esc(d.need.join(', ')) + '.' : 'Nothing listed for it yet.'}</small></span><button class="btn soft" data-act="food,edit,${esc(d.id)}" aria-label="Edit ${esc(d.n)}">Edit</button></div>`).join('') : '<div class="row"><span>No dinners yet<small>Add the ones you make.</small></span></div>'}</div>`
+    + `<div class="acts"><button class="btn go" data-act="food,new"${F.dishes.length >= 60 ? ' disabled' : ''}>Add a dinner</button>${F.dishes.length < 3 ? '<button class="btn" data-act="food,starter">Add a few to begin with</button>' : ''}</div>`
+    + (F.dishes.length < 3 ? '<p class="hint">\u201CAdd a few to begin with\u201D puts in twelve healthy dinners with what they need. They are only a start: change or delete any of them.</p>' : '')
+    + foodIdeasCard();
 }
 function foodEditor() {
   const e = FOE;
   return `<div class="card"><div class="row col"><label for="dish-name">What is it?</label><input type="text" id="dish-name" maxlength="40" autocomplete="off" placeholder="Lemon chicken" value="${esc(e.n)}"></div>`
     + `<div class="row"><span>Quick<small>For evenings with something on.</small></span><button class="sw" role="switch" aria-checked="${!!e.q}" data-act="food,q" aria-label="Quick"></button></div>`
     + `<div class="row"><span>A favourite<small>Suggested ahead of the rest.</small></span><button class="sw" role="switch" aria-checked="${!!e.fav}" data-act="food,fav" aria-label="A favourite"></button></div>`
+    + `<div class="row"><span>A healthy one<small>Suggested next, after your favourites.</small></span><button class="sw" role="switch" aria-checked="${!!e.good}" data-act="food,good" aria-label="A healthy one"></button></div>`
     + `<div class="row col"><label for="dish-need">What it needs</label><textarea id="dish-need" rows="5" autocomplete="off" placeholder="One thing to a line, or with commas between">${esc(e.need)}</textarea></div></div>`
     + `<div class="acts"><button class="btn go" data-act="food,save">${e.id ? 'Save' : 'Add it'}</button>${e.id ? '<button class="btn bad" data-act="food,del">Delete</button>' : ''}<button class="btn" data-act="food,go,dishes">Cancel</button></div>`
     + '<p class="hint">Just the names, as you would write them on a list. They go on the grocery list when this dinner is kept for a day.</p>';
@@ -4785,7 +4898,7 @@ function foodPick() {
   const row = (v, name, sub) => `<div class="row"><span>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><button class="btn ${on(v) ? 'go' : 'soft'}" data-act="food,set,${esc(v)}" aria-pressed="${on(v)}" aria-label="${on(v) ? esc(name) + ', chosen' : 'Choose ' + esc(name)}">${on(v) ? 'Chosen' : 'Choose'}</button></div>`;
   return `<div class="card"><div class="row"><b class="mpickday">${calLong(k)}</b><span class="caway">${calAway(k)}</span></div>${ev.map(e => `<div class="row crow"><i class="cdot" style="--c:${CALCOL[e.src % CALCOL.length]}"></i><span>${esc(e.title)}</span><b class="ctime">${esc(fitTime(e.at))}</b></div>`).join('')}${why && !ev.length ? `<div class="row"><span>${esc(why)}</span></div>` : ''}</div>`
     + `<div class="h">Dinner</div><div class="card" id="food-pick">${F.dishes.map(d => row(d.id, d.n, d.q ? 'Quick' : '')).join('')}${row('out', 'Eating out', 'Nothing to cook, nothing to buy.')}${row('left', 'Leftovers', '')}${row('none', 'Nothing planned', '')}</div>`
-    + `<div class="acts"><button class="btn" data-act="food,go,">Back</button><button class="btn" data-act="food,new">Add a dinner</button></div>`;
+    + `<div class="acts"><button class="btn" data-act="food,new">Add a dinner</button></div>`;
 }
 // Rows for a day's card in the Calendar: the dinner kept for it, and a grocery run noted on it.
 function foodDayRows(k) {
@@ -4796,20 +4909,23 @@ function foodDayRows(k) {
 // On Today: tonight's dinner, and a grocery run if one is noted for today.
 function foodToday() {
   const F = FD(), k = fitDate(), p = F.plan[k], run = foodRun(), r = run && run.d === k ? run : null; if (!p && !r) return '';
-  return `<div class="card" id="food-today">${p ? `<div class="row"><span>Tonight<small>${esc(foodName(p.d))}</small></span><button class="btn soft" data-act="food,open,">Meals</button></div>` : ''}${r ? `<div class="row"><span>Grocery run</span><b class="ctime">${esc(fitTime(r.at))}</b></div>` : ''}</div>`;
+  return `<div class="card" id="food-today">${p ? `<div class="row"><span>Tonight<small>${esc(foodName(p.d))}${p.d === 'out' ? '' : '. Water to drink.'}</small></span><button class="btn soft" data-act="food,open,">Meals</button></div>` : ''}${r ? `<div class="row"><span>Grocery run</span><b class="ctime">${esc(fitTime(r.at))}</b></div>` : ''}</div>`;
 }
 // What the Meals buttons do. False leaves the sheet as it is; null is somebody else's button.
 function foodAct(name, x, y, z) {
   if (name !== 'food') return null; const F = FD(), t = fitDate();
   if (x === 'go') { FOV = y === 'dishes' ? 'dishes' : ''; FOE = null; }
   else if (x === 'open') { tab = 'food'; FOE = null; if (cOf(y)) { FOD = y; FOV = 'pick'; } else FOV = ''; }
-  else if (x === 'new') { if (F.dishes.length >= 60) return false; FOE = { id: '', n: '', q: false, fav: false, need: '', back: FOV === 'pick' ? 'pick' : 'dishes' }; FOV = 'dish'; }
-  else if (x === 'edit') { const d = foodDish(y); if (!d) return false; FOE = { id: d.id, n: d.n, q: d.q, fav: d.fav, need: d.need.join('\n'), back: 'dishes' }; FOV = 'dish'; }
+  else if (x === 'new') { if (F.dishes.length >= 60) return false; FOE = { id: '', n: '', q: false, fav: false, good: false, need: '', back: FOV === 'pick' ? 'pick' : 'dishes' }; FOV = 'dish'; }
+  else if (x === 'edit') { const d = foodDish(y); if (!d) return false; FOE = { id: d.id, n: d.n, q: d.q, fav: d.fav, good: d.good, need: d.need.join('\n'), back: 'dishes' }; FOV = 'dish'; }
   else if (x === 'q' && FOE) FOE.q = !FOE.q;
   else if (x === 'fav' && FOE) FOE.fav = !FOE.fav;
+  else if (x === 'good' && FOE) FOE.good = !FOE.good;
+  else if (x === 'ideas') FOI += 5;
+  else if (x === 'idea') { const i = FOODGOOD[+y]; if (!i || F.dishes.length >= 60 || F.dishes.some(d => d.n.toLowerCase() === i[0].toLowerCase())) return false; F.dishes.push({ id: foodId('g', F.dishes), n: i[0], q: !!i[1], fav: false, good: true, need: foodList(i[2]) }); toast(`${i[0]} added.`); }
   else if (x === 'save' && FOE) {
     const n = String(FOE.n || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!n) { toast('Give it a name first.'); return false; }
-    const d = { id: FOE.id || foodId('d', F.dishes), n, q: !!FOE.q, fav: !!FOE.fav, need: foodList(FOE.need) };
+    const d = { id: FOE.id || foodId('d', F.dishes), n, q: !!FOE.q, fav: !!FOE.fav, good: !!FOE.good, need: foodList(FOE.need) };
     F.dishes = FOE.id ? F.dishes.map(q => q.id === d.id ? d : q) : [...F.dishes, d]; toast(`${n} ${FOE.id ? 'saved' : 'added'}.`); FOV = FOE.back === 'pick' && cOf(FOD) ? 'pick' : 'dishes'; FOE = null;
   }
   else if (x === 'del' && FOE) {
@@ -4817,7 +4933,7 @@ function foodAct(name, x, y, z) {
     F.dishes = F.dishes.filter(q => q.id !== id); for (const [k] of plan) delete F.plan[k]; if (F.ask) { for (const k in F.ask) if (F.ask[k].d === id) delete F.ask[k]; if (!Object.keys(F.ask).length) F.ask = null; } FOE = null; FOV = 'dishes';
     toast(`${was.n} deleted.`, 'Undo', () => { const G = FD(); if (G.dishes.some(q => q.id === id)) return; G.dishes.splice(Math.min(at, G.dishes.length), 0, was); for (const [k, v] of plan) if (!G.plan[k]) G.plan[k] = v; save(); if (sheetOpen && tab === 'food') drawSheet(); });
   }
-  else if (x === 'starter') { const have = new Set(F.dishes.map(d => d.n.toLowerCase())); let n = 0; for (const [nm, q, need] of FOODSTART) if (!have.has(nm.toLowerCase()) && F.dishes.length < 60) { F.dishes.push({ id: foodId('s', F.dishes), n: nm, q: !!q, fav: false, need: foodList(need) }); n++; } toast(n ? `${plural(n, 'dinner')} added. Change or delete any of them under Our dinners.` : 'Those are all there already.'); }
+  else if (x === 'starter') { const have = new Set(F.dishes.map(d => d.n.toLowerCase())); let n = 0; for (const [nm, q, need] of FOODSTART) if (!have.has(nm.toLowerCase()) && F.dishes.length < 60) { F.dishes.push({ id: foodId('s', F.dishes), n: nm, q: !!q, fav: false, good: true, need: foodList(need) }); n++; } toast(n ? `${plural(n, 'dinner')} added. Change or delete any of them under Our dinners.` : 'Those are all there already.'); }
   else if (x === 'pick') { if (!cOf(y)) return false; FOD = y; FOV = 'pick'; }
   else if (x === 'set') { if (!cOf(FOD)) return false; if (y === 'none') delete F.plan[FOD]; else if (y === 'out' || y === 'left' || foodDish(y)) F.plan[FOD] = { d: y }; else return false; if (F.ask) { delete F.ask[FOD]; if (!Object.keys(F.ask).length) F.ask = null; } FOV = ''; }
   else if (x === 'suggest') { if (!F.dishes.length) { toast('Add a dinner or two first.'); return false; } if (!foodSuggest()) toast('Every day this week has a dinner already.'); }
@@ -4845,19 +4961,33 @@ function foodAct(name, x, y, z) {
 sheet.addEventListener('input', e => { if (!FOE) return; if (e.target.id === 'dish-name') FOE.n = e.target.value; else if (e.target.id === 'dish-need') FOE.need = e.target.value; });
 sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'food-item') { e.preventDefault(); const b = sheet.querySelector('[data-act="food,item"]'); if (b) b.click(); } });
 // Dinners, lists and runs go when the clock is wiped or wrapped for someone else.
-function foodWipe() { S.food = JSON.parse(JSON.stringify(FOODDEF)); foodSeen = null; FOV = ''; FOE = null; FOD = ''; }
+function foodWipe() { S.food = JSON.parse(JSON.stringify(FOODDEF)); foodSeen = null; FOV = ''; FOE = null; FOD = ''; FOI = 0; }
 DRAW.food = tabFood;
 // ---- drawing and opening ----------------------------------------------------------
+// The bar at the top: where you are, one Back, and Done. At a page's own top Back leads to the Menu (or to the page a link
+// was followed from); inside a page it leads one step up. On a wide screen the menu is beside the page, so there it only
+// shows inside a page or after a link.
+function drawBar(wide) {
+  const top = sheet.querySelector('.sh-top'), sub = tab === 'menu' ? null : subNav(), from = trail[trail.length - 1];
+  const back = sub ? [`data-act="${sub[1]}"`, sub[2]] : tab === 'menu' ? null : from ? [`data-tab="${from}" data-pop`, TABNAME[from]] : wide ? null : ['data-tab="menu"', 'Menu'];
+  const title = tab === 'menu' ? 'Menu' : sub ? sub[0] : TABNAME[tab], k = [title, back ? back.join() : '', wide].join('|');
+  if (top.dataset.k === k) return;
+  top.dataset.k = k; top.className = 'sh-top' + (tab === 'menu' ? ' root' : '');
+  top.innerHTML = `<div class="nav-l">${back ? `<button class="nav-back" ${back[0]}>${BACKV}<span>${esc(back[1])}</span></button>` : ''}</div><h2 id="sh-title">${esc(title)}</h2><div class="nav-r"><button class="btn go" data-close>Done</button></div>`;
+}
 function drawSheet() {
+  const wide = wideNow(); if (wide && tab === 'menu') tab = own;      // a wide screen has the menu beside every page, never a page of its own
+  sheet.classList.toggle('wide', wide);
+  sheet.classList.toggle('two', WU / HU >= 1.3 && WU - (wide ? 46 : 0) >= 112);      // room for two columns on a page: a wide picture, and what the menu down the side leaves
+  const side = sheet.querySelector('.sh-side'); side.hidden = !wide;
+  if (wide) { const y = side.scrollTop; side.innerHTML = `<h2>Menu</h2>${menuRows(tab)}`; side.scrollTop = y; } else if (side.firstChild) side.innerHTML = '';
   const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : '') + (tab === 'cal' ? '+' + CV + CT().v : '') + (tab === 'food' ? '+' + FOV : ''), same = body.dataset.tab === key;
   const keep = same ? [body.scrollTop, [...body.querySelectorAll('.strip')].map(s => s.scrollLeft)] : null;
-  sheet.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
-  body.dataset.tab = key; body.innerHTML = DRAW[tab]();
+  drawBar(wide); body.dataset.tab = key; body.innerHTML = DRAW[tab]();
   app.style.setProperty('--sth', HU > 140 ? 46 : 33);
   if (keep) { body.scrollTop = keep[0]; body.querySelectorAll('.strip').forEach((s, i) => { s.scrollLeft = keep[1][i] || 0; }); }
   else {
-    body.scrollTop = 0;
-    const t = sheet.querySelector('.tabs'), b = t.querySelector('[aria-selected=true]'); if (b) t.scrollLeft = Math.max(0, b.offsetLeft - t.clientWidth / 2 + b.offsetWidth / 2);
+    body.scrollTop = tab === 'menu' ? menuTop : 0;      // coming back, the Menu is where it was left
     body.querySelectorAll('.strip').forEach(s => { const p = s.querySelector('[aria-pressed=true]'); if (p) s.scrollLeft = Math.max(0, p.offsetLeft - s.offsetLeft - s.clientWidth / 2 + p.offsetWidth / 2); });
   }
   fillMini();
@@ -4878,8 +5008,8 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; CSEL = ''; CM = null; FOV = ''; FOE = null; FOD = ''; sheetOpen = true; hush();
-  sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
+  if (ringing) return; clearTimeout(fitT); tab = t ? keep(t) : wideNow() ? own : 'menu'; trail = []; menuTop = 0; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; CSEL = ''; CM = null; FOV = ''; FOE = null; FOD = ''; sheetOpen = true; hush();
+  sheet.innerHTML = '<nav class="sh-side" aria-label="Menu" hidden></nav><div class="sh-top"></div><div class="sh-body"></div>';
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
 function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; FOV = ''; FOE = null; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
@@ -4948,7 +5078,12 @@ sheet.addEventListener('click', e => {
   if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; FOV = ''; FOE = null; return drawSheet(); }
+  if (D.tab) {
+    // From the Menu, or from the menu down the side, a page is opened afresh. A link inside a page to another page leaves a way back.
+    if (tab === 'menu') menuTop = sheet.querySelector('.sh-body').scrollTop;
+    if ('pop' in D) trail.pop(); else if (tab !== 'menu' && D.tab !== 'menu' && b.closest('.sh-body')) trail.push(tab); else trail = [];
+    tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; FOV = ''; FOE = null; return drawSheet();
+  }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
@@ -4958,7 +5093,7 @@ sheet.addEventListener('click', e => {
   }
   else if (D.tog) { setp(D.tog, !getp(D.tog)); b.setAttribute('aria-checked', !!getp(D.tog)); }
   else if (D.step) { const [k, d, lo, hi, wrap] = D.step.split(','), n = +getp(k) + +d; setp(k, wrap ? (n > +hi ? +lo : n < +lo ? +hi : n) : clamp(n, +lo, +hi)); re = true; }
-  else if (D.act) { if (action(D.act.split(',')) === false) return; re = true; }
+  else if (D.act) { const was = tab; if (action(D.act.split(',')) === false) return; if (tab !== was) { trail.push(was); keep(tab); } re = true; }      // an action that leads to another page ("See it") leaves a way back
   else return;
   save(); apply(); if (re) drawSheet(); else refresh();
 });
@@ -4983,7 +5118,7 @@ function start(hot) {
   const gap = S.beat ? Date.now() - S.beat : 0;
   try { app.classList.toggle('blur', (navigator.hardwareConcurrency || 4) > 4 && (CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-backdrop-filter', 'blur(2px)'))); } catch (e) { }
   if (/kiosk/.test(location.hash)) app.style.cursor = 'none';
-  $('bAl').innerHTML = ICO.alarm; $('bMore').innerHTML = ICO.more; $('tub').innerHTML = TUB; $('desk').innerHTML = STUDYDESK; $('mail').innerHTML = MAILSVG;
+  $('bAl').innerHTML = ICO.alarm; $('bMore').innerHTML = ICO.menu; $('tub').innerHTML = TUB; $('desk').innerHTML = STUDYDESK; $('mail').innerHTML = MAILSVG;
   $('dock').innerHTML = [['food', 'Feed', ICO.feed], ['water', 'Water', ICO.water], ['clean', 'Bath', ICO.bath], ['play', 'Play', ICO.play]].map(([k, l, ic]) =>
     `<button id="c-${k}" aria-label="${l}"><svg class="ring" viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="lv" cx="18" cy="18" r="15.5"/>${ic.replace('<svg ', '<svg x="9.9" y="9.9" width="16.2" height="16.2" ')}</svg><span>${l}</span></button>`).join('');
   stars(); listen(); onWeb(); decay(); apply(); mailShow();
