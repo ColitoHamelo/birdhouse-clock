@@ -21,7 +21,7 @@
    whatever screen it opens on. That one number is what makes it fit any screen.
    --gt --gr --gb --gl are the parts of each edge to keep clear (a notch, a home
    bar, or the corners of a round screen). */
-:root{color-scheme:light;--u:1vmin;--w:100vw;--gt:0px;--gr:0px;--gb:0px;--gl:0px;--fav:#2D6CDF;--fav2:#1F4FAE}
+:root{color-scheme:light;--u:1vmin;--w:100vw;--gt:0px;--gr:0px;--gb:0px;--gl:0px;--fav:#2D6CDF;--fav2:#1F4FAE;--favb:#2D6CDF;--onfav:#fff;--bad:#D8343A;--ok:#1A7F45;--no:#96610F}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#04060d}
 body{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:#16181D;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -52,7 +52,7 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 #rug.rug-runner{border-radius:calc(var(--u)*2.4);width:calc(var(--u)*62);margin-left:calc(var(--u)*-31);height:calc(var(--u)*10.5);bottom:calc(var(--gb) + var(--u)*15.6);background:repeating-linear-gradient(90deg,var(--fav) 0 calc(var(--u)*6),var(--fav2) calc(var(--u)*6) calc(var(--u)*7.4));box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) rgba(20,24,46,.14)}
 
 /* ---- the window, and the sky in it ---- */
-#win{left:calc(var(--gl) + var(--u)*6);right:calc(var(--gr) + var(--u)*6);top:calc(var(--gt) + var(--u)*5);height:calc(var(--u)*var(--wh,39));border-radius:calc(var(--u)*6);overflow:hidden;z-index:9;background:linear-gradient(var(--s0,#1F74E0),var(--s1,#4C9DEE) 58%,var(--s2,#BFE0FA));box-shadow:0 0 0 calc(var(--u)*1.5) var(--trim),0 0 0 calc(var(--u)*1.9) rgba(30,24,20,.1),0 calc(var(--u)*1.4) calc(var(--u)*3.4) calc(var(--u)*1.2) rgba(20,24,46,.2)}
+#win{left:calc(var(--gl) + var(--u)*6);right:calc(var(--gr) + var(--u)*6);top:calc(var(--gt) + var(--u)*5);height:calc(var(--u)*var(--wh,39));border-radius:calc(var(--u)*6);overflow:hidden;z-index:9;background:linear-gradient(var(--s0,#1F74E0) var(--z0,0%),var(--s1,#4C9DEE) var(--z1,58%),var(--s2,#BFE0FA));box-shadow:0 0 0 calc(var(--u)*1.5) var(--trim),0 0 0 calc(var(--u)*1.9) rgba(30,24,20,.1),0 calc(var(--u)*1.4) calc(var(--u)*3.4) calc(var(--u)*1.2) rgba(20,24,46,.2)}
 #win.w-arch{border-radius:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*4) calc(var(--u)*4)}
 #win.w-sharp{border-radius:calc(var(--u)*1.6)}
 #win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 calc(var(--u)*.8) calc(var(--u)*2.4) rgba(8,18,60,.3);pointer-events:none;z-index:5}
@@ -82,6 +82,8 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 #clock{left:0;right:0;top:calc(var(--u)*var(--ct,3.4));text-align:center;color:var(--ink,#fff);z-index:3;pointer-events:none;text-shadow:0 calc(var(--u)*.25) calc(var(--u)*2.6) var(--shade,rgba(6,24,70,.34));transform:translate(var(--jx,0px),var(--jy,0px))}
 #top{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*3.6);height:calc(var(--u)*5.6);font-size:calc(var(--u)*4.1);font-weight:600;letter-spacing:.005em;white-space:nowrap}
 #top span{display:flex;align-items:center;gap:calc(var(--u)*1)}
+/* Small words on the sky get a close, dark edge as well as the soft shadow: the soft one alone spreads too thin under thin letters to help on a pale daytime sky. */
+#top,#time small{text-shadow:0 0 calc(var(--u)*.5) var(--edge,rgba(8,24,70,.6)),0 0 calc(var(--u)*1.3) var(--edge,rgba(8,24,70,.6)),0 calc(var(--u)*.25) calc(var(--u)*2.6) var(--shade,rgba(6,24,70,.34))}
 #top svg{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3);pointer-events:none}
 #top svg.lv8{width:calc(var(--u)*26.6);height:calc(var(--u)*3.1);overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*.35) rgba(16,26,60,.32))}
 .lv8 .h{fill:rgba(255,255,255,.42)}.lv8 .f,.lv8 .p{fill:#FF7C9C}
@@ -89,7 +91,7 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.2)}100%{transform:scale(1)}}
 #app.piled #top{visibility:hidden}
 #time{display:inline-block;font-family:var(--tf);font-weight:var(--tw,300);font-size:calc(var(--u)*var(--ts,24)*var(--tk,1));line-height:1.04;letter-spacing:var(--tl,-.035em);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-#time small{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-size:max(.17em,calc(var(--u)*3.6));font-weight:600;letter-spacing:.02em;margin-left:.08em}
+#time small{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;font-size:max(.17em,calc(var(--u)*3.6),18.7px);font-weight:700;letter-spacing:.02em;margin-left:.08em}
 #time .s{font-size:.36em;opacity:.82;margin-left:.14em}
 #time .col{display:inline-block;transform:translateY(-.07em)}
 #words{font-family:Fraunces,Georgia,serif;font-weight:420;font-size:calc(var(--u)*var(--ts,24)*.4*var(--tk,1));line-height:1.08;letter-spacing:-.012em;padding:calc(var(--u)*2) calc(var(--u)*5) 0;text-wrap:balance}
@@ -231,7 +233,7 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 /* ---- the sheet: alarms and everything that can be changed ---- */
 #sheet{inset:0;z-index:30;display:flex;flex-direction:column;background:var(--paper);color:var(--text);font-size:calc(var(--u)*4.1);padding:var(--gt) var(--gr) 0 var(--gl);
   --paper:#F2F1ED;--card:#FFFFFF;--text:#16181D;--mute:#646973;--line:#E6E3DC;--well:#EEF1F6}
-#app.dark #sheet{--paper:#0F1016;--card:#1B1D26;--text:#F2F3F5;--mute:#9BA1AC;--line:#2A2D38;--well:#262936}
+#app.dark #sheet{--paper:#0F1016;--card:#1B1D26;--text:#F2F3F5;--mute:#9BA1AC;--line:#2A2D38;--well:#262936;--bad:#F0666B;--ok:#4CC27F;--no:#E0A84A}
 #sheet.in{animation:rise .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{transform:translateY(8%);opacity:0}}
 .sh-top{flex:none;display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*3.4) calc(var(--u)*4) calc(var(--u)*2)}
@@ -270,9 +272,9 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none
 .dot{width:calc(var(--u)*10.4);height:calc(var(--u)*10.4);border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);flex:none}
 .dot[aria-pressed=true]{box-shadow:0 0 0 calc(var(--u)*.6) var(--card),0 0 0 calc(var(--u)*1.3) var(--text)}
 .btn{min-height:calc(var(--u)*11.4);padding:0 calc(var(--u)*4.4);border-radius:calc(var(--u)*3.2);background:var(--card);font-weight:600;flex:none}
-.btn.go{background:var(--fav);color:#fff}.btn.soft{background:var(--line)}.btn.bad{color:#D8343A}
+.btn.go{background:var(--favb);color:var(--onfav)}.btn.soft{background:var(--line)}.btn.bad{color:var(--bad)}
 .btn.sq{width:calc(var(--u)*11.4);padding:0;font-size:calc(var(--u)*5.4);line-height:1}
-a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}a.btn.go{color:#fff}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}a.btn.go{color:var(--onfav)}
 /* said plainly: when an alarm can ring */
 .card.truth{box-shadow:inset 0 0 0 calc(var(--u)*.5) #F0B93A}
 .truth b{display:block;margin-bottom:calc(var(--u)*.8)}
@@ -312,12 +314,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .big b{font-size:calc(var(--u)*17);line-height:1;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:.62em;text-align:center}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*1.4);padding:calc(var(--u)*3) calc(var(--u)*3.6)}
 .days button{aspect-ratio:1;border-radius:50%;background:var(--well);font-weight:600}
-.days button[aria-pressed=true]{background:var(--fav);color:#fff}
+.days button[aria-pressed=true]{background:var(--favb);color:var(--onfav)}
 .al{flex:1;text-align:left;display:grid;gap:calc(var(--u)*.4)}
 .al b{font-size:calc(var(--u)*9.4);font-weight:300;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .al b small{font-size:.42em;font-weight:600;letter-spacing:0;display:inline;color:inherit;margin-left:.25em}
 .al.off{opacity:.45}
-.ok{color:#1E8E4E;font-weight:600}.no{color:#B7791F;font-weight:600}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
 #toast{left:50%;bottom:calc(var(--gb) + var(--u)*6);transform:translateX(-50%);z-index:40;background:rgba(18,22,36,.94);color:#fff;border-radius:calc(var(--u)*4);padding:calc(var(--u)*1.2) calc(var(--u)*1.4) calc(var(--u)*1.2) calc(var(--u)*4);font-size:calc(var(--u)*3.9);display:flex;align-items:center;gap:calc(var(--u)*3);width:max-content;max-width:92%}
 #toast button{min-height:calc(var(--u)*9);padding:0 calc(var(--u)*3.4);border-radius:calc(var(--u)*3);background:rgba(255,255,255,.18);font-weight:700}
 
@@ -363,7 +365,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 #say span{display:block}
 #say.ask.on{pointer-events:auto}
 #say .ab{display:flex;gap:calc(var(--u)*2);justify-content:center;margin-top:calc(var(--u)*1.8);padding-bottom:calc(var(--u)*.6)}
-#say .ab button{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4.2);border-radius:calc(var(--u)*4.8);background:var(--fav);color:#fff;font-weight:700;font-size:calc(var(--u)*4)}
+#say .ab button{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4.2);border-radius:calc(var(--u)*4.8);background:var(--favb);color:var(--onfav);font-weight:700;font-size:calc(var(--u)*4)}
 #say .ab button:active{transform:scale(.96)}
 .hearts{display:flex;gap:calc(var(--u)*.6);flex:none}.hearts svg{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3);fill:var(--line)}.hearts .full{fill:#F0567A}
 b.two{text-align:right;flex:none;font-weight:600;line-height:1.3}
@@ -372,7 +374,7 @@ b.two{text-align:right;flex:none;font-weight:600;line-height:1.3}
 #say .who{display:flex;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.8)}
 #say .who input{flex:1;min-width:0;width:calc(var(--u)*40);min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*3);border-radius:calc(var(--u)*3);border:2px solid #D5DAE3;background:#fff;color:#16181D;font:inherit;font-weight:600}
 #say .who input:focus{outline:none;border-color:var(--fav)}
-#say .who button{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4);border-radius:calc(var(--u)*3);background:var(--fav);color:#fff;font-weight:700}
+#say .who button{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*4);border-radius:calc(var(--u)*3);background:var(--favb);color:var(--onfav);font-weight:700}
 #say .who+.ab{flex-wrap:wrap}#say .who+.ab button{background:#EEF1F6;color:#16181D;padding:0 calc(var(--u)*3)}
 
 /* ---- edition 5: on a phone ---- */
@@ -389,7 +391,7 @@ html.app body{touch-action:pan-x pan-y}
 #inst svg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em}
 #inst .ab{display:flex;gap:calc(var(--u)*2);justify-content:flex-end;margin-top:.9em}
 #inst .ab button{min-height:max(calc(var(--u)*10),44px);padding:0 1.2em;border-radius:99px;font-weight:700;background:#EEF1F6;color:#16181D}
-#inst .ab button.go{background:var(--fav);color:#fff}
+#inst .ab button.go{background:var(--favb);color:var(--onfav)}
 #inst .ab button:active{transform:scale(.96)}
 
 /* ---- edition 6: today ---- */
@@ -406,7 +408,7 @@ html.app body{touch-action:pan-x pan-y}
 #note p{margin:0 0 .7em;font-family:Fraunces,Georgia,serif;font-size:max(calc(var(--u)*6),20px);line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere;max-height:calc(var(--u)*56);overflow-y:auto}
 #note i{display:block;font-style:normal;font-weight:600;color:#7A6A55;font-size:max(calc(var(--u)*3.9),15px)}
 #note .ab{display:flex;justify-content:flex-end;margin-top:calc(var(--u)*4)}
-#note .ab button{min-height:max(calc(var(--u)*10),44px);padding:0 1.3em;border-radius:99px;font-weight:700;background:var(--fav);color:#fff;font-size:max(calc(var(--u)*3.9),15px)}
+#note .ab button{min-height:max(calc(var(--u)*10),44px);padding:0 1.3em;border-radius:99px;font-weight:700;background:var(--favb);color:var(--onfav);font-size:max(calc(var(--u)*3.9),15px)}
 .tod .row b{text-align:right;max-width:64%;font-weight:600;line-height:1.3}
 .tod .row:first-child b{max-width:none;text-align:left;font-size:calc(var(--u)*5.6);font-weight:700;letter-spacing:-.015em}
 .tod .moon{display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--u)*1.8)}
@@ -501,7 +503,8 @@ html.app body{touch-action:pan-x pan-y}
 .t-bug{--tc:#3FA66B}.t-pop{--tc:#E7404A}.t-feed{--tc:#F0941F}.t-copy{--tc:#8B5CF6}.t-ttt{--tc:#3F8FD6}.t-rps{--tc:#E0669A}.t-match{--tc:#1FA59A}.t-quick{--tc:#D99A1E}.t-cups{--tc:#A9774A}.t-catch{--tc:#B98A2E}
 .arc-tile b{font-size:calc(var(--u)*4.2);line-height:1.15}
 .arc-tile small{font-size:calc(var(--u)*3.1);color:var(--adim);line-height:1.25}
-.arc-tile.shut{opacity:.6}
+/* A game that is still shut is drawn faint: its picture and its name. The line that says how it opens stays at full strength, to be read. */
+.arc-tile.shut{background:color-mix(in srgb,var(--acard) 62%,transparent)}.arc-tile.shut .arc-ico,.arc-tile.shut b{opacity:.55}
 .arc-tile.apick{box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--coin)}
 .arc-tile em{position:absolute;top:calc(var(--u)*1.8);right:calc(var(--u)*1.8);font-style:normal;font-size:calc(var(--u)*2.7);font-weight:800;background:var(--coin);color:#3A2A00;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*1.6);max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arc-sub{margin:calc(var(--u)*1) 0 0;color:var(--adim);font-size:calc(var(--u)*3.5)}
@@ -595,10 +598,12 @@ html.app body{touch-action:pan-x pan-y}
 /* the Hall of Fame and the prizes */
 .arc-hall,.arc-prizes{display:flex;flex-direction:column}
 .arc-tros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*3)}
-.tro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.5);background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*1.2);opacity:.62}
+.tro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*.5);background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*2) calc(var(--u)*1.2)}
 .tro .acup{width:calc(var(--u)*11);height:calc(var(--u)*11)}
 .tro b{font-size:calc(var(--u)*3.3);line-height:1.15}.tro small{font-size:calc(var(--u)*2.7);color:var(--adim);line-height:1.2}
-.tro.got{opacity:1;--cupc:#FFD24A;--cupd:#C98F12;box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(255,210,74,.5)}
+/* A trophy not won yet has a faint cup and name; the line that says how to win it stays at full strength. */
+.tro:not(.got){background:color-mix(in srgb,var(--acard) 64%,transparent)}.tro:not(.got) .acup,.tro:not(.got) b{opacity:.6}
+.tro.got{--cupc:#FFD24A;--cupd:#C98F12;box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(255,210,74,.5)}
 .arc-stats{background:var(--acard);border-radius:calc(var(--u)*3);padding:calc(var(--u)*.6) calc(var(--u)*3);margin-top:calc(var(--u)*3)}
 #arc h4+.arc-stats{margin-top:0}
 .arc-row{display:flex;justify-content:space-between;gap:calc(var(--u)*3);padding:calc(var(--u)*1.9) 0;font-size:calc(var(--u)*3.6)}
@@ -671,7 +676,7 @@ html.app body{touch-action:pan-x pan-y}
 .cd.out b{color:var(--mute);font-weight:500;opacity:.6}
 .cd.sel{background:var(--well)}
 .cd.sel b{box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--text)}
-.cd.today b,.cs.today b,.cwrow.today .cwday b{background:var(--fav);color:#fff;opacity:1;box-shadow:none}
+.cd.today b,.cs.today b,.cwrow.today .cwday b{background:var(--favb);color:var(--onfav);opacity:1;box-shadow:none}
 .cd.today.sel b{box-shadow:0 0 0 calc(var(--u)*.5) var(--well),0 0 0 calc(var(--u)*1) var(--fav)}
 .cbars{display:flex;justify-content:center;gap:calc(var(--u)*.6);height:calc(var(--u)*1)}
 .cbars s{width:calc(var(--u)*2.3);height:calc(var(--u)*1);border-radius:99px;background:var(--c)}
@@ -715,7 +720,7 @@ html.app body{touch-action:pan-x pan-y}
 .row.mrow>.mday{flex:none;display:grid;justify-items:center;gap:calc(var(--u)*.3);width:calc(var(--u)*9)}
 .mday small{margin:0;font-size:calc(var(--u)*2.9);font-weight:600;color:var(--mute);line-height:1.2}
 .mday b{display:grid;place-items:center;width:calc(var(--u)*7.6);height:calc(var(--u)*7.6);border-radius:50%;font-size:calc(var(--u)*4.1);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
-.mrow.today .mday b{background:var(--fav);color:#fff}
+.mrow.today .mday b{background:var(--favb);color:var(--onfav)}
 .mwhat{flex:1;min-width:0;display:grid;gap:calc(var(--u)*.2);overflow-wrap:anywhere}
 .mwhat b{font-weight:600}.mwhat small{margin:0}
 .mwhat.mnone b{color:var(--mute);font-weight:500}
@@ -727,8 +732,8 @@ html.app body{touch-action:pan-x pan-y}
 .grow{gap:calc(var(--u)*2.6);min-height:calc(var(--u)*11.4)}
 .grow>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .grow.done>span{color:var(--mute);text-decoration:line-through}
-.mchk{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:calc(var(--u)*2.4);box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--mute);color:#fff}
-.mchk[aria-checked=true]{background:var(--fav);box-shadow:none}
+.mchk{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:calc(var(--u)*2.4);box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--mute);color:var(--onfav)}
+.mchk[aria-checked=true]{background:var(--favb);box-shadow:none}
 .mchk::after{content:'';position:absolute;inset:calc(var(--u)*-2)}
 .mchk svg{width:72%;height:72%}
 .msmall{font-size:calc(var(--u)*3.4)}
@@ -792,6 +797,10 @@ const hx = c => { c = c.replace('#', ''); if (c.length === 3) c = [...c].map(x =
 const mix = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const lite = (c, t = .25) => mix(c, '#ffffff', t);
 const dark = (c, t = .2) => mix(c, '#141a2e', t);
+// Words on the favourite colour. White where white can be read on it (4.5 to 1); failing that, white on the same colour
+// up to three tenths deeper; and where even that is not enough (gold), dark words on the colour as it is.
+const lumOf = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, [r, g, b] = hx(c); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+const favInk = c => { for (let i = 0; i <= 5; i++) { const q = i ? dark(c, i * .06) : c; if (1.05 / (lumOf(q) + .05) >= 4.5) return [q, '#fff']; } return [c, '#16181D']; };
 const INK = '#22252E';
 
 const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`;
@@ -1210,8 +1219,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 18;
-const BUILT = 1798764423705;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 19;
+const BUILT = 1798775833872;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -1261,7 +1270,7 @@ const DEF = {
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
   days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, tip15: false, games: {}, hearts: true, rest: 0,
-  arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
+  arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, vol: 100, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
   grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, jar: { day: 0, n: 2 },      // its life: days together, what was done, a keepsake per heart, firsts, today's wish, today's treats
  
   together: { d: 0, s: 0, p: 0, all: 0 },      // time spent together: the day, seconds that day, points given for them, seconds in all
@@ -1298,6 +1307,26 @@ function old() {
 function adopt(o) {
   const d = JSON.parse(JSON.stringify(DEF));
   S = { ...d, ...o, look: { ...d.look, ...(o && o.look) }, lv: { ...d.lv, ...(o && o.lv) }, pas: { ...d.pas, ...(o && o.pas) }, studied: { ...d.studied, ...(o && o.studied) }, post: { ...d.post, ...(o && o.post) }, amb: { ...d.amb, ...(o && o.amb), lv: { ...d.amb.lv, ...(o && o.amb && o.amb.lv) } } };
+  // A saved value of the wrong kind (nothing where a colour belongs, a word where a number belongs) used to stop the clock
+  // or one of its pages. Whatever is not the kind of thing a new clock has in that place goes back to what a new clock has.
+  { const kind = v => v === null ? 'nothing' : Array.isArray(v) ? 'list' : typeof v, whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    const mend = (to, from) => { for (const k in from) { const a = from[k]; if (a === null) continue; if (kind(to[k]) !== kind(a) || (typeof a === 'number' && !Number.isFinite(to[k]))) to[k] = JSON.parse(JSON.stringify(a)); else if (kind(a) === 'object') mend(to[k], a); } };
+    if (typeof S.hatched !== 'boolean') S.hatched = Number.isFinite(S.born) && S.born > 0;      // a friend with a hatching day has hatched, whatever has become of the mark that says so
+    if (typeof S.chosen !== 'boolean') S.chosen = !!S.chosen;
+    mend(S, d);
+    for (const k of ['fav', 'wall', 'ncol']) if (!/^#[0-9a-f]{6}$/i.test(S[k])) S[k] = d[k];
+    if (!['auto', 'winter', 'spring', 'summer', 'autumn'].includes(S.season)) S.season = 'auto';
+    if (!['auto', 'real', 'clear', 'cloudy', 'rain', 'snow'].includes(S.weather)) S.weather = 'auto';
+    for (const [k, lo, hi] of [['vol', 0, 100], ['ix', 0, 20], ['iy', 0, 20], ['nlev', 5, 100], ['from', 0, 23], ['to', 0, 23], ['snooze', 3, 20], ['turn', 0, 3]]) S[k] = clamp(Math.round(S[k]), lo, hi);
+    for (const k in d.lv) S.lv[k] = clamp(S.lv[k], 0, 1);
+    S.notes = S.notes.filter(x => typeof x === 'string');
+    const rings = n => { try { return !!ALARMS[n]; } catch (e) { return true; } }, ids = new Set();      // an alarm that is not whole would stop every alarm: it is dropped, or made whole where the time is sound
+    S.alarms = S.alarms.filter(a => kind(a) === 'object' && whole(a.h, 0, 23) && whole(a.m, 0, 59)).slice(0, 40).map(a => {
+      let id = Number.isFinite(a.id) && a.id > 0 ? a.id : 1; while (ids.has(id)) id++; ids.add(id);
+      return { ...a, id, days: [...new Set((Array.isArray(a.days) ? a.days : []).filter(x => whole(x, 0, 6)))].sort(), label: typeof a.label === 'string' ? a.label.slice(0, 60) : '', sound: typeof a.sound === 'string' && rings(a.sound) ? a.sound : 'sunrise', on: a.on === true, since: +a.since || 0, done: +a.done || 0 }; });
+    if (!(kind(S.snz) === 'object' && Number.isFinite(S.snz.at))) S.snz = null;
+    if (!(kind(S.missed) === 'object' && whole(S.missed.h, 0, 23) && whole(S.missed.m, 0, 59) && Number.isFinite(S.missed.at))) S.missed = null;
+    if (!(kind(S.wx) === 'object' && Number.isFinite(S.wx.code) && Number.isFinite(S.wx.t) && typeof S.wx.city === 'string')) S.wx = null; }
   for (const k of ['draft', 'seal', 'got', 'kept']) if (!Array.isArray(S.post[k])) S.post[k] = [];
   S.post.seal = S.post.seal.filter(q => q && typeof q.t === 'string'); S.post.kept = S.post.kept.filter(Array.isArray); if (S.post.wait && typeof S.post.wait.t !== 'string') S.post.wait = null;
   S.days = (Array.isArray(S.days) ? S.days : []).filter(c => c && c.m >= 1 && c.m <= 12 && c.d >= 1 && c.d <= 31).map(c => ({ id: +c.id || 0, label: String(c.label || 'A day').slice(0, 28), m: c.m | 0, d: c.d | 0, y: c.y | 0 }));
@@ -1311,7 +1340,7 @@ function adopt(o) {
     S.grow = { n: n(ob(S.grow).n), day: n(ob(S.grow).day) }; S.did = ob(S.did); for (const k in S.did) S.did[k] = n(S.did[k]); S.keeps = ob(S.keeps); S.moments = ob(S.moments);
     S.games = ob(S.games); for (const k in S.games) { const r = ob(S.games[k]); for (const f in r) r[f] = n(r[f]); S.games[k] = r; }      // each game's record
     { const a = ob(S.arc), own = [...new Set(['cab0', 'lit0', ...(Array.isArray(a.own) ? a.own.filter(x => /^(cab[0-4]|lit[0-2])$/.test(x)) : [])])];      // the Arcade, well formed whatever was saved
-      S.arc = { coins: n(a.coins), xp: n(a.xp), n: n(a.n), w: n(a.w), l: n(a.l), d: n(a.d), streak: n(a.streak), best: n(a.best), day: n(a.day), got: n(a.got), cn: n(a.cn), secs: Math.max(0, +a.secs || 0), ttt: a.ttt === undefined ? 1 : Math.min(2, n(a.ttt)), sfx: a.sfx !== false,
+      S.arc = { coins: n(a.coins), xp: n(a.xp), n: n(a.n), w: n(a.w), l: n(a.l), d: n(a.d), streak: n(a.streak), best: n(a.best), day: n(a.day), got: n(a.got), cn: n(a.cn), secs: Math.max(0, +a.secs || 0), ttt: a.ttt === undefined ? 1 : Math.min(2, n(a.ttt)), sfx: a.sfx !== false, vol: a.vol === 40 ? 40 : 100,
         chal: a.chal && typeof a.chal === 'object' && Array.isArray(a.chal.c) ? { d: n(a.chal.d), c: a.chal.c.slice(0, 3), n: n(a.chal.n), done: a.chal.done ? 1 : 0, seen: Array.isArray(a.chal.seen) ? a.chal.seen.filter(x => typeof x === 'string').slice(0, 12) : [] } : null,
         pick: a.pick && typeof a.pick === 'object' && typeof a.pick.k === 'string' ? { d: n(a.pick.d), k: a.pick.k, done: a.pick.done ? 1 : 0 } : null,
         own, cab: own.includes(a.cab) && /^cab/.test(a.cab) ? a.cab : 'cab0', lit: own.includes(a.lit) && /^lit/.test(a.lit) ? a.lit : 'lit0', tro: ob(a.tro), seen: ob(a.seen), last: ob(a.last), hist: Array.isArray(a.hist) ? a.hist.slice(-12) : [] };
@@ -1396,7 +1425,12 @@ function fit() {
   st.setProperty('--drop', (wh * U * 1.15) + 'px');
   const k = [.8, .9, 1][S.size] || 1, ts = Math.min(wh - 12.4, 30) * k;
   st.setProperty('--ts', ts.toFixed(2)); st.setProperty('--ds', (Math.min(wh - 11.4, 40) * k).toFixed(2));
-  st.setProperty('--ct', (S.cpos === 'mid' ? Math.max(3.4, (wh - ts * 1.05 - 6.4) / 2) : 3.4 + (wh - 39) * .14).toFixed(2));
+  const ct = S.cpos === 'mid' ? Math.max(3.4, (wh - ts * 1.05 - 6.4) / 2) : 3.4 + (wh - 39) * .14;
+  st.setProperty('--ct', ct.toFixed(2));
+  // The deep top of the sky reaches down as far as the time does, wherever the time sits and however short the window is,
+  // and the pale part begins only under it: white figures need the deeper blue behind them.
+  const fa = ct + 5.6, fb = fa + ts * 1.05, z1 = clamp(fb / wh * 100 + 6, 58, 94), z0 = clamp((fa + fb) / 2 / wh * 100 - 6, 0, z1 - 24);
+  st.setProperty('--z0', z0.toFixed(1) + '%'); st.setProperty('--z1', z1.toFixed(1) + '%');
   app.classList.toggle('round', !!S.round);
   floor(); garland(); fitClock(); lamps();
   if (typeof X === 'number') placePet();
@@ -1418,7 +1452,9 @@ function fitClock() {
 // ---- the sky in the window --------------------------------------------------
 // Sun height in degrees, then the sky's top, middle and horizon colours, how dark
 // the room is, how many stars show and how solid the clouds look.
-const SKYAM = [[-18, '#050A1E', '#0B1638', '#1B2A5C', 1, 1, .1], [-8, '#0E1B4A', '#27306E', '#5A4B8A', .82, .7, .14], [-2, '#2B4C8C', '#8E7FB8', '#F4B08A', .5, .15, .34], [4, '#4B86D6', '#A9C3EE', '#FFD7A8', .16, 0, .42], [12, '#2F7FE0', '#62ACF0', '#CFE8FA', 0, 0, .46], [45, '#1F74E0', '#4C9DEE', '#BFE0FA', 0, 0, .46]];
+// The top colour is what the date and the next alarm are read against: by day it is never lighter than white words need
+// (t32 measures it from a picture).
+const SKYAM = [[-18, '#050A1E', '#0B1638', '#1B2A5C', 1, 1, .1], [-8, '#0E1B4A', '#27306E', '#5A4B8A', .82, .7, .14], [-2, '#2B4C8C', '#8E7FB8', '#F4B08A', .5, .15, .34], [4, '#4079CC', '#A9C3EE', '#FFD7A8', .16, 0, .42], [12, '#2C7ADC', '#62ACF0', '#CFE8FA', 0, 0, .46], [45, '#1F74E0', '#4C9DEE', '#BFE0FA', 0, 0, .46]];
 const SKYPM = [SKYAM[0], SKYAM[1], [-2, '#243B7A', '#8A5BA0', '#F28A5C', .55, .15, .34], [4, '#3E6FC0', '#E59AA0', '#FFB36B', .2, 0, .42], SKYAM[4], SKYAM[5]];
 function skyAt(alt, rising) {
   const T = rising ? SKYAM : SKYPM; let i = 0; while (i < T.length - 2 && alt > T[i + 1][0]) i++;
@@ -1435,7 +1471,8 @@ let SKY = { alt: 30, dk: 0, w: 'clear', se: 'winter', lamp: false }, skyKey = ''
 function sky() {
   const d = now(), t = +d, pl = place(), sn = sunAt(t, pl[1], pl[2]), rising = sunAt(t + 6e5, pl[1], pl[2]).alt > sn.alt, w = weather(d), se = season(d), st = app.style;
   let [s0, s1, s2, dk, star, cl] = skyAt(sn.alt, rising);
-  if (w !== 'clear') { const grey = mix('#93A0B4', '#1B2338', dk), g = w === 'cloudy' ? .3 : .5; [s0, s1, s2] = [s0, s1, s2].map(c => mix(c, grey, g)); star *= .3; cl = Math.max(cl, .56 - dk * .36); }
+  // Cloud, rain and snow grey the sky: the lower sky towards a pale grey, its top towards a slate that white words still show on.
+  if (w !== 'clear') { const grey = mix('#93A0B4', '#1B2338', dk), slate = mix('#66748F', '#1B2338', dk), g = w === 'cloudy' ? .3 : .5; s0 = mix(s0, slate, g); [s1, s2] = [s1, s2].map(c => mix(c, grey, g)); star *= .3; cl = Math.max(cl, .56 - dk * .36); }
   st.setProperty('--s0', s0); st.setProperty('--s1', s1); st.setProperty('--s2', s2);
   st.setProperty('--star', star.toFixed(2)); st.setProperty('--cloud', cl.toFixed(2));
   st.setProperty('--shade', dk > .5 ? 'rgba(0,0,0,.45)' : 'rgba(6,24,70,.34)');
@@ -1587,7 +1624,7 @@ function bowls() { $('bowlF').innerHTML = bowlSVG(LOOK.treat, S.lv.food < .16); 
 // Everything that follows from the settings. Called at the start and after any change.
 function apply() {
   const st = app.style, tr = TRIMS[S.trim] || TRIMS[0], fl = FLOORS[S.floor] || FLOORS[0], darkWall = hx(S.wall).reduce((a, b) => a + b) < 330;
-  st.setProperty('--fav', S.fav); st.setProperty('--fav2', dark(S.fav, .24));
+  st.setProperty('--fav', S.fav); st.setProperty('--fav2', dark(S.fav, .24)); { const [fb, fi] = favInk(S.fav); st.setProperty('--favb', fb); st.setProperty('--onfav', fi); }      // what goes under words on the favourite colour, and the colour of the words
   st.setProperty('--wall', S.wall); st.setProperty('--wall2', darkWall ? lite(S.wall, .09) : dark(S.wall, .055)); st.setProperty('--wall3', darkWall ? lite(S.wall, .14) : dark(S.wall, .11));
   st.setProperty('--trim', tr[1]); st.setProperty('--trim2', dark(tr[1], .08)); st.setProperty('--fl', fl[1]);
   $('wall').className = 'wp-' + S.wp; $('win').className = 'w-' + S.win; $('rug').className = 'rug-' + S.rug;
@@ -2111,7 +2148,7 @@ function pills() {
   else if (clockBad()) p = ['warn', ICO.warn, 'The time may be wrong'];
   else if (S.hatched && !soundOn()) p = ['warn', ICO.mute, 'Tap once to turn sound on'];
   else if (bat && !bat.charging && bat.level <= .2) p = ['warn', ICO.plug, `Battery ${Math.round(bat.level * 100)}%. Plug me in`];
-  else if (GAME && GAME.k === 'catch' && !ringing) p = ['', ICO.play, `Caught ${GAME.got}`];
+  else if (GAME && !ringing) p = ['', ICO.play, GAME.held ? 'Paused. Tap to go on' : GAME.k === 'catch' ? `Caught ${GAME.got}. Tap to pause` : 'Cups. Tap to pause'];
   else if (S.focus && S.focus.k !== 'ask' && !ringing) p = ['', ICO.book, `${S.focus.k === 'focus' ? 'Studying' : 'Break'} ${mmss(S.focus.end - Date.now())}`];
   else if (ambPlaying()) p = ['', ICO.moon, S.amb.mins ? `Sleep sounds ${ambLeft()} min. Tap to stop` : 'Sleep sounds on. Tap to stop'];
   else if (S.missed && !ringing) { const m = new Date(S.missed.at), n = dayNo(now()) - dayNo(m);        // an old note says which day it was
@@ -2177,7 +2214,7 @@ function listen() {
   };
   $('mail').onclick = postRead; $('note').onclick = e => { if (e.target.closest('button')) postKeep(); };
   $('snooze').onclick = () => quiet(true); $('stop').onclick = () => quiet(false);
-  $('pills').onclick = () => { if (S.focus && /^(Studying|Break) /.test($('pills').innerText.trim())) studyPill(); else if (S.amb.on && pillKey.includes('Sleep sounds')) { ambStop(); toast('Sleep sounds off.'); } else if (S.missed && pillKey.includes('Missed')) { S.missed = null; save(); pills(); if (PHONE) openSheet('alarms'); } else if (newer && pillKey.includes('New edition')) { save(); location.reload(); } };
+  $('pills').onclick = () => { if (GAME && /Tap to pause|Tap to go on/.test(pillKey)) playHold(); else if (S.focus && /^(Studying|Break) /.test($('pills').innerText.trim())) studyPill(); else if (S.amb.on && pillKey.includes('Sleep sounds')) { ambStop(); toast('Sleep sounds off.'); } else if (S.missed && pillKey.includes('Missed')) { S.missed = null; save(); pills(); if (PHONE) openSheet('alarms'); } else if (newer && pillKey.includes('New edition')) { save(); location.reload(); } };
   addEventListener('keydown', e => {
     seen = Date.now();                                                                     // any key at all means someone is here
     if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -2192,7 +2229,7 @@ function listen() {
   // so the time is fitted to the window again each time some arrives.
   const refit = () => { fitClock(); orbFade(); };
   if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
-  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, arc: arcPeek(), gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
+  window.birdhouseClock = { perch, snooze: () => quiet(true), stop: () => quiet(false), peek: () => ({ S, LOOK, X, inBed, busy, sound: soundOn(), edition: EDITION, arc: arcPeek(), gameLine, life: { stage: lifeStage(), days: S.grow.n, scale: GROW[lifeStage()], mood: mood(), fav: fav() }, web: { WEB, TOUCH, IOS, STANDALONE, INAPP, newer }, checkNewer, coach, love: loveLevel(), game: GAME && { k: GAME.k, at: GAME.at, ready: GAME.ready, n: GAME.n, got: GAME.got, sent: GAME.sent, held: !!GAME.held }, asking: asking && asking[0], pastime: k => run(1, () => PASTIME[k]()), ask, meet, sleep: { make: ambMake, buf: ambBuf, gain: ambGain, trim: ambTrim, live: () => Object.keys(ambLive), start: ambStart, stop: ambStop, dawning: () => dawning, full: () => dawnFull, risen: () => risen, abed }, today: { studyStart, studyStop, studyPill, postOpen, postRead, postKeep, giftCode, nextDay, dayOf, sunTimes, moonName, daily: () => run(1.2, dailyRound) },
     lines: () => [...WISE, ...SWEET, ...PATS, ...CHATS.flat(), ...Object.values(THANKS).flat(), ...Object.values(STUDYSAY).flat(), ...Object.values(POSTSAY).flat(), ...SLEEPSAY, ...Object.values(PLAYSAY).flat(), ...PLAYLINES, ...GAMELINES(), ...ARCLINES(), ...LIFESAY(), ...TIPS.map(t => t[1]), 'Ready for another round?', 'One more', 'Done for now', 'Here we go.', 'Stop for now?', 'Finish for now?', 'Keep going', 'Stop', daySay(0, 'x'), daySay(1, 'x'), daySay(9, 'x'), 'New: tap the clock to see our day.', 'Tap the clock to see our day.'] }) };
 }
 
@@ -2408,7 +2445,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.'], ['tip15', 'New: Meals. Dinners for the week and a grocery list.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.'], ['tip15', 'New: Meals. Tap the clock, then Meals.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2741,11 +2778,21 @@ const PLAYSAY = {
   caught: ['What a team.', 'That was fun.', 'High five!']
 };
 const PLAYLINES = ['What shall we play?', 'Cups', 'Catch', 'Watch the seed.', 'Where is it?', 'Left', 'Right', 'Again?', 'One more', 'That was fun', 'Catch them with me!',
-  'They all got away. That was fun anyway!', 'Let\u2019s play tomorrow. Sleep well.', 'Let\u2019s finish this round first.', 'Fancy a game some time?', 'You caught 3!'];
+  'They all got away. That was fun anyway!', 'Let\u2019s play tomorrow. Sleep well.', 'Let\u2019s finish this round first.', 'Fancy a game some time?', 'You caught 3!', 'Paused. I\u2019ll wait.'];
 const SEEDSVG = '<svg class="seed" viewBox="0 0 24 16"><ellipse cx="12" cy="9" rx="8" ry="5.400" fill="#D99A1E" transform="rotate(-14 12 9)"/><path d="M6.500 8q5.500-3 10.500-.500" fill="none" stroke="#F4CF6A" stroke-width="1.600" stroke-linecap="round"/></svg>';
 const CUPSVG = '<svg viewBox="0 0 40 36"><ellipse cx="20" cy="33.500" rx="16" ry="2.200" fill="rgba(20,24,46,.18)"/><path d="M5.500 33L9 8.500Q10 2 20 2t11 6.500L34.500 33Z" fill="#F6E7C8" stroke="#8A6A45" stroke-width="1.100" stroke-linejoin="round"/><path d="M9.500 14.500h21" stroke="var(--fav)" stroke-width="3.400" stroke-linecap="round"/><path d="M7.600 29.400h24.800" stroke="#DDBB86" stroke-width="2" stroke-linecap="round"/></svg>';   // cream cups with a stripe in the room's colour: they stand out on a rug of any colour
-let GAME = null, playTok = 0;
-function playOver() { GAME = null; $('play').innerHTML = ''; pills(); }
+let GAME = null, playTok = 0, playAgain = null;      // the game in the room, and how it asks its question again after a pause
+function playOver() { GAME = null; playAgain = null; $('play').innerHTML = ''; pills(); }
+// A touch on the words at the top holds a game where it is: nothing falls, nothing moves and no time runs. The next
+// touch lets it go on. Play, Feed, Water and Bath still put it away, and an alarm still ends it.
+const PAUSED = 'Paused. I\u2019ll wait.';
+function playHold() {
+  const G = GAME; if (!G || ringing) return; G.held = !G.held;
+  for (const el of $('play').querySelectorAll('.drop')) for (const a of (el.getAnimations ? el.getAnimations() : [])) try { G.held ? a.pause() : a.play(); } catch (e) { }
+  if (G.held) { if (!asking) say(PAUSED, 6e5); }
+  else { if (!asking && $('say').textContent === PAUSED) hush(); if (playAgain && !asking) playAgain(); }
+  pills();
+}
 // Put a game away on the spot. An alarm does this, and so does a second touch on Play or a touch on Feed, Water or Bath.
 function playStop() { if (!GAME) return false; if (asking && asking.fn) hush(); playOver(); return true; }
 function played() { loved(1, 'play'); S.lv.play = 1; care(); save(); }
@@ -2767,29 +2814,29 @@ async function playStart(n) {
 async function cupsGame() {
   const L = $('play'); let n = 0, G = null;
   const over = () => want > busy || GAME !== G;                                    // an alarm is waiting, or the game was put away
-  const pause = async ms => { for (let t = 0; t < ms && !over(); t += 100) await wait(Math.min(100, ms - t)); };
+  const pause = async ms => { for (let t = 0; t < ms && !over();) { await wait(Math.min(100, ms - t)); if (!(G && G.held)) t += 100; } };      // time stands still while the game is held
   await go(0); if (want > busy) return; pose('idle');
-  L.onclick = e => { const c = e.target.closest('.cup'); if (c && G && GAME === G && G.ready && G.pick === null) { hush(); G.pick = +c.dataset.i; } };
+  L.onclick = e => { const c = e.target.closest('.cup'); if (c && G && GAME === G && G.ready && G.pick === null) { hush(); G.pick = +c.dataset.i; G.held = false; } };      // an answer is an answer, paused or not
   for (;;) {
     const seed = Math.random() < .5 ? 0 : 1; let pos = [0, 1];                    // pos[i]: the side cup i is on, 0 left and 1 right
     L.innerHTML = [0, 1].map(i => `<button class="cup">${i === seed ? SEEDSVG : ''}<span class="shell">${CUPSVG}</span></button>`).join('');
     const cups = [...L.children], place = () => cups.forEach((c, i) => { c.style.setProperty('--cx', pos[i] ? 10.5 : -10.5); c.dataset.i = pos[i]; c.setAttribute('aria-label', pos[i] ? 'The cup on the right' : 'The cup on the left'); });
-    place(); const g = GAME = G = { k: 'cups', at: seed, ready: false, n: ++n, pick: null, again: null };
+    place(); const g = GAME = G = { k: 'cups', at: seed, ready: false, n: ++n, pick: null, again: null, held: false }; playAgain = null; pills();
     say('Watch the seed.', 2200); await pause(500); if (over()) break;
     cups[seed].classList.add('up'); await pause(1300); cups[seed].classList.remove('up'); await pause(600);
     for (let s = 3 + (Math.random() * 3 | 0); s > 0 && !over(); s--) { pos = [pos[1], pos[0]]; cups[0].classList.toggle('over'); place(); SND.pop(); await pause(520); }
     if (over()) break;
     g.at = pos[seed]; g.ready = true;
-    askOwn('Where is it?', 'Left', 'Right', k => { g.pick = k; }, 60000);
-    for (let t = 0; t < 60000 && g.pick === null && !over(); t += 100) await wait(100);
-    if (g.pick === null || over()) break;                                         // no answer is fine: the cups are put away
+    playAgain = () => askOwn('Where is it?', 'Left', 'Right', k => { g.pick = k; g.held = false; }, 60000); playAgain();
+    for (let t = 0; t < 60000 && g.pick === null && !over(); t += g.held ? 0 : 100) await wait(100);
+    playAgain = null; pills(); if (g.pick === null || over()) break;                                         // no answer is fine: the cups are put away
     const hit = g.pick === g.at; g.ready = false;
     cups.forEach(c => c.classList.add('up')); played(); gbump('cups', 'n'); arcRoom(); pose('happy'); if (hit) { SND.chirp(); fx('star', 3); }
     say(pick(hit ? PLAYSAY.found : PLAYSAY.miss), 3800); await pause(2600); if (over()) break;
     cups.forEach(c => c.classList.remove('up')); await pause(500); if (over()) break;
-    askOwn('Again?', 'One more', 'That was fun', k => { g.again = k; }, 30000);
-    for (let t = 0; t < 30000 && g.again === null && !over(); t += 100) await wait(100);
-    if (over()) break;
+    playAgain = () => askOwn('Again?', 'One more', 'That was fun', k => { g.again = k; g.held = false; }, 30000); playAgain();
+    for (let t = 0; t < 30000 && g.again === null && !over(); t += g.held ? 0 : 100) await wait(100);
+    playAgain = null; if (over()) break;
     if (g.again !== 0) { if (g.again === 1) { pose('happy'); playOver(); say(pick(PLAYSAY.end), 4200); await nap(1600); } break; }
   }
   if (G && GAME === G) playStop();
@@ -2800,14 +2847,15 @@ async function cupsGame() {
 async function catchGame() {
   const L = $('play'), LONG = 20000, EVERY = 1600, FALL = 2600;
   await go(0); if (want > busy) return;
-  const G = GAME = { k: 'catch', got: 0, sent: 0, tx: 0 }, over = () => want > busy || GAME !== G;
+  const G = GAME = { k: 'catch', got: 0, sent: 0, tx: 0, held: false }, over = () => want > busy || GAME !== G, fly = [];      // fly: the seeds in the air, each with where it falls and when it left
   pills(); say('Catch them with me!', 2200);
   const a = app.getBoundingClientRect(), p = pet.getBoundingClientRect(), y0 = $('sill').getBoundingClientRect().bottom - a.top, yC = p.top - a.top + p.height * .3, yE = p.bottom - a.top - U * 3;
   const tC = FALL * clamp((yC - y0) / Math.max(1, yE - y0), .2, .95), lim = WU / 2 - 11;
-  const aim = e => { G.tx = clamp((e.clientX - a.left - a.width / 2) / U, -lim, lim); };
+  const aim = e => { if (!G.held) G.tx = clamp((e.clientX - a.left - a.width / 2) / U, -lim, lim); };
   addEventListener('pointermove', aim); addEventListener('pointerdown', aim);
   pet.style.transitionDuration = '60ms';
   for (let t = 0, next = 1000; t < LONG + FALL && !over(); t += 50) {
+    if (G.held) { if (pet.classList.contains('walk')) { pet.style.setProperty('--lx', 0); pose('idle'); } await wait(50); t -= 50; continue; }      // held: the game's own time does not run
     if (t >= next && t < LONG) {
       next += EVERY; G.sent++;
       const x = clamp(rnd(-.5, .5) * (WU - 30), -lim, lim), star = Math.random() < .12, el = document.createElement('i');
@@ -2815,8 +2863,11 @@ async function catchGame() {
       el.innerHTML = star ? `<svg viewBox="0 0 24 24">${STAR(12, 12, 10, '#FFD84D')}</svg>` : SEEDSVG.replace('class="seed" ', '');
       L.append(el);
       try { el.animate([{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${(yE - y0).toFixed(0)}px) rotate(${star ? 180 : 80}deg)` }], { duration: FALL, easing: 'linear', fill: 'forwards' }); } catch (e) { }
-      setTimeout(() => { if (GAME === G && el.isConnected && Math.abs(x - X) <= 7.5) { G.got++; el.remove(); SND.pop(); pills(); } }, tC);
-      setTimeout(() => el.remove(), FALL);
+      fly.push({ el, x, at: t, tried: false });
+    }
+    for (const f of fly) {                                                            // by the game's own time, so that a pause holds the seeds too
+      if (!f.tried && t - f.at >= tC) { f.tried = true; if (f.el.isConnected && Math.abs(f.x - X) <= 7.5) { G.got++; f.el.remove(); SND.pop(); pills(); } }
+      if (t - f.at >= FALL) f.el.remove();
     }
     const d = clamp(G.tx - X, -3.2, 3.2);
     if (Math.abs(d) > .2) { X += d; placePet(); pet.style.setProperty('--lx', d > 0 ? 2.4 : -2.4); if (!pet.classList.contains('walk')) pose('walk'); }
@@ -3070,6 +3121,7 @@ const AKEY = {
   hall: '<path d="M8 4h8v4.500a4 4 0 0 1-8 0zM8 5.500H5v1a3 3 0 0 0 3 3M16 5.500h3v1a3 3 0 0 1-3 3M12 12.500V17M8.500 20h7M9.500 17h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   prizes: '<path d="M4.500 10h15v10h-15zM3.500 7h17v3h-17zM12 7v13M12 7c-1.500-3.500-5.500-3-4.500-.500C8 8 10 7.500 12 7zm0 0c1.500-3.500 5.500-3 4.500-.500C16 8 14 7.500 12 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   on: '<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  low: '<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   off: '<path d="M4 10v4h3.500L12 18V6L7.500 10zM16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   pause: '<path d="M8.500 5.500v13M15.500 5.500v13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
 };
@@ -3119,7 +3171,7 @@ const ASAY = {
   hall: ['Our wall of fame. I dust it every day.', 'Look at all we\u2019ve done together.'],
   tro: ['I remember that one!', 'We earned that together.', 'One of my favourites.'],
   troNot: ['That one is still waiting for us.', 'We\u2019ll get there. No rush.'],
-  soundOn: 'Arcade sounds on.', soundOff: 'Arcade sounds off.',
+  soundOn: 'Arcade sounds on.', soundLow: 'Arcade sounds quiet.', soundOff: 'Arcade sounds off.',
   invite: 'Fancy a game? I\u2019ve been practising.'
 };
 const ASAYF = {                                            // lines with a name in them
@@ -3143,26 +3195,28 @@ const apool = k => [...ASAY[k], ...palTraits().flatMap(q => ATRAIT[q][k] || [])]
 const ARCLINES = () => [...Object.values(ASAY).flat(), ...Object.values(ATRAIT).flatMap(t => Object.values(t).flat()), ...ARCADE.flatMap(g => [...ASAYF.pick(g.name), ...ASAYF.hot(g.name), ...ASAYF.cold(g.name)]), ...[2, 3].flatMap(n => ASAYF.shut(n)), ...ARCADE.flatMap(g => g.how || []), ...TROS.flatMap(t => [t[1], t[2]]), ...CHALS().map(chalText), ...Object.values(COPYBYE).flat(), TIP13];
 const TIP13 = 'New: the Arcade. Tap Play.';
 
-// ---- sounds: little square-wave blips, through the clock's own volume, with a switch of their own
+// ---- sounds: little square-wave blips, through the clock's own volume, with a loudness of their own: on, quiet or off
+const avol = () => S.arc.sfx === false ? 0 : S.arc.vol === 40 ? .4 : 1, anote = (f, t, len, v, to, type) => note(f, t, len, v * avol(), to, type);
 const ASND = {
-  open: () => [523, 659, 784].forEach((f, i) => note(f, i * .08, .16, .14, f, 'square')),
-  tap: () => note(660, 0, .05, .09, 660, 'square'),
-  hit: () => note(880, 0, .09, .18, 1320, 'square'),
-  peck: () => note(520, 0, .09, .13, 390, 'triangle'),
-  miss: () => note(200, 0, .08, .07, 160, 'triangle'),
-  pop: () => note(420, 0, .12, .24, 900),
-  eat: () => note(990, 0, .07, .15, 1480, 'triangle'),
-  yuck: () => note(300, 0, .3, .16, 140, 'sawtooth'),
-  pair: () => { note(784, 0, .12, .16, 784, 'triangle'); note(1047, .1, .2, .16, 1047, 'triangle'); },
-  tick: () => note(440, 0, .08, .14, 440, 'square'),
-  go: () => note(880, 0, .3, .18, 880, 'square'),
-  coin: () => { note(988, 0, .08, .14, 988, 'square'); note(1319, .08, .3, .14, 1319, 'square'); },
-  win: () => [523, 659, 784, 1047].forEach((f, i) => note(f, i * .11, .26, .18, f, 'square')),
-  lose: () => [392, 330, 262].forEach((f, i) => note(f, i * .16, .3, .14, f, 'triangle')),
-  draw: () => { note(440, 0, .2, .14, 440, 'triangle'); note(440, .24, .3, .14, 440, 'triangle'); },
-  n0: () => note(392, 0, .32, .22, 392, 'triangle'), n1: () => note(494, 0, .32, .22, 494, 'triangle'), n2: () => note(587, 0, .32, .22, 587, 'triangle'), n3: () => note(784, 0, .32, .22, 784, 'triangle')
+  open: () => [523, 659, 784].forEach((f, i) => anote(f, i * .08, .16, .14, f, 'square')),
+  tap: () => anote(660, 0, .05, .09, 660, 'square'),
+  hit: () => anote(880, 0, .09, .18, 1320, 'square'),
+  peck: () => anote(520, 0, .09, .13, 390, 'triangle'),
+  miss: () => anote(200, 0, .08, .07, 160, 'triangle'),
+  pop: () => anote(420, 0, .12, .24, 900),
+  eat: () => anote(990, 0, .07, .15, 1480, 'triangle'),
+  yuck: () => anote(300, 0, .3, .16, 140, 'sawtooth'),
+  pair: () => { anote(784, 0, .12, .16, 784, 'triangle'); anote(1047, .1, .2, .16, 1047, 'triangle'); },
+  tick: () => anote(440, 0, .08, .14, 440, 'square'),
+  go: () => anote(880, 0, .3, .18, 880, 'square'),
+  coin: () => { anote(988, 0, .08, .14, 988, 'square'); anote(1319, .08, .3, .14, 1319, 'square'); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => anote(f, i * .11, .26, .18, f, 'square')),
+  lose: () => [392, 330, 262].forEach((f, i) => anote(f, i * .16, .3, .14, f, 'triangle')),
+  draw: () => { anote(440, 0, .2, .14, 440, 'triangle'); anote(440, .24, .3, .14, 440, 'triangle'); },
+  n0: () => anote(392, 0, .32, .22, 392, 'triangle'), n1: () => anote(494, 0, .32, .22, 494, 'triangle'), n2: () => anote(587, 0, .32, .22, 587, 'triangle'), n3: () => anote(784, 0, .32, .22, 784, 'triangle')
 };
-const asnd = k => { if (S.arc.sfx !== false && ASND[k]) try { ASND[k](); } catch (e) { } };
+const ASFX = () => { const v = avol(); return v === 1 ? ['on', 'on', ASAY.soundOn] : v ? ['quiet', 'low', ASAY.soundLow] : ['off', 'off', ASAY.soundOff]; };      // the word for the key, its picture, and what is said
+const asnd = k => { if (avol() && ASND[k]) try { ASND[k](); } catch (e) { } };
 
 // ---- today's challenge, the friend's pick, and the coin jar: all start afresh each day
 const CHALS = () => [['win', 'bug'], ['win', 'pop'], ['win', 'ttt'], ['win', 'rps'], ['win', 'match'], ['win', 'quick'], ['three'], ['score', 'feed', 20], ['score', 'copy', 5], ['score', 'bug', 10], ['score', 'pop', 10], ['row']];
@@ -3290,7 +3344,7 @@ function arcDraw() {
   arc.innerHTML = `<div class="arc-roof"><h2 class="arc-marq">Birdhouse Clock <b>Arcade</b></h2><div class="arc-bulbs" aria-hidden="true">${'<i></i>'.repeat(11)}</div></div>`
     + '<div class="arc-body"><div class="arc-screen" id="arc-screen"></div>'
     + `<div class="arc-deck"><button class="arc-key" data-a="leave" aria-label="Leave the arcade">${akey('leave')}</button><span class="arc-coin" id="arc-coins" aria-label="Coins">${COINSVG}<b>${A.coins}</b></span><span class="arc-lv" id="arc-level">Level ${arcLevel()}</span>`
-    + `<button class="arc-key" data-a="sfx" id="arc-sfx" aria-label="Arcade sounds" aria-pressed="${A.sfx !== false}">${akey(A.sfx !== false ? 'on' : 'off')}</button><button class="arc-key" data-a="hall" aria-label="Hall of Fame">${akey('hall')}</button><button class="arc-key" data-a="prizes" aria-label="Prizes">${akey('prizes')}</button></div></div>`
+    + `<button class="arc-key" data-a="sfx" id="arc-sfx" aria-label="Arcade sounds: ${ASFX()[0]}" aria-pressed="${avol() > 0}">${akey(ASFX()[1])}</button><button class="arc-key" data-a="hall" aria-label="Hall of Fame">${akey('hall')}</button><button class="arc-key" data-a="prizes" aria-label="Prizes">${akey('prizes')}</button></div></div>`
     + `<div class="arc-floor"><div id="arc-pal" class="apal idle">${petSVG(LOOK)}</div><div id="arc-say" role="status"></div></div>`;
   arcView();
 }
@@ -3408,7 +3462,9 @@ const agHud2 = g => { const y = $('arc-you'), th = $('arc-them'), b = $('arc-bes
 function arcAct(a, x, el) {
   const A = S.arc, g = AGM;
   if (a === 'leave') { arcClose(); if (!inBed && !busy) { pose('happy'); say(pick(ASAY.bye), 3200); setTimeout(() => { if (!busy) rest(); }, 1400); } return; }
-  if (a === 'sfx') { A.sfx = A.sfx === false; save(); const b = $('arc-sfx'); if (b) { b.setAttribute('aria-pressed', A.sfx); b.innerHTML = akey(A.sfx ? 'on' : 'off'); } asay(A.sfx ? ASAY.soundOn : ASAY.soundOff, 2200); asnd('tap'); return; }
+  if (a === 'sfx') {                                       // on, then quiet, then off, then on again
+    const was = avol(); if (was === 1) A.vol = 40; else if (was) A.sfx = false; else { A.sfx = true; A.vol = 100; } save();
+    const b = $('arc-sfx'), [word, pic, line] = ASFX(); if (b) { b.setAttribute('aria-pressed', avol() > 0); b.setAttribute('aria-label', 'Arcade sounds: ' + word); b.innerHTML = akey(pic); } asay(line, 2200); asnd('tap'); return; }
   if (a === 'pause') return agPause(true);
   if (a === 'resume') return agPause(false);
   if (a === 'howto') { const h = $('arc-howl'); if (h) h.hidden = !h.hidden; return; }
@@ -3882,11 +3938,13 @@ function tabMore() {
     + group('Essembl', sw('ess', 'Essembl button', 'Adds a button under Today that opens the wardrobe app.'))
     + group('Sunrise and sunset', stp('Follows the sky in', esc(place()[0] || 'This time zone'), 'data-act="city,-1"', 'data-act="city,1"'))
     + group('Fit to the opening', step('Turn the picture', 'turn', 0, 3, (S.turn | 0) * 90 + '\u00B0', true) + range('ix', 0, 20, 'Trim the sides') + range('iy', 0, 20, 'Trim the top and bottom') + sw('round', 'Round screen', 'Keeps everything clear of the corners.'), 'Turn the picture if the screen is mounted on its side or upside down. If a frame covers the edges of the screen, pull the picture in until it lines up.')
-    + `<div class="acts"><button class="btn" data-act="full">${document.fullscreenElement ? 'Leave full screen' : 'Full screen'}</button><button class="btn" data-act="wrap">Wrap as a gift</button><button class="btn bad" data-act="reset">Reset everything</button></div>`
+    + `<div class="acts">${!STANDALONE && document.fullscreenEnabled && document.documentElement.requestFullscreen ? `<button class="btn" data-act="full">${document.fullscreenElement ? 'Leave full screen' : 'Full screen'}</button>` : ''}<button class="btn" data-act="wrap">Wrap as a gift</button><button class="btn bad" data-act="reset">Reset everything</button></div>`
     + '<p class="hint">Wrap as a gift puts your friend back in its egg, as it is now, for someone else to hatch.</p>';
 }
 const DRAW = { today: tabToday, alarms: tabAlarms, love: tabLove, play: tabPlay, pet: tabPet, wear: tabWear, room: tabRoom, clock: tabClock, sound: tabSound, night: tabNight, more: tabMore };
 
+// What a day is for, in whole words, as it reads after "for": "a good match for a date", "for the weekend".
+const OCCFOR = { Everyday: 'an everyday day', Work: 'work', Dinner: 'dinner', Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Travel: 'travelling', Active: 'being active', Weekend: 'the weekend', 'At home': 'a day at home' }, occFor = o => OCCFOR[o] || String(o).toLowerCase();
 // The matching rules, colours and drawings below come from Essembl, the wardrobe app by the same maker.
 const FIT = (() => {
 let state = { items: [], wears: [], profile: {} }, NO = new Set(), DRAWN;
@@ -4129,7 +4187,7 @@ function explain(items, c, r = score(items, c)) {
   const why = r.col.best ? cap(r.col.best.why) + '.' : 'A simple base with nothing competing.', fav = items.find(i => i.favourite), tip = [];
   if (r.col.patterns > 1) tip.push('Two patterns are in play. Keep everything else plain.'); if (r.notes.includes('cold')) tip.push('This may not be warm enough on its own. Add a layer.'); if (r.notes.includes('hot')) tip.push('This could get warm indoors, so choose a layer you can take off.'); if (r.notes.includes('wetshoe')) tip.push('Those shoes will not like the wet. Protect them or swap them.');
   if (layers.length > 1) tip.push(`Let a little of the ${nm(layers[layers.length - 1])} show under the ${nm(layers[0])}.`);
-  return { why: why + (r.fresh > .72 && state.wears.length > 5 ? ' You have not worn these together lately.' : '') + (fav ? ` It is built around your ${nm(fav)}, a favourite.` : ''), occasionNote: `${FORMALITY[avg - 1]} overall. ${r.occasion > .8 ? `A good match for ${c.occasion.toLowerCase()}.` : levels.length && avg < c.range[0] ? `A little relaxed for ${c.occasion.toLowerCase()}.` : `Not a perfect match for ${c.occasion.toLowerCase()}.`}`, weatherNote: w ? `${cap(w.text)}. ${r.weather > .7 ? `${layers.length > 1 ? `${layers.length} layers suit that` : 'One layer is enough'}.` : 'It is the closest your wardrobe gets.'}` : 'No weather yet, so this goes by the season.', tips: tip.slice(0, 2) };
+  return { why: why + (r.fresh > .72 && state.wears.length > 5 ? ' You have not worn these together lately.' : '') + (fav ? ` It is built around your ${nm(fav)}, a favourite.` : ''), occasionNote: `${FORMALITY[avg - 1]} overall. ${r.occasion > .8 ? `A good match for ${occFor(c.occasion)}.` : levels.length && avg < c.range[0] ? `A little relaxed for ${occFor(c.occasion)}.` : `Not a perfect match for ${occFor(c.occasion)}.`}`, weatherNote: w ? `${cap(w.text)}. ${r.weather > .7 ? `${layers.length > 1 ? `${layers.length} layers suit that` : 'One layer is enough'}.` : 'It is the closest your wardrobe gets.'}` : 'No weather yet, so this goes by the season.', tips: tip.slice(0, 2) };
 }
 const titleOf = (items, c) => { const t = items.find(i => ['mid', 'top', 'full'].includes(slotOf(i))), b = items.find(i => slotOf(i) === 'bottom'); return cap([t?.colour, b && b.colour !== t?.colour && b.colour].filter(Boolean).join(' and ').toLowerCase() || c.occasion.toLowerCase()) + (c.occasion === 'Everyday' ? '' : ` for ${{ Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Weekend: 'the weekend', 'At home': 'home', Active: 'moving' }[c.occasion] || c.occasion.toLowerCase()}`); };
 function arrange(items, ratio) {
@@ -4289,7 +4347,7 @@ function fitMine() {
 }
 function fitCal() {
   const F = FT(), n = F.cal.length, ev = fitEvents();
-  return (n ? `<div class="card"><div class="row"><span>${F.evBad ? 'Not working yet' : F.ev && F.ev.k === F.cal.join('\n') ? 'Calendar added' : 'Reading your calendar\u2026'}<small>${esc(F.evBad || (ev.length ? `${plural(ev.length, 'thing')} on today.` : F.ev ? 'Nothing on today.' : ''))}</small></span><button class="btn soft" data-act="fit,recal">Check again</button><button class="btn bad" data-act="fit,uncal">Remove</button></div></div>` : '')
+  return (n ? `<div class="card"><div class="row col"><span>${F.evBad ? 'Not working yet' : F.ev && F.ev.k === F.cal.join('\n') ? 'Calendar added' : 'Reading your calendar\u2026'}<small>${esc(F.evBad || (ev.length ? `${plural(ev.length, 'thing')} on today.` : F.ev ? 'Nothing on today.' : ''))}</small></span><div class="acts in"><button class="btn soft" data-act="fit,recal">Check again</button><button class="btn bad" data-act="fit,uncal">Remove</button></div></div></div>` : '')
     + `<div class="card"><div class="row col"><label for="fit-cal">${n ? 'Use a different link' : 'Your calendar\u2019s link'}</label><textarea id="fit-cal" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here"></textarea><div class="acts in"><button class="btn go" data-act="fit,cal">${n ? 'Replace' : 'Add calendar'}</button></div></div></div>`
     + '<div class="h">Google Calendar</div><div class="card"><ol class="fhow"><li>Open <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener">Google Calendar settings</a> on a computer. On a phone, ask the browser for the desktop website.</li><li>On the left, choose your calendar\u2019s name.</li><li>Scroll to \u201CSecret address in iCal format\u201D and copy it.</li><li>Paste it above.</li></ol></div>'
     + '<div class="h">iPhone or iCloud calendar</div><div class="card"><ol class="fhow"><li>In the Calendar app, tap Calendars, then \u24D8 beside your calendar.</li><li>Turn on Public Calendar, then tap Share Link and copy it.</li><li>Paste it above.</li></ol><p class="fsmall">Anyone who has that link can see that calendar.</p></div>'
@@ -4399,7 +4457,7 @@ const calSpecial = k => { const d = cOf(k); return (Array.isArray(S.days) ? S.da
 const calKind = k => { if (k === fitDate()) return fitOcc(); const l = calEvents(k); for (const [n, re] of KINDS) if (l.some(e => re.test(e.title))) return n; const d = cOf(k).getDay(); return d === 0 || d === 6 ? 'Weekend' : FT().week; };
 // An outfit from her own clothes for that day. Today's is the one the Outfit page shows; another day's is worked out
 // once for the day and what it is for, and kept while the page is open, so that it does not change as she looks around.
-const CALFIT = new Map(), CALFOR = { Everyday: 'an everyday day', Work: 'work', Dinner: 'dinner', Date: 'a date', Party: 'a party', 'Formal event': 'a formal event', Travel: 'travelling', Active: 'being active', Weekend: 'the weekend', 'At home': 'a day at home' };
+const CALFIT = new Map(), CALFOR = OCCFOR;
 function calOutfit(k) {
   if (!fitReady()) return null; const F = FT();
   if (k === fitDate()) { const D = fitDay(), o = D && D.list[D.at % Math.max(1, D.list.length)]; return o ? { items: o.items, name: o.name, occ: D.occ } : null; }
