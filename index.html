@@ -710,6 +710,31 @@ html.app body{touch-action:pan-x pan-y}
 .cal-month>.cside,.cal-week>.cside{grid-column:2;grid-row:1/4}
 .cd{height:calc(var(--u)*8.3)}.cd b{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);font-size:calc(var(--u)*3.5)}.ctitle{font-size:calc(var(--u)*5.6)}
 }
+/* ---- Meals: dinners for the week ahead, a grocery list, a good hour to go ---- */
+.mrow{gap:calc(var(--u)*2.6)}
+.row.mrow>.mday{flex:none;display:grid;justify-items:center;gap:calc(var(--u)*.3);width:calc(var(--u)*9)}
+.mday small{margin:0;font-size:calc(var(--u)*2.9);font-weight:600;color:var(--mute);line-height:1.2}
+.mday b{display:grid;place-items:center;width:calc(var(--u)*7.6);height:calc(var(--u)*7.6);border-radius:50%;font-size:calc(var(--u)*4.1);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.mrow.today .mday b{background:var(--fav);color:#fff}
+.mwhat{flex:1;min-width:0;display:grid;gap:calc(var(--u)*.2);overflow-wrap:anywhere}
+.mwhat b{font-weight:600}.mwhat small{margin:0}
+.mwhat.mnone b{color:var(--mute);font-weight:500}
+.mwhat.msug b{font-style:italic}
+.macts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.4)}
+.mrow .btn,.grow .btn,.mcal .btn{min-height:calc(var(--u)*9.6);padding:0 calc(var(--u)*3.2)}
+.maisle{padding:calc(var(--u)*2.4) calc(var(--u)*3.6) calc(var(--u)*.4);font-size:calc(var(--u)*3.1);font-weight:700;color:var(--mute);border-top:1px solid var(--line)}
+.maisle:first-child{border-top:0}.maisle+.row{border-top:0}
+.grow{gap:calc(var(--u)*2.6);min-height:calc(var(--u)*11.4)}
+.grow>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.grow.done>span{color:var(--mute);text-decoration:line-through}
+.mchk{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:calc(var(--u)*2.4);box-shadow:inset 0 0 0 calc(var(--u)*.5) var(--mute);color:#fff}
+.mchk[aria-checked=true]{background:var(--fav);box-shadow:none}
+.mchk::after{content:'';position:absolute;inset:calc(var(--u)*-2)}
+.mchk svg{width:72%;height:72%}
+.msmall{font-size:calc(var(--u)*3.4)}
+.madd{gap:calc(var(--u)*2)}.madd input{flex:1;min-width:0}
+.mchip{display:inline-block;padding:calc(var(--u)*1.7) calc(var(--u)*2.8);margin:calc(var(--u)*1) calc(var(--u)*.6) 0 0;border-radius:99px;background:var(--line);color:var(--text);font-weight:600}
+.mpickday{flex:1;font-size:calc(var(--u)*4.9);font-weight:700;letter-spacing:-.015em}
 
 </style></head><body>
 <i id="probe"></i>
@@ -1185,8 +1210,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad2 = n => String(n).padStart(2, '0');
 const now = () => new Date();
-const EDITION = 17;
-const BUILT = 1798757554500;   // when this page was made: a clock that reads earlier than this is wrong
+const EDITION = 18;
+const BUILT = 1798764423705;   // when this page was made: a clock that reads earlier than this is wrong
 
 const ico = (d, x = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"') => `<svg viewBox="0 0 24 24" ${x}>${d}</svg>`;
 const ICO = {
@@ -1235,7 +1260,7 @@ const DEF = {
   love: 0, loveDay: 0, loveGot: {}, chatAt: 0, wx: null, wxTry: 0, you: '', asked: false, inst: 0,
   pas: { study: true, read: true, stretch: true, dance: true, gaze: true, nap: true },
   focus: null, fl: 25, fb: 5, studied: { day: 0, n: 0, all: 0, min: 0 },
-  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, games: {}, hearts: true, rest: 0,
+  days: [], dayAt: 0, dayNew: 0, tip6: false, tip7: false, tip8: false, tip9: false, tip10: false, tip11: false, tip12: false, tip13: false, tip14: false, tip15: false, games: {}, hearts: true, rest: 0,
   arc: { coins: 0, xp: 0, n: 0, w: 0, l: 0, d: 0, streak: 0, best: 0, day: 0, got: 0, cn: 0, secs: 0, ttt: 1, sfx: true, chal: null, pick: null, own: ['cab0', 'lit0'], cab: 'cab0', lit: 'lit0', tro: {}, seen: {}, last: {}, hist: [] },      // the Arcade: coins, the day's jar and challenge, what is owned and in use, trophies, how-to cards seen, recent results
   grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, jar: { day: 0, n: 2 },      // its life: days together, what was done, a keepsake per heart, firsts, today's wish, today's treats
  
@@ -1999,7 +2024,7 @@ function tapEgg() {
 }
 function hatch() {
   if (!S.chosen) { S.sp = pick(SPECIES); S.col = Math.random() * SP[S.sp].cols.length | 0; }
-  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, tip14: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
+  Object.assign(S, { hatched: true, born: Date.now(), at: Date.now(), chatAt: Date.now(), hi: dayNo(now()), tip6: true, tip7: true, tip8: true, tip9: true, tip10: true, tip11: true, tip12: true, tip13: true, tip14: true, tip15: true, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), grow: { n: 1, day: dayNo(now()) }, did: {}, keeps: { 0: Date.now() }, moments: { first: Date.now() }, wish: null, jar: { day: dayNo(now()), n: 2 }, lv: { food: .62, water: .5, clean: .9, play: .7 } }); save(); growLook(); drawTop(now());
   const e = $('egg'); e.classList.add('gone'); setTimeout(() => { e.hidden = true; e.className = ''; }, 380);
   app.classList.remove('egg'); pet.hidden = false; inBed = false; apply(); pet.classList.add('pop'); confetti(); SND.box();
   run(2, async () => {
@@ -2383,7 +2408,7 @@ async function dailyRound() {
   }
 }
 // Each is said once, the first time its edition runs for a friend that had already hatched. Never two close together.
-const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.']];
+const TIPS = [['tip6', 'New: tap the clock to see our day.'], ['tip7', 'New: sleep sounds under Sounds, and gentle mornings under Alarms.'], ['tip8', 'New: time together brings us closer. See it under Friend.'], ['tip9', 'New: tap Play for a game. The hearts by the date show how close we are.'], ['tip10', 'New: white, pink and brown noise to fall asleep to. See it under Sounds.'], ['tip11', 'New: I\u2019m growing up, and our hearts have a page of their own. Tap them.'], ['tip13', 'New: the Arcade. Tap Play.'], ['tip14', 'New: a calendar. Tap the clock, then Calendar.'], ['tip15', 'New: Meals. Dinners for the week and a grocery list.']];
 let tipAt = 0;
 const tipDue = () => S.hatched && S.asked && Date.now() - tipAt > 3e5 && TIPS.find(([k]) => !S[k]);
 async function tip() { const t = tipDue(); if (!t) return; S[t[0]] = true; tipAt = Date.now(); save(); pose('wave'); say(t[1], 7500); await nap(2600); }
@@ -2454,7 +2479,7 @@ function tabToday() {
   if (TV === 'write') return writePage();
   if (TV === 'kept' && S.post.kept.length) return keptPage();
   const w = S.post.wait;
-  return todayTop() + calStrip() + fitCard() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
+  return todayTop() + calStrip() + foodToday() + fitCard() + essCard() + (w ? `<div class="card"><div class="row"><span>A note is waiting<small>${w.f ? 'From ' + esc(w.f) + '.' : 'It came this morning.'}</small></span><button class="btn go" data-act="read">Read it</button></div></div>` : '') + studyCard() + daysCard() + postCard();
 }
 async function giftShare() {
   const n = draftNotes().length; if (!n) return toast('Write a note or two first.');
@@ -3701,14 +3726,14 @@ AG.quick = {
 // SHEET: alarms, and everything that can be changed.
 // ============================================================================
 const sheet = $('sheet');
-const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['fit', 'Outfit'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
+const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['fit', 'Outfit'], ['food', 'Meals'], ['alarms', 'Alarms'], ['love', 'Love'], ['play', 'Play'], ['pet', 'Friend'], ['wear', 'Wardrobe'], ['room', 'Room'], ['clock', 'Clock'], ['sound', 'Sounds'], ['night', 'Night'], ['more', 'Set-up']];
 const NCOLS = [['Amber', '#FFB35C'], ['Red', '#FF5A4D'], ['Warm white', '#FFE2B8'], ['Green', '#7CE0A3'], ['Blue', '#8FB8FF']];
 const MONTHS = ['None', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MLEN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const NAMES = { bird: ['Pip', 'Wren', 'Juniper', 'Sky'], owl: ['Hoot', 'Olive', 'Sage', 'Luna'], penguin: ['Pebble', 'Waddles', 'Frost', 'Tux'], duck: ['Puddle', 'Maple', 'Quackers', 'Dot'], cat: ['Miso', 'Clementine', 'Shadow', 'Biscuit'], dog: ['Scout', 'Waffles', 'Poppy', 'Moose'], bunny: ['Clover', 'Thistle', 'Mochi', 'Hazel'], fox: ['Ember', 'Rusty', 'Fern', 'Maple'], bear: ['Bramble', 'Honey', 'Koda', 'Bao'], raccoon: ['Bandit', 'Pepper', 'Rascal', 'Chai'], hedgehog: ['Bristle', 'Chestnut', 'Quill', 'Nettle'], dragon: ['Cinder', 'Sprout', 'Nova', 'Ember'] };
 let tab = 'pet', own = 'pet', ED = null, CLK = '', volT = 0;
 // The time opens Today and the alarm button opens Alarms. The bars at the bottom right open the settings, at the screen
 // last used there: a visit to Today or Alarms in between does not move it.
-const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit' && k !== 'cal') own = k; return k; };
+const keep = k => { if (k !== 'today' && k !== 'alarms' && k !== 'fit' && k !== 'cal' && k !== 'food') own = k; return k; };
 
 // ---- the parts every tab is built from -----------------------------------------
 const getp = k => k.split('.').reduce((o, p) => o[p], S);
@@ -4186,7 +4211,13 @@ async function fitFetch(force) {
   await Promise.all(jobs.map(j => j.catch(() => { }))); fitBusy = false;
   if (any) { save(); fitDay(); if (sheetOpen && (tab === 'fit' && !FV || tab === 'today' && !CD && !TV)) drawSheet(); else if (sheetOpen && tab === 'fit' && FV === 'cal' && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) drawSheet(); }
 }
-const fitEvents = () => { const F = FT(), e = F.ev; return F.cal.length && e && e.k === F.cal.join('\n') && e.days[fitDate()] || []; };
+// What is on today, from whichever read of the calendars is newer: this page's own (today and tomorrow, asked for from Today
+// and Outfit) or the Calendar page's (six weeks). So the two pages dress the same day for the same thing.
+const fitEvents = () => {
+  const F = FT(), t = fitDate(), e = F.cal.length && F.ev && F.ev.k === F.cal.join('\n') ? F.ev : null, own = !!e && (e.d === t || e.d === cAdd(t, -1)), c = calKept();
+  if (c && calKnown(t) && !(own && e.t >= c.at)) return calEvents(t);
+  return e && e.days[t] || [];
+};
 const KINDS = [['Formal event', /wedding|gala|black tie|ceremony|funeral|graduation|moot/i], ['Date', /date night|anniversary|\bdate with\b/i], ['Active', /gym|workout|yoga|pilates|\brun\b|hockey|soccer|tennis|golf|swim|hike|training session/i], ['Travel', /flight|airport|train to|road trip|\btrip\b/i], ['Party', /party|birthday|drinks|club|concert/i], ['Dinner', /dinner|supper|restaurant|brunch|lunch with/i], ['Work', /interview|meeting|client|presentation|stand-?up|office|\bwork\b|\bshift\b|review|conference|1:1|workshop|call with/i]];
 // What today is for. Something in the evening does not decide what to wear at breakfast.
 function fitOcc() {
@@ -4383,7 +4414,7 @@ function calOutfit(k) {
 
 // ---- reading them ------------------------------------------------------------
 const CALNOWEB = 'Calendars work only on the clock\u2019s own website.', CALLATER = 'No answer just now. It tries again by itself.';
-const calRedraw = () => { if (!sheetOpen) return; if (tab === 'cal' && CV !== 'add' || tab === 'today' && !CD && !TV) drawSheet(); };      // the page where a link is being pasted is left as it is
+const calRedraw = () => { if (!sheetOpen) return; if (tab === 'cal' && CV !== 'add' || tab === 'today' && !CD && !TV || tab === 'food' && foodCalm()) drawSheet(); };      // the page where a link is being pasted is left as it is
 // Six weeks are read at a time: the weeks of the month on the page, or the six weeks from today. Each calendar is asked for by itself, so that what it
 // holds can be shown in its own colour. The same weeks are not asked for again within ten minutes unless she asks.
 async function calFetch(force) {
@@ -4448,7 +4479,7 @@ function calDay(k) {
   const none = rows ? '' : `<div class="row"><span>${!F.cal.length ? 'No calendar connected yet' : calKnown(k) ? 'Nothing on your calendar' : 'Not read yet'}<small>${!F.cal.length ? 'Connect the one you keep, and what is on shows here.' : calKnown(k) ? (today ? 'A day of your own.' : 'Nothing so far.') : 'It needs a signal to read these weeks.'}</small></span>${F.cal.length ? '' : '<button class="btn go" data-act="cal,page,add">Connect</button>'}</div>`;
   const wear = o ? `<div class="row cfit"><span>What to wear<small>${esc(o.name)}${/ for /.test(o.name) ? '' : `, for ${CALFOR[o.occ] || 'the day'}`}</small></span><span class="fmini">${o.items.map(fitItem).filter(Boolean).slice(0, 4).map(i => `<img alt="" class="${PIC[i.id] ? 'ph' : ''}" src="${esc(fitArt(i))}">`).join('')}</span>${today ? '<button class="btn soft" data-act="fit,see">See it</button>' : ''}</div>`
     : `<div class="row"><span>What to wear<small>${F.items.length ? 'Add ' + FIT.missing(F.items).join(' and ') + ' on the Outfit page, and each day here gets an outfit.' : 'Add a few of your clothes on the Outfit page, and each day here gets an outfit.'}</small></span><button class="btn soft" data-act="fit,see">Outfit</button></div>`;
-  return `<div class="card cday" id="cal-day"><div class="row"><b>${calLong(k)}</b><span class="caway">${calAway(k)}</span></div>${rows}${none}${wear}</div>`;
+  return `<div class="card cday" id="cal-day"><div class="row"><b>${calLong(k)}</b><span class="caway">${calAway(k)}</span></div>${rows}${none}${foodDayRows(k)}${wear}</div>`;
 }
 function calSources() {
   const F = FT(), C = CT(), e = calKept(), n = F.cal.length, bad = F.cal.filter(u => C.bad[u]).length;
@@ -4531,9 +4562,236 @@ function calAct(name, x, y) {
 // What it has read goes when the clock is wiped or wrapped for someone else. (The links themselves go with the Outfit page's.)
 function calWipe() { S.cal = JSON.parse(JSON.stringify(CALDEF)); CALFIT.clear(); CV = ''; CSEL = ''; CM = null; }
 DRAW.cal = tabCal;
+// ============================================================================
+// MEALS: dinners for the week ahead, a grocery list made from them, and a good hour to go and get it. The dinners are
+// her own: a name, whether it is quick, and what it needs (names only: no amounts are made up here, and nothing is said
+// about what anyone ought to eat). The calendar decides what is suggested: nothing to cook on an evening out, something
+// quick on a busy one. A suggestion is only a suggestion until she keeps it.
+// ============================================================================
+const FOODDEF = { dishes: [], plan: {}, ask: null, extra: [], got: {}, bought: {}, have: [], run: null, day: -1 };
+let FOV = '', FOE = null, FOD = '', foodSeen = null;       // the page of Meals showing, the dinner being edited, the day a dinner is being chosen for
+// The saved state, made well formed once each time the clock loads it: a damaged save opens as an empty, working page.
+const FD = () => {
+  const ob = v => !!v && typeof v === 'object' && !Array.isArray(v), str = (v, n) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : '';
+  if (!ob(S.food)) S.food = JSON.parse(JSON.stringify(FOODDEF)); const F = S.food; if (F === foodSeen) return F; foodSeen = F;
+  F.dishes = (Array.isArray(F.dishes) ? F.dishes : []).filter(d => ob(d) && str(d.id, 20) && str(d.n, 40)).slice(0, 60).map(d => ({ id: str(d.id, 20), n: str(d.n, 40), q: !!d.q, need: foodList(Array.isArray(d.need) ? d.need.filter(x => typeof x === 'string').join('\n') : ''), fav: !!d.fav }));
+  const ids = new Set(F.dishes.map(d => d.id)), okd = v => v === 'out' || v === 'left' || ids.has(v), old = cAdd(fitDate(), -21), plan = {};
+  if (ob(F.plan)) for (const k in F.plan) if (cOf(k) && k >= old && ob(F.plan[k]) && okd(F.plan[k].d)) plan[k] = { d: F.plan[k].d };
+  F.plan = plan; let ask = null; if (ob(F.ask)) for (const k in F.ask) if (cOf(k) && ob(F.ask[k]) && okd(F.ask[k].d)) (ask = ask || {})[k] = { d: F.ask[k].d, i: Math.max(0, F.ask[k].i | 0) };
+  F.ask = ask; F.extra = (Array.isArray(F.extra) ? F.extra : []).filter(x => ob(x) && str(x.n, 40)).slice(0, 80).map((x, i) => ({ id: str(x.id, 20) || 'x' + i, n: str(x.n, 40), done: !!x.done }));
+  const flat = (o, f) => { const r = {}; if (ob(o)) for (const k in o) if (k.length <= 40 && f(o[k])) r[k] = o[k]; return r; };
+  F.got = flat(F.got, v => v === 1 || v === true); F.bought = flat(F.bought, v => !!cOf(v)); F.have = [...new Set((Array.isArray(F.have) ? F.have : []).map(x => str(x, 40).toLowerCase()).filter(x => x && !/[,\n]/.test(x)))].slice(0, 80);
+  F.run = ob(F.run) && cOf(F.run.d) && F.run.d >= fitDate() && F.run.at >= 0 && F.run.at < 1440 ? { d: F.run.d, at: F.run.at | 0 } : null; F.day = [0, 1, 2, 3, 4, 5, 6].includes(F.day) ? F.day : -1;
+  return F;
+};
+// What a dinner needs, as she typed it: one thing to a line, or with commas between. Nothing is added and nothing is counted.
+function foodList(text) { const seen = new Set(), out = []; for (const x of String(text || '').split(/[\n,]+/)) { const n = x.replace(/\s+/g, ' ').trim().slice(0, 40), k = n.toLowerCase(); if (n && !seen.has(k)) { seen.add(k); out.push(n); } } return out.slice(0, 24); }
+const foodDish = id => FD().dishes.find(d => d.id === id);
+const foodName = v => v === 'out' ? 'Eating out' : v === 'left' ? 'Leftovers' : (foodDish(v) || { n: '' }).n;
+const foodWeek = () => Array.from({ length: 7 }, (_, i) => cAdd(fitDate(), i));
+const foodNum = s => parseInt(strHash(String(s)), 36) | 0;
+const foodId = (p, list) => { const taken = new Set(list.map(q => q.id)); let i = list.length, id; do id = p + Date.now().toString(36) + (i++).toString(36); while (taken.has(id)); return id; };      // its own even when two are added in the same instant
+// A run noted for a day that has gone by is forgotten, also when the clock has stood open since.
+const foodRun = () => { const F = FD(); if (F.run && F.run.d < fitDate()) F.run = null; return F.run; };
+// May the page be drawn again by itself (a calendar has just been read)? Not while she is typing something to add.
+const foodCalm = () => { const e = $('food-item'); return !FOV && !(e && (e.value || document.activeElement === e)); };
+
+// ---- what the calendar says about an evening -------------------------------------
+const FOODOUT = /dinner|supper|restaurant|date night|wedding|gala|banquet|potluck|reception|party/i;
+function foodEvening(k) {
+  const ev = calEvents(k), out = ev.find(e => (e.at < 0 || e.at >= 960) && FOODOUT.test(e.title)); if (out) return ['out', `Out: ${out.title}`];
+  const busy = ev.find(e => e.at >= 990 && e.at <= 1230); if (busy) return ['quick', `Something quick: ${busy.title} at ${fitTime(busy.at)}`];
+  return ['free', FT().cal.length && calKnown(k) ? 'A free evening' : ''];
+}
+// The dinners that would suit a day, best first: not one already had this week, not the same as the day before or after,
+// on a free evening not one of the quick ones, favourites ahead of the rest, and beyond that an order that is the same
+// every time for the same day.
+function foodOrder(k, kind, used, ask) {
+  const F = FD(), near = new Set([-1, -2, 1].flatMap(n => [(F.plan[cAdd(k, n)] || {}).d, ((ask || {})[cAdd(k, n)] || {}).d])), day = dayNo(cOf(k));
+  const quick = F.dishes.filter(d => d.q), from = kind === 'quick' && quick.length ? quick : F.dishes;
+  const rank = d => (used.has(d.id) ? 8 : 0) + (near.has(d.id) ? 4 : 0) + (kind !== 'quick' && d.q ? 2 : 0) + (d.fav ? 0 : 1) + hash(day, foodNum(d.id)) * .99;      // the quick ones are saved for the evenings that need them
+  return [...from].sort((a, b) => rank(a) - rank(b));
+}
+const foodUsed = (skip, ask) => { const F = FD(), u = new Set(); for (const k of foodWeek()) if (k !== skip) { const d = (F.plan[k] || (ask || {})[k] || {}).d; if (d) u.add(d); } return u; };
+// A dinner for each day of the week ahead that has none. They are held apart from the plan until she keeps them.
+function foodSuggest() {
+  const F = FD(), ask = {};
+  for (const k of foodWeek()) {
+    if (F.plan[k]) continue; const [kind] = foodEvening(k);
+    if (kind === 'out') { ask[k] = { d: 'out', i: 0 }; continue; }
+    const l = foodOrder(k, kind, foodUsed(k, ask), ask); if (l.length) ask[k] = { d: l[0].id, i: 0 };
+  }
+  F.ask = Object.keys(ask).length ? ask : null; return F.ask;
+}
+function foodAgain(k) {
+  const F = FD(), a = F.ask && F.ask[k]; if (!a) return; const [kind] = foodEvening(k), l = [...(kind === 'out' ? ['out'] : []), ...foodOrder(k, kind === 'out' ? 'free' : kind, foodUsed(k, F.ask), F.ask).map(d => d.id)];
+  if (l.length < 2) return; a.i = (Math.max(0, l.indexOf(a.d)) + 1) % l.length; a.d = l[a.i];
+}
+
+// ---- the grocery list ---------------------------------------------------------------
+const AISLES = ['Produce', 'Meat and fish', 'Dairy and eggs', 'Bakery', 'Pantry', 'Frozen', 'Drinks', 'Household', 'Other'];
+// Where in the shop a thing is likely to be, going by its name. Anything it cannot place goes under Other.
+const AISLERE = [['Frozen', /frozen|ice cream/], ['Pantry', /canned|tinned|\bcan of\b|sauce|soup|paste|powder|coconut milk|peanut butter|salsa/],
+  ['Household', /paper towel|toilet paper|soap|detergent|shampoo|toothpaste|\bfoil\b|garbage bag|sponge|tissue|light ?bulb|batter(y|ies)/],
+  ['Produce', /apple|banana|berr(y|ies)|lemon|lime|orange|grape|tomato|potato|onion|garlic|pepper(?!oni|corn)|carrot|celery|lettuce|salad|spinach|kale|broccoli|asparagus|green bean|cucumber|zucchini|mushroom|avocado|basil|cilantro|parsley|ginger|vegetable|fruit|squash|cabbage|\bherbs?\b|\bcorn\b|\bpeas?\b/],
+  ['Meat and fish', /chicken|beef|pork|sausage|bacon|\bham\b|turkey|lamb|steak|salmon|\bfish\b|shrimp|tuna|deli meat|pepperoni|meatball/],
+  ['Dairy and eggs', /milk|cheese|parmesan|mozzarella|butter|yogh?urt|cream|\beggs?\b/], ['Bakery', /bread|\bbuns?\b|bagel|tortilla|pita|naan|dough|croissant|muffin/],
+  ['Drinks', /juice|coffee|\btea\b|soda|\bwater\b|wine|beer/],
+  ['Pantry', /pasta|spaghetti|noodle|\brice\b|flour|sugar|\bsalt\b|\boil\b|vinegar|bean|chickpea|lentil|curry|spice|cereal|\boats?\b|jam|honey|stock|broth|cracker|chips|\bnuts?\b/]];
+const foodAisle = n => { const s = String(n).toLowerCase(); return (AISLERE.find(r => r[1].test(s)) || ['Other'])[0]; };
+// What the dinners kept for the week ahead need, less what is always in the house and what has been bought for them already.
+function foodNeeds() {
+  const F = FD(), t = fitDate(), m = new Map();
+  for (let i = 0; i < 8; i++) {
+    const k = cAdd(t, i), p = F.plan[k], d = p && foodDish(p.d); if (!d) continue;
+    for (const raw of d.need) { const key = raw.toLowerCase(); if (F.have.includes(key) || F.bought[key] >= k) continue; if (!m.has(key)) m.set(key, { key, n: raw, for: [], last: k }); const e = m.get(key); if (!e.for.includes(d.n)) e.for.push(d.n); e.last = k; }
+  }
+  return [...m.values()];
+}
+const foodItems = () => { const F = FD(); return [...foodNeeds().map(e => ({ act: 'g:' + e.key, n: e.n, sub: 'For ' + e.for.join(', '), done: !!F.got[e.key], key: e.key })), ...F.extra.map(x => ({ act: 'x:' + x.id, n: x.n, sub: '', done: x.done, key: '' }))]; };
+
+// ---- a good hour to go ------------------------------------------------------------------
+// Up to three hours in the days ahead with nothing on around them, one to a day. Her usual day, if she has one, comes first.
+function foodRuns() {
+  const F = FD(), t = now(), nowMin = t.getHours() * 60 + t.getMinutes(), today = fitDate(), out = [];
+  for (let i = 0; i < 7; i++) {
+    const k = cAdd(today, i), wd = cOf(k).getDay(), ev = calEvents(k).filter(e => e.at >= 0);
+    for (const at of wd === 0 || wd === 6 ? [600, 840, 990] : [1050, 720, 1170]) {
+      if (i === 0 && at < nowMin + 30 || ev.some(e => Math.abs(e.at - at) < 90)) continue;
+      const next = ev.filter(e => e.at > at).sort((a, b) => a.at - b.at)[0]; out.push({ d: k, at, wd, next: next ? next.at : -1 }); break;
+    }
+  }
+  return [...out.filter(r => r.wd === F.day), ...out.filter(r => r.wd !== F.day)].slice(0, 3);
+}
+const foodWhen = r => `${r.d === fitDate() ? 'Today' : r.d === cAdd(fitDate(), 1) ? 'Tomorrow' : CWDL[cOf(r.d).getDay()]} at ${fitTime(r.at)}`;
+
+// ---- the page --------------------------------------------------------------------------------
+const foodCheck = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" opacity="${on ? 1 : 0}"/></svg>`;
+function foodWeekCard() {
+  const F = FD(), t = fitDate();
+  return foodWeek().map(k => {
+    const d = cOf(k), wd = CWDL[d.getDay()], p = F.plan[k], a = !p && F.ask && F.ask[k], [, why] = foodEvening(k);
+    return `<div class="row mrow${k === t ? ' today' : ''}" data-day="${k}"><span class="mday"><small>${CWD[d.getDay()]}</small><b>${d.getDate()}</b></span>`
+      + (p ? `<span class="mwhat"><b>${esc(foodName(p.d))}</b>${why ? `<small>${esc(why)}</small>` : ''}</span><button class="btn soft" data-act="food,pick,${k}" aria-label="Change ${wd}\u2019s dinner">Change</button>`
+        : a ? `<span class="mwhat msug"><b>${esc(foodName(a.d))}</b><small>Suggested${why ? '. ' + esc(why) : ''}</small><span class="macts"><button class="btn go" data-act="food,keep,${k}" aria-label="Keep ${wd}\u2019s dinner">Keep</button><button class="btn soft" data-act="food,again,${k}" aria-label="Another dinner for ${wd}">Another</button></span></span>`
+          : `<span class="mwhat mnone"><b>Nothing planned</b>${why ? `<small>${esc(why)}</small>` : ''}</span><button class="btn soft" data-act="food,pick,${k}" aria-label="Choose ${wd}\u2019s dinner">Choose</button>`) + '</div>';
+  }).join('');
+}
+function foodListCard() {
+  const F = FD(), items = foodItems(), any = items.some(i => i.done);
+  const rows = AISLES.map(a => { const l = items.filter(i => foodAisle(i.n) === a).sort((x, y) => x.n.localeCompare(y.n)); return l.length ? `<div class="maisle">${a}</div>` + l.map(i => `<div class="row grow${i.done ? ' done' : ''}"><button class="mchk" role="checkbox" aria-checked="${i.done}" aria-label="${esc(i.n)}" data-act="food,got,${esc(i.act)}">${foodCheck(i.done)}</button><span>${esc(i.n)}${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</span>${i.key ? `<button class="btn soft msmall" data-act="food,have,${esc(i.key)}" aria-label="Always have ${esc(i.n)}">Always have</button>` : `<button class="btn soft msmall" data-act="food,unitem,${esc(i.act.slice(2))}" aria-label="Remove ${esc(i.n)}">Remove</button>`}</div>`).join('') : ''; }).join('');
+  return `<div class="h">Grocery list</div><div class="card mlist" id="food-list">${rows || '<div class="row"><span>Nothing to buy yet<small>Keep a dinner or two above, or add something yourself.</small></span></div>'}`
+    + `<div class="row madd"><input type="text" id="food-item" maxlength="40" autocomplete="off" placeholder="Add something" aria-label="Add something to the list"><button class="btn soft" data-act="food,item">Add</button></div></div>`
+    + (any ? '<div class="acts"><button class="btn go" data-act="food,done">Done shopping</button></div>' : '')
+    + (F.have.length ? `<p class="hint mhave">Always in the house: ${F.have.map(h => `<button class="mchip" data-act="food,unhave,${esc(h)}" aria-label="${esc(h)}: put it back on lists">${esc(h)} \u00D7</button>`).join(' ')}</p>` : '');
+}
+function foodRunCard() {
+  const F = FD(), r = foodRun(), l = r ? [] : foodRuns(), cal = FT().cal.length;
+  return '<div class="h">A grocery run</div><div class="card" id="food-run">'
+    + (r ? `<div class="row"><span>${esc(foodWhen(r))}<small>It shows on that day in the Calendar.</small></span><button class="btn soft" data-act="food,runs">Change</button></div>`
+      : l.length ? l.map(x => `<div class="row"><span>${esc(foodWhen(x))}<small>${x.next >= 0 ? 'Nothing on until ' + esc(fitTime(x.next)) : cal && calKnown(x.d) ? 'Nothing on after it' : 'No calendar to go by'}</small></span><button class="btn soft" data-act="food,run,${x.d},${x.at}" aria-label="Pick ${esc(foodWhen(x).replace(/^To/, 'to'))}">Pick</button></div>`).join('') : '<div class="row"><span>No free hour found this week</span></div>')
+    + stp('Usual day', F.day < 0 ? 'None' : CWDL[F.day], 'data-act="food,day,-1"', 'data-act="food,day,1"') + '</div>'
+    + `<p class="hint">${cal ? 'Hours with nothing on your calendar for an hour and a half either side.' : 'Connect a calendar on the Calendar page, and these go by what is on.'} Picking one only notes it here: nothing is added to your calendar.</p>`;
+}
+function tabFood() {
+  const F = FD(); if (FOV === 'dishes') return foodDishes(); if (FOV === 'dish' && FOE) return foodEditor(); if (FOV === 'pick' && cOf(FOD)) return foodPick();
+  setTimeout(calFetch, 0); const n = F.dishes.length, asking = !!F.ask;
+  const intro = n ? '' : '<div class="card"><div class="row col"><b class="ftitle">What\u2019s for dinner?</b><small>Add the dinners you make. Then this page can plan the week from them, going by what is on your calendar, and write the grocery list.</small></div></div><div class="acts"><button class="btn go" data-act="food,new">Add a dinner</button><button class="btn" data-act="food,starter">Add a few to begin with</button></div>';
+  return intro + `<div class="h">Dinners, the week ahead</div><div class="card mweek" id="food-week">${foodWeekCard()}</div>`
+    + `<div class="acts">${asking ? '<button class="btn go" data-act="food,keepall">Keep all</button><button class="btn" data-act="food,drop">Clear suggestions</button>' : `<button class="btn go" data-act="food,suggest"${n ? '' : ' disabled'}>Suggest dinners</button>`}<button class="btn" data-act="food,go,dishes">Our dinners (${n})</button></div>`
+    + '<p class="hint">Suggestions go by your calendar: nothing to cook on an evening out, something quick on a busy one. Nothing is planned until you keep it.</p>'
+    + foodListCard() + foodRunCard()
+    + '<p class="hint">Worked out on this device from your own dinners and your calendar. No AI is used, no amounts are made up, and nothing here says what anyone ought to eat.</p>';
+}
+const FOODSTART = [['Spaghetti with tomato sauce', 1, 'spaghetti, tomato sauce, garlic, parmesan'], ['Chicken stir-fry', 1, 'chicken, mixed vegetables, soy sauce, rice'], ['Tacos', 1, 'tortillas, ground beef, lettuce, tomatoes, cheese, salsa'],
+  ['Sausages and roast vegetables', 0, 'sausages, potatoes, peppers, onions'], ['Lemon chicken with rice', 0, 'chicken, lemons, rice, green beans'], ['Vegetable curry', 0, 'chickpeas, coconut milk, curry paste, spinach, rice'],
+  ['Salmon with potatoes', 0, 'salmon, potatoes, asparagus'], ['Chili', 0, 'ground beef, kidney beans, canned tomatoes, onions, chili powder'], ['Grilled cheese and tomato soup', 1, 'bread, cheese, tomato soup'],
+  ['Omelette and salad', 1, 'eggs, cheese, salad greens'], ['Homemade pizza', 0, 'pizza dough, tomato sauce, mozzarella, pepperoni'], ['Soup and sandwiches', 1, 'soup, bread, deli meat, cheese']];
+function foodDishes() {
+  const F = FD();
+  return `<div class="card">${F.dishes.length ? F.dishes.map(d => `<div class="row"><span>${esc(d.n)}<small>${d.q ? 'Quick. ' : ''}${d.need.length ? 'Needs ' + esc(d.need.join(', ')) + '.' : 'Nothing listed for it yet.'}</small></span><button class="btn soft" data-act="food,edit,${esc(d.id)}" aria-label="Edit ${esc(d.n)}">Edit</button></div>`).join('') : '<div class="row"><span>No dinners yet<small>Add the ones you make.</small></span></div>'}</div>`
+    + `<div class="acts"><button class="btn go" data-act="food,new"${F.dishes.length >= 60 ? ' disabled' : ''}>Add a dinner</button>${F.dishes.length < 3 ? '<button class="btn" data-act="food,starter">Add a few to begin with</button>' : ''}<button class="btn" data-act="food,go,">Back</button></div>`
+    + '<p class="hint">\u201CAdd a few to begin with\u201D puts in twelve everyday dinners with what they need. They are only a start: change or delete any of them.</p>';
+}
+function foodEditor() {
+  const e = FOE;
+  return `<div class="card"><div class="row col"><label for="dish-name">What is it?</label><input type="text" id="dish-name" maxlength="40" autocomplete="off" placeholder="Lemon chicken" value="${esc(e.n)}"></div>`
+    + `<div class="row"><span>Quick<small>For evenings with something on.</small></span><button class="sw" role="switch" aria-checked="${!!e.q}" data-act="food,q" aria-label="Quick"></button></div>`
+    + `<div class="row"><span>A favourite<small>Suggested ahead of the rest.</small></span><button class="sw" role="switch" aria-checked="${!!e.fav}" data-act="food,fav" aria-label="A favourite"></button></div>`
+    + `<div class="row col"><label for="dish-need">What it needs</label><textarea id="dish-need" rows="5" autocomplete="off" placeholder="One thing to a line, or with commas between">${esc(e.need)}</textarea></div></div>`
+    + `<div class="acts"><button class="btn go" data-act="food,save">${e.id ? 'Save' : 'Add it'}</button>${e.id ? '<button class="btn bad" data-act="food,del">Delete</button>' : ''}<button class="btn" data-act="food,go,dishes">Cancel</button></div>`
+    + '<p class="hint">Just the names, as you would write them on a list. They go on the grocery list when this dinner is kept for a day.</p>';
+}
+function foodPick() {
+  const F = FD(), k = FOD, p = F.plan[k], ev = calEvents(k), [, why] = foodEvening(k), on = v => (p ? p.d : 'none') === v;
+  const row = (v, name, sub) => `<div class="row"><span>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><button class="btn ${on(v) ? 'go' : 'soft'}" data-act="food,set,${esc(v)}" aria-pressed="${on(v)}" aria-label="${on(v) ? esc(name) + ', chosen' : 'Choose ' + esc(name)}">${on(v) ? 'Chosen' : 'Choose'}</button></div>`;
+  return `<div class="card"><div class="row"><b class="mpickday">${calLong(k)}</b><span class="caway">${calAway(k)}</span></div>${ev.map(e => `<div class="row crow"><i class="cdot" style="--c:${CALCOL[e.src % CALCOL.length]}"></i><span>${esc(e.title)}</span><b class="ctime">${esc(fitTime(e.at))}</b></div>`).join('')}${why && !ev.length ? `<div class="row"><span>${esc(why)}</span></div>` : ''}</div>`
+    + `<div class="h">Dinner</div><div class="card" id="food-pick">${F.dishes.map(d => row(d.id, d.n, d.q ? 'Quick' : '')).join('')}${row('out', 'Eating out', 'Nothing to cook, nothing to buy.')}${row('left', 'Leftovers', '')}${row('none', 'Nothing planned', '')}</div>`
+    + `<div class="acts"><button class="btn" data-act="food,go,">Back</button><button class="btn" data-act="food,new">Add a dinner</button></div>`;
+}
+// Rows for a day's card in the Calendar: the dinner kept for it, and a grocery run noted on it.
+function foodDayRows(k) {
+  const F = FD(), p = F.plan[k], run = foodRun(), r = run && run.d === k ? run : null;
+  return (p ? `<div class="row crow mcal"><span>Dinner<small>${esc(foodName(p.d))}</small></span><button class="btn soft" data-act="food,open,${k}" aria-label="Change the dinner">Change</button></div>` : '')
+    + (r ? `<div class="row crow mcal"><span>Grocery run</span><b class="ctime">${esc(fitTime(r.at))}</b></div>` : '');
+}
+// On Today: tonight's dinner, and a grocery run if one is noted for today.
+function foodToday() {
+  const F = FD(), k = fitDate(), p = F.plan[k], run = foodRun(), r = run && run.d === k ? run : null; if (!p && !r) return '';
+  return `<div class="card" id="food-today">${p ? `<div class="row"><span>Tonight<small>${esc(foodName(p.d))}</small></span><button class="btn soft" data-act="food,open,">Meals</button></div>` : ''}${r ? `<div class="row"><span>Grocery run</span><b class="ctime">${esc(fitTime(r.at))}</b></div>` : ''}</div>`;
+}
+// What the Meals buttons do. False leaves the sheet as it is; null is somebody else's button.
+function foodAct(name, x, y, z) {
+  if (name !== 'food') return null; const F = FD(), t = fitDate();
+  if (x === 'go') { FOV = y === 'dishes' ? 'dishes' : ''; FOE = null; }
+  else if (x === 'open') { tab = 'food'; FOE = null; if (cOf(y)) { FOD = y; FOV = 'pick'; } else FOV = ''; }
+  else if (x === 'new') { if (F.dishes.length >= 60) return false; FOE = { id: '', n: '', q: false, fav: false, need: '', back: FOV === 'pick' ? 'pick' : 'dishes' }; FOV = 'dish'; }
+  else if (x === 'edit') { const d = foodDish(y); if (!d) return false; FOE = { id: d.id, n: d.n, q: d.q, fav: d.fav, need: d.need.join('\n'), back: 'dishes' }; FOV = 'dish'; }
+  else if (x === 'q' && FOE) FOE.q = !FOE.q;
+  else if (x === 'fav' && FOE) FOE.fav = !FOE.fav;
+  else if (x === 'save' && FOE) {
+    const n = String(FOE.n || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!n) { toast('Give it a name first.'); return false; }
+    const d = { id: FOE.id || foodId('d', F.dishes), n, q: !!FOE.q, fav: !!FOE.fav, need: foodList(FOE.need) };
+    F.dishes = FOE.id ? F.dishes.map(q => q.id === d.id ? d : q) : [...F.dishes, d]; toast(`${n} ${FOE.id ? 'saved' : 'added'}.`); FOV = FOE.back === 'pick' && cOf(FOD) ? 'pick' : 'dishes'; FOE = null;
+  }
+  else if (x === 'del' && FOE) {
+    const id = FOE.id, was = foodDish(id), at = F.dishes.findIndex(q => q.id === id), plan = Object.entries(F.plan).filter(q => q[1].d === id); if (!was) return false;
+    F.dishes = F.dishes.filter(q => q.id !== id); for (const [k] of plan) delete F.plan[k]; if (F.ask) { for (const k in F.ask) if (F.ask[k].d === id) delete F.ask[k]; if (!Object.keys(F.ask).length) F.ask = null; } FOE = null; FOV = 'dishes';
+    toast(`${was.n} deleted.`, 'Undo', () => { const G = FD(); if (G.dishes.some(q => q.id === id)) return; G.dishes.splice(Math.min(at, G.dishes.length), 0, was); for (const [k, v] of plan) if (!G.plan[k]) G.plan[k] = v; save(); if (sheetOpen && tab === 'food') drawSheet(); });
+  }
+  else if (x === 'starter') { const have = new Set(F.dishes.map(d => d.n.toLowerCase())); let n = 0; for (const [nm, q, need] of FOODSTART) if (!have.has(nm.toLowerCase()) && F.dishes.length < 60) { F.dishes.push({ id: foodId('s', F.dishes), n: nm, q: !!q, fav: false, need: foodList(need) }); n++; } toast(n ? `${plural(n, 'dinner')} added. Change or delete any of them under Our dinners.` : 'Those are all there already.'); }
+  else if (x === 'pick') { if (!cOf(y)) return false; FOD = y; FOV = 'pick'; }
+  else if (x === 'set') { if (!cOf(FOD)) return false; if (y === 'none') delete F.plan[FOD]; else if (y === 'out' || y === 'left' || foodDish(y)) F.plan[FOD] = { d: y }; else return false; if (F.ask) { delete F.ask[FOD]; if (!Object.keys(F.ask).length) F.ask = null; } FOV = ''; }
+  else if (x === 'suggest') { if (!F.dishes.length) { toast('Add a dinner or two first.'); return false; } if (!foodSuggest()) toast('Every day this week has a dinner already.'); }
+  else if (x === 'again') foodAgain(y);
+  else if (x === 'keep') { const a = F.ask && F.ask[y]; if (!a) return false; F.plan[y] = { d: a.d }; delete F.ask[y]; if (!Object.keys(F.ask).length) F.ask = null; }
+  else if (x === 'keepall') { if (!F.ask) return false; let n = 0; for (const k in F.ask) { F.plan[k] = { d: F.ask[k].d }; n++; } F.ask = null; toast(`${plural(n, 'dinner')} kept. What they need is on the list below.`); }
+  else if (x === 'drop') F.ask = null;
+  else if (x === 'got') { const id = String(y || ''); if (id.startsWith('g:')) { const k = id.slice(2); if (F.got[k]) delete F.got[k]; else F.got[k] = 1; } else { const it = F.extra.find(q => q.id === id.slice(2)); if (it) it.done = !it.done; } }
+  else if (x === 'item') {
+    const el = $('food-item'), n = String(el ? el.value : '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!n) { toast('Type what to add first.'); return false; }
+    if (foodItems().some(i => i.n.toLowerCase() === n.toLowerCase())) { toast('That is on the list already.'); return false; } if (F.extra.length >= 80) return false;
+    F.extra.push({ id: foodId('x', F.extra), n, done: false });
+  }
+  else if (x === 'unitem') F.extra = F.extra.filter(q => q.id !== y);
+  else if (x === 'have') { const k = String(y || '').toLowerCase(); if (!k || F.have.includes(k)) return false; F.have.push(k); delete F.got[k]; toast(`${k[0].toUpperCase() + k.slice(1)}: always in the house, so it stays off the lists.`, 'Undo', () => { const G = FD(); G.have = G.have.filter(q => q !== k); save(); if (sheetOpen && tab === 'food') drawSheet(); }); }
+  else if (x === 'unhave') F.have = F.have.filter(q => q !== y);
+  else if (x === 'done') {
+    let n = 0; for (const e of foodNeeds()) if (F.got[e.key]) { F.bought[e.key] = e.last; n++; } n += F.extra.filter(q => q.done).length; F.got = {}; F.extra = F.extra.filter(q => !q.done);
+    for (const k in F.bought) if (F.bought[k] < t) delete F.bought[k]; if (F.run && F.run.d <= t) F.run = null; toast(`Shopping done: ${plural(n, 'thing')} off the list.`);
+  }
+  else if (x === 'run') { const at = +z; if (!cOf(y) || y < t || !(at >= 0 && at < 1440)) return false; F.run = { d: y, at: at | 0 }; }
+  else if (x === 'runs') F.run = null;
+  else if (x === 'day') F.day = ((F.day + 1 + (+y < 0 ? -1 : 1) + 8) % 8) - 1;
+}
+sheet.addEventListener('input', e => { if (!FOE) return; if (e.target.id === 'dish-name') FOE.n = e.target.value; else if (e.target.id === 'dish-need') FOE.need = e.target.value; });
+sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'food-item') { e.preventDefault(); const b = sheet.querySelector('[data-act="food,item"]'); if (b) b.click(); } });
+// Dinners, lists and runs go when the clock is wiped or wrapped for someone else.
+function foodWipe() { S.food = JSON.parse(JSON.stringify(FOODDEF)); foodSeen = null; FOV = ''; FOE = null; FOD = ''; }
+DRAW.food = tabFood;
 // ---- drawing and opening ----------------------------------------------------------
 function drawSheet() {
-  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : '') + (tab === 'cal' ? '+' + CV + CT().v : ''), same = body.dataset.tab === key;
+  const body = sheet.querySelector('.sh-body'), key = tab + (ED ? '+' : '') + (CD ? '+d' : '') + (CLK ? '+' + CLK : '') + TV + (tab === 'fit' && FV ? '+' + FV : '') + (tab === 'cal' ? '+' + CV + CT().v : '') + (tab === 'food' ? '+' + FOV : ''), same = body.dataset.tab === key;
   const keep = same ? [body.scrollTop, [...body.querySelectorAll('.strip')].map(s => s.scrollLeft)] : null;
   sheet.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   body.dataset.tab = key; body.innerHTML = DRAW[tab]();
@@ -4562,11 +4820,11 @@ function refresh() {
   fillMini();
 }
 function openSheet(t) {
-  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; CSEL = ''; CM = null; sheetOpen = true; hush();
+  if (ringing) return; clearTimeout(fitT); tab = keep(t || own); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; CSEL = ''; CM = null; FOV = ''; FOE = null; FOD = ''; sheetOpen = true; hush();
   sheet.innerHTML = `<div class="sh-top"><div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><button class="btn go" data-close>Done</button></div><div class="sh-body"></div>`;
   sheet.hidden = false; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); drawSheet();
 }
-function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
+function closeSheet() { if (!sheetOpen) return; clearTimeout(fitT); sheetOpen = false; ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; FOV = ''; FOE = null; sheet.hidden = true; sheet.innerHTML = ''; awake = Date.now(); drawTop(now()); ambGoodnight(); }
 
 // ---- what the buttons do ------------------------------------------------------------
 function action(a) {
@@ -4574,6 +4832,7 @@ function action(a) {
   const td = todayAct(name, x, y); if (td !== null) return td;
   const fa = fitAct(name, x, y); if (fa !== null) return fa;
   const ca = calAct(name, x, y); if (ca !== null) return ca;
+  const fo = foodAct(name, x, y, a[3]); if (fo !== null) return fo;
   if (sleepAct(name, x, y)) return;
   if (name === 'new') ED = { id: 0, h: 7, m: 30, days: [], label: 'Good morning', sound: 'sunrise', on: true };
   else if (name === 'edit') { if (al) ED = { ...al, days: [...al.days] }; }
@@ -4620,18 +4879,18 @@ function action(a) {
     setTimeout(() => { if (sheetOpen) drawSheet(); }, 500); return false;
   }
   else if (name === 'egg' || name === 'wrap') {
-    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') { fitWipe(); calWipe(); } Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
+    toast(name === 'egg' ? 'Start again with a surprise egg?' : FT().items.length || FT().cal.length ? 'Put your friend back in its egg? Your clothes and calendar go too.' : 'Put your friend back in its egg?', 'Yes', () => { if (name === 'wrap') { fitWipe(); calWipe(); foodWipe(); } Object.assign(S, { hatched: false, chosen: name === 'wrap', hi: 0, you: '', asked: false, love: 0, loveGot: {}, grow: { n: 0, day: 0 }, did: {}, keeps: {}, moments: {}, wish: null, games: {}, arc: JSON.parse(JSON.stringify(DEF.arc)), together: { d: 0, s: 0, p: 0, all: 0 }, focus: null, studied: { day: 0, n: 0, all: 0, min: 0 }, dayAt: 0, tip6: false });
       if (S.post.wait) S.post.seal.unshift(S.post.wait); Object.assign(S.post, { wait: null, day: 0, kept: [] }); noteHide(); mailShow(); save(); closeSheet(); showEgg(); }); return false;
   }
   else if (name === 'reset') {
-    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); fitWipe(); calWipe(); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
+    toast('Erase every setting and start again?', 'Erase', () => { try { for (const k of [KEY + 'a', KEY + 'b', 'birdhouse-clock-v1']) localStorage.removeItem(k); } catch (e) { } adopt({}); fitWipe(); calWipe(); foodWipe(); S.at = Date.now(); save(); closeSheet(); inBed = false; apply(); showEgg(); }); return false;
   }
 }
 sheet.addEventListener('click', e => {
   if (e.target.closest('a[data-clock]')) { toast('Now open the Clock app and check that the alarm is there.'); return; }      // the link itself does the handing over
   const b = e.target.closest('button'); if (!b || !sheet.contains(b)) return; const D = b.dataset; let re = false;
   if ('close' in D) return closeSheet();
-  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; return drawSheet(); }
+  if (D.tab) { tab = keep(D.tab); ED = null; CD = null; CLK = ''; TV = ''; FV = null; FE = null; CV = ''; FOV = ''; FOE = null; return drawSheet(); }
   if (D.k) {
     setp(D.k, JSON.parse(D.v));
     if (D.k === 'sp') S.col = 0; if (D.k === 'sp' || D.k === 'col') S.chosen = true;
